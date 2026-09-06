@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>中央研究院 百年院慶 2028（示意站）</title>
 <meta name="description" content="本站為中央研究院百年院慶（2028）網站之版面與內容架構示意，非官方網站。中研院 1928 年 6 月 9 日創立，2028 年迎接創院百年。">
 
@@ -67,7 +68,7 @@
   <div class="wrap">
     <div class="split split--media-right">
       <figure class="figure reveal">
-        <img loading="lazy" decoding="async" src="https://yunrudu.github.io/openhouse-demo/assets/photos/2023/02.jpg" alt="院區一景（示意）">
+        <div class="ph" style="width:100%;aspect-ratio:4/3">院區照片（示意）</div>
         <figcaption>南港院區・院區開放日（示意圖片）</figcaption>
       </figure>
       <div class="reveal">
@@ -95,7 +96,7 @@
     <p class="section-lead reveal">從南島語族的語言地圖、臺灣史料的系統整理，到分子生物、地震與氣候研究、半導體材料與生醫技術——院慶將選出「百大貢獻」向社會說明。以下為示意卡片。</p>
     <div class="card-grid">
       <article class="card reveal">
-        <img loading="lazy" decoding="async" src="https://yunrudu.github.io/openhouse-demo/assets/photos/2022/04.jpg" alt="示意">
+        <div class="ph" style="aspect-ratio:16/10">示意圖</div>
         <div class="card__body">
           <span class="card__tag">人文 ・ 語言</span>
           <h3 class="card__title">南島語族的語言地圖</h3>
@@ -104,7 +105,7 @@
         </div>
       </article>
       <article class="card reveal" data-delay="80">
-        <img loading="lazy" decoding="async" src="https://yunrudu.github.io/openhouse-demo/assets/photos/2023/05.jpg" alt="示意">
+        <div class="ph" style="aspect-ratio:16/10">示意圖</div>
         <div class="card__body">
           <span class="card__tag">生命科學</span>
           <h3 class="card__title">分子與細胞層級的疾病研究</h3>
@@ -113,7 +114,7 @@
         </div>
       </article>
       <article class="card reveal" data-delay="160">
-        <img loading="lazy" decoding="async" src="https://yunrudu.github.io/openhouse-demo/assets/photos/2024/05.jpg" alt="示意">
+        <div class="ph" style="aspect-ratio:16/10">示意圖</div>
         <div class="card__body">
           <span class="card__tag">數理科學</span>
           <h3 class="card__title">地震、氣候與地球系統觀測</h3>
@@ -136,19 +137,19 @@
       <div class="swiper">
         <div class="swiper-wrapper">
           <figure class="swiper-slide">
-            <img loading="lazy" decoding="async" src="https://yunrudu.github.io/openhouse-demo/assets/photos/2022/01.jpg" alt="訪談示意">
+            <div class="ph" style="width:100%;aspect-ratio:3/4">訪談照片（示意）</div>
             <figcaption>「資料要自己走到田野裡去拿。」— 人文組研究員（示意）</figcaption>
           </figure>
           <figure class="swiper-slide">
-            <img loading="lazy" decoding="async" src="https://yunrudu.github.io/openhouse-demo/assets/photos/2023/03.jpg" alt="訪談示意">
+            <div class="ph" style="width:100%;aspect-ratio:3/4">訪談照片（示意）</div>
             <figcaption>「儀器壞掉的那個晚上，我才真的懂它。」— 物理所技術員（示意）</figcaption>
           </figure>
           <figure class="swiper-slide">
-            <img loading="lazy" decoding="async" src="https://yunrudu.github.io/openhouse-demo/assets/photos/2024/04.jpg" alt="訪談示意">
+            <div class="ph" style="width:100%;aspect-ratio:3/4">訪談照片（示意）</div>
             <figcaption>「一株細胞養了三年，論文只有一頁。」— 生命科學組博士後（示意）</figcaption>
           </figure>
           <figure class="swiper-slide">
-            <img loading="lazy" decoding="async" src="https://yunrudu.github.io/openhouse-demo/assets/photos/2025/02.jpg" alt="訪談示意">
+            <div class="ph" style="width:100%;aspect-ratio:3/4">訪談照片（示意）</div>
             <figcaption>「開放日這天，我最喜歡看小朋友的表情。」— 科教推廣同仁（示意）</figcaption>
           </figure>
         </div>
@@ -211,15 +212,15 @@
 <script>
 (function () {
   var VID = "QBqknUQoz4s", LOOP_START = 62, START = LOOP_START, player, posterShown = false;
-  // 靜態備援主視覺（影片無法播時使用）：站內院區空拍圖
-  var POSTER = "assets/img/campus/openhouse_campus_2025.jpg";
+  // 靜態備援主視覺（影片無法播時使用）：留空＝用 .hero__media 的深色底，不放照片
+  var POSTER = "";
 
-  // 影片無法播放時（file://、被擋、embed 失敗…）→ 改用靜態主視覺圖，移除 YouTube iframe
+  // 影片無法播放時（file://、被擋、embed 失敗…）→ 移除 YouTube iframe，露出深色底（或 POSTER 圖）
   function showPoster() {
     if (posterShown) return;
     posterShown = true;
     var media = document.querySelector(".hero__media");
-    if (media) {
+    if (media && POSTER) {
       media.style.backgroundImage = "url('" + POSTER + "')";
       media.style.backgroundSize = "cover";
       media.style.backgroundPosition = "center";

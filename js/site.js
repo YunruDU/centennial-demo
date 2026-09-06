@@ -108,20 +108,19 @@
     el.innerHTML =
       '<div class="wrap">' +
         '<div class="f-brand">' +
-          "<b>中央研究院 100</b>" +
-          "<p>1928 年創立於南京，2028 年迎接創院百年。本站為院慶網站版面與內容架構之示意，非官方網站。</p>" +
+          "<b>百年院慶 · 示意站</b>" +
+          "<p>本站為「院慶網站版面與內容架構」的技術示意，<b>非中央研究院官方網站、與中央研究院無關</b>。文字、年份、數據、名單、活動皆為示意，請勿引用或轉載。</p>" +
         "</div>" +
         "<div><h4>網站導覽</h4><ul>" + col.slice(0, half).join("") + "</ul></div>" +
         "<div><h4>&nbsp;</h4><ul>" + col.slice(half).join("") + "</ul></div>" +
-        "<div><h4>本院連結</h4><ul>" +
+        "<div><h4>官方連結（外部）</h4><ul>" +
           '<li><a href="https://www.sinica.edu.tw" target="_blank" rel="noopener">中央研究院官網</a></li>' +
-          '<li><a href="https://www.sinica.edu.tw" target="_blank" rel="noopener">院區交通與參訪</a></li>' +
-          '<li><a href="https://www.sinica.edu.tw" target="_blank" rel="noopener">新聞與公告</a></li>' +
-          '<li><a href="mailto:centennial@example.sinica.edu.tw">院慶籌備小組信箱</a></li>' +
+          '<li><a href="https://anniversary.sinica.edu.tw" target="_blank" rel="noopener">歷屆院慶網站</a></li>' +
+          '<li><a href="https://anniversary.sec.sinica.edu.tw/tpe70/" target="_blank" rel="noopener">院區70週年影像展</a></li>' +
         "</ul></div>" +
         '<div class="f-bottom">' +
-          "<span>© 2026 中央研究院院慶籌備工作小組（示意）。內容與圖片僅供技術展示。</span>" +
-          "<span>11529 臺北市南港區研究院路二段 128 號</span>" +
+          "<span>非官方示意站（Unofficial mockup）· 內容與版面僅供技術展示，請勿引用。</span>" +
+          "<span>© 2026 · 個人技術練習</span>" +
         "</div>" +
       "</div>";
     document.body.appendChild(el);
