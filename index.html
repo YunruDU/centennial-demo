@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中央研究院 百年院慶 2028（示意站）</title>
+<meta name="description" content="本站為中央研究院百年院慶（2028）網站之版面與內容架構示意，非官方網站。中研院 1928 年 6 月 9 日創立，2028 年迎接創院百年。">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+<link rel="stylesheet" href="css/style.css">
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script defer src="js/site.js"></script>
+</head>
+<body>
+
+<!-- ============================ 主視覺 + 倒數 ============================ -->
+<section class="hero">
+  <div class="hero__media">
+    <!-- 主視覺背景影片：YouTube，靜音，只循環「1:02 → 影片結束」這一段 -->
+    <div class="hero__yt"><div id="heroYT"></div></div>
+  </div>
+
+  <div class="wrap">
+    <p class="hero__eyebrow">Academia Sinica　100th Anniversary</p>
+    <h1 class="hero__title">百年中研<br>啟航 2028</h1>
+    <p class="hero__sub">1928 年 6 月 9 日創立於南京，2028 年 6 月 9 日迎接創院百年。</p>
+
+    <div class="countdown" data-countdown aria-label="距離百年院慶倒數"></div>
+
+    <p class="hero__note">倒數目標：2028 年 6 月 9 日（星期五）・院慶日</p>
+
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px">
+      <a class="btn btn--gold" href="events.html">認識百年系列活動</a>
+      <a class="btn btn--on-dark" href="chronicle.html">走進百年大事記</a>
+    </div>
+  </div>
+
+  <span class="hero__scroll">SCROLL</span>
+</section>
+
+<!-- ============================ 形象影片 ============================ -->
+<section class="section section--dark" id="film">
+  <div class="wrap">
+    <p class="kicker reveal">形象影片</p>
+    <h2 class="section-title reveal">一百年，這裡從未停止提問</h2>
+    <p class="section-lead reveal">從南京到南港，從一間庫房到三大學組、三十餘個研究所與研究中心。院慶形象影片將於 2027 年首映，以下為技術示意版本。</p>
+    <figure class="figure reveal" style="max-width:960px;margin-inline:auto;aspect-ratio:16/9">
+      <iframe style="width:100%;height:100%;border:0;display:block"
+              src="https://www.youtube-nocookie.com/embed/QBqknUQoz4s?start=8&amp;rel=0&amp;modestbranding=1"
+              title="中央研究院 院慶形象影片"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================ 你所不知道的中研院 ============================ -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="split split--media-right">
+      <figure class="figure reveal">
+        <img loading="lazy" decoding="async" src="https://yunrudu.github.io/openhouse-demo/assets/photos/2023/02.jpg" alt="院區一景（示意）">
+        <figcaption>南港院區・院區開放日（示意圖片）</figcaption>
+      </figure>
+      <div class="reveal">
+        <p class="kicker">你所不知道的中研院</p>
+        <h2 class="section-title">臺灣學術的最高殿堂，也是最日常的鄰居</h2>
+        <p class="section-lead">中央研究院直屬總統府，是全國最高學術研究機構，任務為人文與科學研究、指導與獎勵學術、培育高階研究人才。院區長年對外開放，年年舉辦院區開放日與科普活動。</p>
+        <div class="stat-row">
+          <div class="stat"><b>1928</b><span>創立年（南京）</span></div>
+          <div class="stat"><b>3</b><span>大學組</span></div>
+          <div class="stat"><b>32</b><span>研究所與研究中心</span></div>
+          <div class="stat"><b>~1,300</b><span>研究人員</span></div>
+        </div>
+        <p style="margin-top:1.6rem"><a class="btn btn--ghost" href="contributions.html">看「百大貢獻」→</a></p>
+        <p style="font-size:.8rem;color:var(--muted);margin-top:1rem">＊上列數字為概略示意，正式數據以本院公告為準。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 百大貢獻 摘要 ============================ -->
+<section class="section section--wash" id="contrib">
+  <div class="wrap">
+    <p class="kicker reveal">百大貢獻</p>
+    <h2 class="section-title reveal">一百項改變臺灣的研究時刻</h2>
+    <p class="section-lead reveal">從南島語族的語言地圖、臺灣史料的系統整理，到分子生物、地震與氣候研究、半導體材料與生醫技術——院慶將選出「百大貢獻」向社會說明。以下為示意卡片。</p>
+    <div class="card-grid">
+      <article class="card reveal">
+        <img loading="lazy" decoding="async" src="https://yunrudu.github.io/openhouse-demo/assets/photos/2022/04.jpg" alt="示意">
+        <div class="card__body">
+          <span class="card__tag">人文 ・ 語言</span>
+          <h3 class="card__title">南島語族的語言地圖</h3>
+          <p class="card__desc">跨數十年的田野調查與語料庫建置，奠定南島語比較研究的重要基礎。</p>
+          <span class="card__more">閱讀 →</span>
+        </div>
+      </article>
+      <article class="card reveal" data-delay="80">
+        <img loading="lazy" decoding="async" src="https://yunrudu.github.io/openhouse-demo/assets/photos/2023/05.jpg" alt="示意">
+        <div class="card__body">
+          <span class="card__tag">生命科學</span>
+          <h3 class="card__title">分子與細胞層級的疾病研究</h3>
+          <p class="card__desc">在病毒學、免疫學與癌症生物學上的長期投入，支援了公共衛生決策。</p>
+          <span class="card__more">閱讀 →</span>
+        </div>
+      </article>
+      <article class="card reveal" data-delay="160">
+        <img loading="lazy" decoding="async" src="https://yunrudu.github.io/openhouse-demo/assets/photos/2024/05.jpg" alt="示意">
+        <div class="card__body">
+          <span class="card__tag">數理科學</span>
+          <h3 class="card__title">地震、氣候與地球系統觀測</h3>
+          <p class="card__desc">長期觀測網與資料分析，協助臺灣面對地震與極端氣候的挑戰。</p>
+          <span class="card__more">閱讀 →</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 中研人的故事 ============================ -->
+<section class="section" id="people">
+  <div class="wrap">
+    <p class="kicker reveal">中研人的故事</p>
+    <h2 class="section-title reveal">在這裡，把一個問題做上一輩子</h2>
+    <p class="section-lead reveal">院慶訪談系列走訪不同世代的研究人員、技術人員與行政同仁。以下輪播為版面示意（可左右拖曳）。</p>
+
+    <div class="gallery reveal">
+      <div class="swiper">
+        <div class="swiper-wrapper">
+          <figure class="swiper-slide">
+            <img loading="lazy" decoding="async" src="https://yunrudu.github.io/openhouse-demo/assets/photos/2022/01.jpg" alt="訪談示意">
+            <figcaption>「資料要自己走到田野裡去拿。」— 人文組研究員（示意）</figcaption>
+          </figure>
+          <figure class="swiper-slide">
+            <img loading="lazy" decoding="async" src="https://yunrudu.github.io/openhouse-demo/assets/photos/2023/03.jpg" alt="訪談示意">
+            <figcaption>「儀器壞掉的那個晚上，我才真的懂它。」— 物理所技術員（示意）</figcaption>
+          </figure>
+          <figure class="swiper-slide">
+            <img loading="lazy" decoding="async" src="https://yunrudu.github.io/openhouse-demo/assets/photos/2024/04.jpg" alt="訪談示意">
+            <figcaption>「一株細胞養了三年，論文只有一頁。」— 生命科學組博士後（示意）</figcaption>
+          </figure>
+          <figure class="swiper-slide">
+            <img loading="lazy" decoding="async" src="https://yunrudu.github.io/openhouse-demo/assets/photos/2025/02.jpg" alt="訪談示意">
+            <figcaption>「開放日這天，我最喜歡看小朋友的表情。」— 科教推廣同仁（示意）</figcaption>
+          </figure>
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-button-next"></div>
+    </div>
+
+    <p style="margin-top:1.6rem"><a class="btn btn--ghost" href="centennial.html">更多影音與訪談 →</a></p>
+  </div>
+</section>
+
+<!-- ============================ 最新消息 ============================ -->
+<section class="section section--wash" id="news">
+  <div class="wrap">
+    <p class="kicker reveal">最新消息</p>
+    <h2 class="section-title reveal">近期院內動態</h2>
+    <ul class="news reveal">
+      <li><a href="https://www.sinica.edu.tw/news_card/55?pagenumber=1&amp;pagesize=30" target="_blank" rel="noopener">
+        <time datetime="2026-09-01">2026.09.01</time>
+        <span><span class="news__cat">會議活動</span><br><span class="news__ttl">中研院院區開放 10 月起 3 週末登場　逾 300 場科普活動</span></span>
+        <span aria-hidden="true">↗</span>
+      </a></li>
+      <li><a href="https://www.sinica.edu.tw/news_card/55?pagenumber=1&amp;pagesize=30" target="_blank" rel="noopener">
+        <time datetime="2026-08-31">2026.08.31</time>
+        <span><span class="news__cat">會議活動</span><br><span class="news__ttl">阿曼大學生完成中研院研究實習　雙邊科研合作從學生交流起步</span></span>
+        <span aria-hidden="true">↗</span>
+      </a></li>
+      <li><a href="https://www.sinica.edu.tw/news_card/55?pagenumber=1&amp;pagesize=30" target="_blank" rel="noopener">
+        <time datetime="2026-08-11">2026.08.11</time>
+        <span><span class="news__cat">學術榮譽</span><br><span class="news__ttl">生化所呂桐睿所長獲頒 2026 年「羅伊·L·惠斯勒國際醣化學獎」</span></span>
+        <span aria-hidden="true">↗</span>
+      </a></li>
+      <li><a href="https://www.sinica.edu.tw/news_content/55/3832" target="_blank" rel="noopener">
+        <time datetime="2026-06-18">2026.06.18</time>
+        <span><span class="news__cat">院務訊息</span><br><span class="news__ttl">中央研究院院長交接典禮　陳建仁接任第 13 任院長</span></span>
+        <span aria-hidden="true">↗</span>
+      </a></li>
+    </ul>
+    <p style="font-size:.8rem;color:var(--muted);margin-top:1.4rem">＊本區為示意，內容擷取自
+      <a href="https://www.sinica.edu.tw/news_card/55" target="_blank" rel="noopener" style="color:var(--teal);font-weight:700">中央研究院官網新聞</a>，實際請以官網為準。</p>
+  </div>
+</section>
+
+<!-- ============================ 系列活動 CTA ============================ -->
+<section class="section section--dark" style="text-align:center">
+  <div class="wrap">
+    <p class="kicker reveal" style="justify-content:center">2028.06.09</p>
+    <h2 class="section-title reveal">和我們一起，走完這一百年的最後一哩</h2>
+    <p class="section-lead reveal" style="margin-inline:auto">院慶系列活動自 2027 年（民國 116 年）起陸續展開，橫跨展覽、論壇、院區開放、出版與國際交流。</p>
+    <div class="reveal" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a class="btn btn--gold" href="events.html">查看完整活動時程</a>
+      <a class="btn btn--on-dark" href="links.html">相關連結與合作機構</a>
+    </div>
+  </div>
+</section>
+
+<!-- 主視覺背景：YouTube IFrame API（靜音，只循環「1:02 → 影片結束」這一段） -->
+<script>
+(function () {
+  var VID = "QBqknUQoz4s", LOOP_START = 62, START = LOOP_START, player, posterShown = false;
+  // 靜態備援主視覺（影片無法播時使用）：站內院區空拍圖
+  var POSTER = "assets/img/campus/openhouse_campus_2025.jpg";
+
+  // 影片無法播放時（file://、被擋、embed 失敗…）→ 改用靜態主視覺圖，移除 YouTube iframe
+  function showPoster() {
+    if (posterShown) return;
+    posterShown = true;
+    var media = document.querySelector(".hero__media");
+    if (media) {
+      media.style.backgroundImage = "url('" + POSTER + "')";
+      media.style.backgroundSize = "cover";
+      media.style.backgroundPosition = "center";
+    }
+    var yt = document.querySelector(".hero__yt");
+    if (yt) yt.remove();
+  }
+
+  // 以 file:// 直接開啟時，YouTube 會因為沒有網域（origin=null）而拒播並丟「錯誤 153」，
+  // 此時改用靜態主視覺圖，並把「形象影片」區塊換成連往 YouTube 的縮圖連結。
+  if (location.protocol === "file:") {
+    showPoster();
+    var filmFig = document.querySelector("#film .figure");
+    if (filmFig) {
+      filmFig.innerHTML =
+        '<a href="https://youtu.be/' + VID + '?t=8" target="_blank" rel="noopener" ' +
+        'style="display:block;position:relative">' +
+          '<img src="https://i.ytimg.com/vi/' + VID + '/maxresdefault.jpg" alt="院慶形象影片" ' +
+          'style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block">' +
+          '<span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;' +
+          'font-size:1rem;color:#fff;background:rgba(8,26,30,.45)">▶　在 YouTube 觀看</span>' +
+        '</a>';
+    }
+    return;
+  }
+
+  var tag = document.createElement("script");
+  tag.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(tag);
+
+  window.onYouTubeIframeAPIReady = function () {
+    player = new YT.Player("heroYT", {
+      host: "https://www.youtube-nocookie.com",
+      videoId: VID,
+      playerVars: {
+        autoplay: 1, mute: 1, controls: 0, start: START, playsinline: 1,
+        modestbranding: 1, rel: 0, disablekb: 1, fs: 0, iv_load_policy: 3,
+        origin: location.origin
+      },
+      events: {
+        onReady: function (e) {
+          e.target.mute();
+          e.target.seekTo(LOOP_START, true);
+          e.target.playVideo();
+          window.__heroYTPlayer = e.target;   // 讓 site.js 能在捲過 hero 時暫停影片
+          // 只循環「1:02 → 結束」：播到影片尾端（或被拉出區間）就跳回 1:02
+          setInterval(function () {
+            if (!e.target || typeof e.target.getCurrentTime !== "function") return;
+            var t = e.target.getCurrentTime();
+            var end = e.target.getDuration ? e.target.getDuration() : 0;
+            if ((end && t >= end - 0.4) || t < LOOP_START - 0.3) e.target.seekTo(LOOP_START, true);
+          }, 200);
+          // 有些瀏覽器 autoplay 會延遲，導致 YouTube 顯示置中大標題；補幾次 play，並在首次互動時再踢一次
+          var tries = 0;
+          var kick = setInterval(function () {
+            if (++tries > 6 || e.target.getPlayerState() === YT.PlayerState.PLAYING) { clearInterval(kick); return; }
+            e.target.mute(); e.target.playVideo();
+          }, 700);
+          var once = function () {
+            e.target.mute(); e.target.playVideo();
+            window.removeEventListener("pointerdown", once);
+            window.removeEventListener("scroll", once);
+          };
+          window.addEventListener("pointerdown", once, { passive: true });
+          window.addEventListener("scroll", once, { passive: true });
+          // 保險：8 秒後若仍未真的播起來（被擋 / embed 失敗），改用靜態圖
+          setTimeout(function () {
+            var st = e.target.getPlayerState ? e.target.getPlayerState() : -1;
+            if (st !== YT.PlayerState.PLAYING && st !== YT.PlayerState.BUFFERING) showPoster();
+          }, 8000);
+        },
+        onError: function () { showPoster(); },   // 100/101/150 等（影片不存在、不允許嵌入…）
+        onStateChange: function (e) {
+          if (e.data === YT.PlayerState.ENDED) { player.seekTo(LOOP_START, true); player.playVideo(); }
+        }
+      }
+    });
+  };
+})();
+</script>
+
+</body>
+</html>

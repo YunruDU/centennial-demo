@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>百年院區（示意站）｜中央研究院 百年院慶 2028</title>
+<meta name="description" content="以捲動敘事回顧中央研究院院區的百年變遷：從南京、楊梅到南港。本站為示意站，內容與圖片為示意。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script defer src="js/site.js"></script>
+<style>
+  /* 本頁專用：院區變遷時間軸（左右交錯的圖文對照，居中收攏、間距節制） */
+  .scrolly {
+    max-width: 1060px; margin-inline: auto;
+    padding: clamp(28px, 6vw, 72px) clamp(20px, 5vw, 48px) clamp(8px, 3vw, 32px);
+  }
+  .scrolly__step {
+    display: grid;
+    grid-template-columns: minmax(0, 400px) minmax(0, 42ch);
+    justify-content: center;
+    gap: clamp(28px, 5vw, 64px);
+    align-items: center;
+    padding-block: clamp(44px, 8vh, 92px);
+  }
+  .scrolly__step + .scrolly__step { border-top: 1px solid var(--line); }
+  /* 偶數步：圖文左右對調（圖在右） */
+  .scrolly__step:nth-child(even) { grid-template-columns: minmax(0, 42ch) minmax(0, 400px); }
+  .scrolly__step:nth-child(even) .media { order: 2; }
+
+  /* 圖片＝裱框相片：原比例不裁切、白邊＋細框＋陰影 */
+  .scrolly__step .media { position: relative; }
+  .scrolly__step .media a { position: relative; display: block; }
+  .scrolly__step .media img {
+    display: block; width: 100%; height: auto;
+    background: #fff; padding: 8px;
+    border: 1px solid var(--line); border-radius: 2px;
+    box-shadow: 0 26px 50px -30px rgba(20,40,44,.55);
+  }
+  .scrolly__step .media a::after {
+    content: "↗ 院區70週年影像展"; position: absolute; left: 14px; bottom: 14px;
+    font-size: .72rem; letter-spacing: .06em; color: #fff;
+    background: rgba(15,74,84,.88); padding: .35em .8em; border-radius: 3px;
+  }
+
+  .scrolly__step .text { max-width: 42ch; }
+  .scrolly__step .yr {
+    display: flex; align-items: center; gap: .7em;
+    font-family: var(--sans); font-weight: 700; letter-spacing: .12em;
+    color: var(--gold); font-size: .82rem; margin: 0 0 .9rem;
+  }
+  .scrolly__step .yr::before { content: ""; width: 28px; height: 1px; background: var(--gold-soft); flex: none; }
+  .scrolly__step .text h3 { font-size: clamp(1.5rem, 3.4vw, 2.3rem); margin: 0 0 .5em; color: var(--teal); line-height: 1.25; }
+  .scrolly__step .text p { color: var(--muted); margin: 0; font-size: 1.02rem; }
+  .scrolly__step .text .more {
+    display: inline-flex; margin-top: 1.3em; font-size: .9rem; font-weight: 700; color: var(--teal);
+  }
+  .scrolly__step .text .more:hover { color: var(--gold); }
+
+  @media (max-width: 820px) {
+    /* 手機：單欄，圖在上、文字在下，間距收緊 */
+    .scrolly__step,
+    .scrolly__step:nth-child(even) { grid-template-columns: 1fr; gap: clamp(18px, 5vw, 28px); padding-block: clamp(40px, 9vw, 60px); }
+    .scrolly__step:nth-child(even) .media { order: 0; }
+    .scrolly__step .media a { max-width: 460px; margin-inline: auto; }
+    .scrolly__step .media img { max-height: 56vh; width: auto; max-width: 100%; margin-inline: auto; }
+    .scrolly__step .text { max-width: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="page-hero" style="background-image:url('assets/img/history/ch2_04_campus_view_1961.jpg')">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">首頁</a> ／ 百年院區</p>
+    <h1>百年院區</h1>
+    <p>南京 ・ 楊梅 ・ 南港。往下捲動，看院區如何長成今天的樣子。點圖片可前往「院區70週年影像展」看更多照片。</p>
+  </div>
+</header>
+
+<div class="scrolly">
+  <section class="scrolly__step">
+    <div class="media"><a href="https://anniversary.sec.sinica.edu.tw/tpe70/1.0_1.html" target="_blank" rel="noopener"><img src="assets/img/history/ch1_02_hq_building_nanjing1935.jpg" alt="南京總辦事處（示意）"></a></div>
+    <div class="text"><div>
+      <p class="yr">1928 – 1948 ・ 南京</p>
+      <h3>從一紙聘書開始</h3>
+      <p>中央研究院創立於南京，首批研究所分散於城內外。抗戰期間院務隨政府西遷，於後方賡續研究。</p>
+      <a class="more" href="https://anniversary.sec.sinica.edu.tw/tpe70/1.0_1.html" target="_blank" rel="noopener">↗ 看「1953 以前」影像</a>
+    </div></div>
+  </section>
+
+  <section class="scrolly__step">
+    <div class="media"><a href="https://anniversary.sec.sinica.edu.tw/tpe70/1.0_1.html" target="_blank" rel="noopener"><img src="assets/img/history/ch1_03_yangmei_warehouse.jpg" alt="楊梅倉庫（示意）"></a></div>
+    <div class="text"><div>
+      <p class="yr">1949 – 1954 ・ 桃園楊梅</p>
+      <h3>把一座研究院裝進倉庫</h3>
+      <p>遷臺初期，史語所等單位暫置楊梅倉庫，在克難環境中保全善本、拓片與考古典藏。</p>
+      <a class="more" href="https://anniversary.sec.sinica.edu.tw/tpe70/1.0_1.html" target="_blank" rel="noopener">↗ 看「1953 以前」影像</a>
+    </div></div>
+  </section>
+
+  <section class="scrolly__step">
+    <div class="media"><a href="https://anniversary.sec.sinica.edu.tw/tpe70/2.0_1.html" target="_blank" rel="noopener"><img src="assets/img/history/ch2_02_first_gate_1950s.jpg" alt="第一代院區大門（示意）"></a></div>
+    <div class="text"><div>
+      <p class="yr">1954 – 1963 ・ 南港（起建）</p>
+      <h3>第一代大門與院區交通車</h3>
+      <p>院本部與各所陸續遷入南港，院區道路、大門與往返市區的交通車逐步成形，學術聚落開始生長。</p>
+      <a class="more" href="https://anniversary.sec.sinica.edu.tw/tpe70/2.0_1.html" target="_blank" rel="noopener">↗ 看「1954–1963」影像</a>
+    </div></div>
+  </section>
+
+  <section class="scrolly__step">
+    <div class="media"><a href="https://anniversary.sec.sinica.edu.tw/tpe70/3.0_1.html" target="_blank" rel="noopener"><img src="assets/img/history/ch5_01_gate_widened_1968.jpg" alt="院區大門拓寬（示意）"></a></div>
+    <div class="text"><div>
+      <p class="yr">1964 – 1973 ・ 南港</p>
+      <h3>大門拓寬</h3>
+      <p>因應人員與車流成長，主要出入口改建拓寬，奠定今日院區路廓的雛形。</p>
+      <a class="more" href="https://anniversary.sec.sinica.edu.tw/tpe70/3.0_1.html" target="_blank" rel="noopener">↗ 看「1964–1973」影像</a>
+    </div></div>
+  </section>
+
+  <section class="scrolly__step">
+    <div class="media"><a href="https://anniversary.sec.sinica.edu.tw/tpe70/5.0_1.html" target="_blank" rel="noopener"><img src="assets/img/history/ch6_02_chem_building_1983.jpg" alt="研究大樓（示意）"></a></div>
+    <div class="text"><div>
+      <p class="yr">1974 – 1993 ・ 南港</p>
+      <h3>研究大樓群起</h3>
+      <p>數學、化學、物理等研究大樓相繼落成，院區從點狀建築連成綿密的研究網絡。</p>
+      <a class="more" href="https://anniversary.sec.sinica.edu.tw/tpe70/5.0_1.html" target="_blank" rel="noopener">↗ 看「1984–1993」影像</a>
+    </div></div>
+  </section>
+
+  <section class="scrolly__step">
+    <div class="media"><a href="https://anniversary.sec.sinica.edu.tw/tpe70/8.0_1.html" target="_blank" rel="noopener"><img src="assets/img/campus/openhouse_campus_2025.jpg" alt="對外開放的院區 ・ 院區開放日"></a></div>
+    <div class="text"><div>
+      <p class="yr">2014 – 現今 ・ 南港</p>
+      <h3>對外開放的院區</h3>
+      <p>今日院區綠意盎然，年年舉辦院區開放日，是研究重鎮，也是南港居民散步的後花園。</p>
+      <a class="more" href="https://anniversary.sec.sinica.edu.tw/tpe70/8.0_1.html" target="_blank" rel="noopener">↗ 看「2014–現今」影像</a>
+    </div></div>
+  </section>
+</div>
+
+<!-- 互動地圖 placeholder -->
+<section class="section section--wash">
+  <div class="wrap" style="text-align:center">
+    <p class="kicker reveal" style="justify-content:center">院區變遷互動地圖</p>
+    <h2 class="section-title reveal">在地圖上，拉動時間軸</h2>
+    <p class="section-lead reveal" style="margin-inline:auto">正式版將提供可縮放的院區地圖，拖動年份即可切換不同時期的院區範圍、建築與道路。</p>
+    <div class="reveal" style="max-width:900px;margin-inline:auto;aspect-ratio:16/9;border:1px dashed var(--gold-soft);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;color:var(--muted);background:repeating-linear-gradient(45deg,transparent,transparent 12px,rgba(176,136,59,.06) 12px,rgba(176,136,59,.06) 24px)">
+      互動地圖（規劃中）
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

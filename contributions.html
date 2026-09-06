@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>百大貢獻（示意站）｜中央研究院 百年院慶 2028</title>
+<meta name="description" content="院慶「百大貢獻」精選：跨越三大學組的代表性研究成果。本站為示意站，內容為版面示意。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script defer src="js/site.js"></script>
+<style>
+  .filter { display:flex; gap:10px; flex-wrap:wrap; margin: 0 0 2.4rem; }
+  .filter button {
+    font-family: var(--sans); font-size:.9rem; font-weight:700; cursor:pointer;
+    padding:.5em 1.2em; border-radius:99px; border:1px solid var(--line);
+    background:var(--paper); color:var(--muted); transition:all .2s;
+  }
+  .filter button[aria-pressed="true"] { background:var(--teal); color:#fff; border-color:var(--teal); }
+  .card[hidden] { display:none; }
+  .count-num { font-family:var(--serif); font-weight:900; font-size:clamp(3rem,12vw,7rem); color:var(--gold); line-height:1; }
+</style>
+</head>
+<body>
+
+<header class="page-hero" style="background-image:url('https://yunrudu.github.io/openhouse-demo/assets/photos/2023/05.jpg')">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">首頁</a> ／ 百大貢獻</p>
+    <h1>百大貢獻</h1>
+    <p>一百年，一百個「因為有人堅持」的研究時刻。以下為示意精選，正式清單將於 2027 年分批公布。</p>
+  </div>
+</header>
+
+<section class="section" style="text-align:center">
+  <div class="wrap">
+    <span class="count-num reveal">100</span>
+    <p class="section-lead reveal" style="margin:1rem auto 0">項研究貢獻，橫跨數理科學、生命科學、人文及社會科學三大學組。</p>
+  </div>
+</section>
+
+<section class="section section--wash">
+  <div class="wrap">
+    <div class="filter" role="group" aria-label="依學組篩選">
+      <button data-filter="all" aria-pressed="true">全部</button>
+      <button data-filter="sci" aria-pressed="false">數理科學</button>
+      <button data-filter="life" aria-pressed="false">生命科學</button>
+      <button data-filter="hum" aria-pressed="false">人文及社會</button>
+    </div>
+
+    <div class="card-grid" id="grid">
+      <article class="card reveal" data-cat="hum"><img src="https://yunrudu.github.io/openhouse-demo/assets/photos/2022/01.jpg" alt="示意"><div class="card__body">
+        <span class="card__tag">人文及社會</span><h3 class="card__title">南島語族語言地圖</h3>
+        <p class="card__desc">跨數十年田野與語料庫建置，奠定南島語比較研究基礎。</p></div></article>
+
+      <article class="card reveal" data-cat="hum"><img src="https://yunrudu.github.io/openhouse-demo/assets/photos/2022/05.jpg" alt="示意"><div class="card__body">
+        <span class="card__tag">人文及社會</span><h3 class="card__title">臺灣史料的系統整理</h3>
+        <p class="card__desc">檔案、方志與民間文書的數位化與校釋，支撐臺灣史研究。</p></div></article>
+
+      <article class="card reveal" data-cat="hum"><img src="https://yunrudu.github.io/openhouse-demo/assets/photos/2023/03.jpg" alt="示意"><div class="card__body">
+        <span class="card__tag">人文及社會</span><h3 class="card__title">漢籍電子文獻資料庫</h3>
+        <p class="card__desc">大規模古籍全文檢索系統，成為全球漢學研究基礎設施。</p></div></article>
+
+      <article class="card reveal" data-cat="sci"><img src="https://yunrudu.github.io/openhouse-demo/assets/photos/2024/05.jpg" alt="示意"><div class="card__body">
+        <span class="card__tag">數理科學</span><h3 class="card__title">化學反應動力學</h3>
+        <p class="card__desc">分子束交叉實驗方法對反應機制的解析，1986 年獲諾貝爾化學獎。</p></div></article>
+
+      <article class="card reveal" data-cat="sci"><img src="https://yunrudu.github.io/openhouse-demo/assets/photos/2024/01.jpg" alt="示意"><div class="card__body">
+        <span class="card__tag">數理科學</span><h3 class="card__title">地震與地體構造觀測</h3>
+        <p class="card__desc">長期觀測網與資料分析，協助臺灣面對地震風險。</p></div></article>
+
+      <article class="card reveal" data-cat="sci"><img src="https://yunrudu.github.io/openhouse-demo/assets/photos/2025/04.jpg" alt="示意"><div class="card__body">
+        <span class="card__tag">數理科學</span><h3 class="card__title">天文與電波觀測參與</h3>
+        <p class="card__desc">參與國際電波望遠鏡與次毫米波陣列計畫，投入宇宙結構研究。</p></div></article>
+
+      <article class="card reveal" data-cat="life"><img src="https://yunrudu.github.io/openhouse-demo/assets/photos/2023/05.jpg" alt="示意"><div class="card__body">
+        <span class="card__tag">生命科學</span><h3 class="card__title">病毒學與疫苗研究</h3>
+        <p class="card__desc">病原分子機制與檢測平台，於數次公共衛生事件中提供支援。</p></div></article>
+
+      <article class="card reveal" data-cat="life"><img src="https://yunrudu.github.io/openhouse-demo/assets/photos/2025/02.jpg" alt="示意"><div class="card__body">
+        <span class="card__tag">生命科學</span><h3 class="card__title">醣分子與化學生物學</h3>
+        <p class="card__desc">醣化學合成方法學，應用於疫苗與新藥開發。</p></div></article>
+
+      <article class="card reveal" data-cat="life"><img src="https://yunrudu.github.io/openhouse-demo/assets/photos/2022/06.jpg" alt="示意"><div class="card__body">
+        <span class="card__tag">生命科學</span><h3 class="card__title">生物多樣性與生態長期研究</h3>
+        <p class="card__desc">臺灣物種調查與生態系觀測，支援保育政策與氣候調適。</p></div></article>
+    </div>
+    <p style="font-size:.82rem;color:var(--muted);margin-top:2rem">＊以上為版面與內容示意，非正式評選結果。</p>
+  </div>
+</section>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var btns = document.querySelectorAll(".filter button");
+    var cards = document.querySelectorAll("#grid .card");
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", "true");
+        var f = b.dataset.filter;
+        cards.forEach(function (c) {
+          c.hidden = !(f === "all" || c.dataset.cat === f);
+        });
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
