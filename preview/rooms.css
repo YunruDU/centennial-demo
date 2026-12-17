@@ -1,0 +1,158 @@
+.sinicaHall{position:relative;isolation:isolate;overflow:hidden;color:#fff8e8;height:calc(100svh - var(--bar));min-height:440px;font:400 clamp(16px,1.45vw,26px)/1.5 var(--serif);touch-action:pan-y;user-select:none}
+.sinicaHall button:hover,.sinicaHall button:focus-visible{color:#ffcf82}
+.sinicaHall button:focus-visible{outline:2px solid #ffcf82;outline-offset:2px}
+.passage{background:linear-gradient(to top,#0d0804ed,transparent 23%),linear-gradient(90deg,#0a0705a1,transparent 43%),url(passage.png) center/100% 100% no-repeat #271406}
+.vault{background:radial-gradient(ellipse at 66% 43%,#193d35,#081c1b 46%,#030d0e 85%)}
+.museumCopy{position:absolute;left:6%;width:39%;top:43%;transform:translateY(-50%);letter-spacing:.09em;z-index:2;text-shadow:0 2px 18px #0007}
+.museumCopy strong{display:block;font:400 min(13vw,24svh)/1 Georgia,serif;letter-spacing:-.055em;margin:.12em 0}
+.museumCopy h1{font:500 clamp(30px,3.4vw,72px)/1.35 var(--serif);letter-spacing:.06em;text-wrap:balance}
+.museumCopy p{margin:1.2em 0 0;font-size:.96em}
+.openEntry{letter-spacing:.09em;border-bottom:1px solid #ffedc177;padding-bottom:.24em}
+.vault .museumCopy{left:7.4%;width:36%;top:46%}
+.vault strong{color:#f2ce85;font-size:min(10vw,18svh);margin:.22em 0}
+.vault strong small{font-size:.25em;color:#fff3db;letter-spacing:.015em;margin-left:.45em}
+.vault h1{font-size:clamp(30px,3.75vw,76px)}
+.vault .openEntry{margin-top:1.9em}
+.previewNote{display:block;font:400 max(12px,.84vw)/1.4 var(--serif);color:#cec7b8;margin-top:1.5em;letter-spacing:.05em}
+.walls{position:absolute;inset:0;pointer-events:none}
+.wallArt{pointer-events:auto;position:absolute;top:13%;right:4%;height:61%;width:36%;transform-origin:right center;background:linear-gradient(120deg,#f2ce8c,#633812 29%,#dfa45b 63%,#4f2c0f);padding:clamp(6px,.7vw,14px);box-shadow:inset 0 0 0 2px #39220d,0 0 0 3px #1b0c04,6px 9px 14px #100600e6,0 -12px 45px #ffbd544d;will-change:transform}
+.wallArt img{background:#dfccb0;object-fit:contain;width:100%;height:100%;display:block;border:clamp(5px,.77vw,15px) solid #dfccb0;filter:sepia(.18);pointer-events:none}
+.wallArt:after{content:"";position:absolute;inset:0;background:linear-gradient(124deg,#ffe4b323,transparent 52%,#46190322);box-shadow:inset 2px 2px 5px #fff4c788}
+.wallArt:hover:after{box-shadow:0 0 36px #ffd18980}
+.roomControls{position:absolute;z-index:4;bottom:3.4%;left:4%;right:4%;display:flex;align-items:center;gap:1.3vw}
+.roomControls button{display:grid;place-items:center;min-width:40px;min-height:44px}
+.way{font:300 30px/1 Georgia}
+.directory svg{width:26px;height:26px}
+.timeTrack{display:flex;flex:1;overflow-x:auto;position:relative;scrollbar-width:none;scroll-behavior:smooth;min-width:0;padding:2px 0}
+.timeTrack button{position:relative;flex:1 0 max(54px,4vw);font:400 clamp(14px,1.05vw,21px) Georgia;gap:6px}
+.timeTrack button:before{content:"";position:absolute;top:10px;left:0;width:100%;height:1px;background:#ffefccaa}
+.timeTrack i{width:7px;height:7px;background:currentColor;border-radius:50%;position:absolute;top:7px}
+.timeTrack span{margin-top:21px}
+.timeTrack [aria-pressed=true]{color:#ffcc73}
+.timeTrack [aria-pressed=true] i{box-shadow:0 0 12px #ffab34;transform:scale(1.8)}
+.timeTrack button:focus-visible{outline-offset:-2px}
+.specimen{display:block;width:100%;height:100%;background-repeat:no-repeat;pointer-events:none}
+.sheetArt{background-image:url(collection.png);background-size:300% 300%}
+.firstArt{background-image:url(oracle.png);background-size:contain;background-position:center!important}
+.objectView{position:absolute;mix-blend-mode:screen;right:1%;top:2%;height:82%;width:59%;display:grid;place-items:center;overflow:hidden;cursor:zoom-in;container-type:size}
+.objectView .sheetArt{height:min(100cqh,100cqw);width:min(100cqh,100cqw)}
+.objectView.enlarged{cursor:move;touch-action:none}
+.objectView:not(.enlarged) .specimen{transition:transform .4s}
+.vault .way{border:1px solid #f6e3c6aa;border-radius:50%;width:clamp(46px,4vw,72px);aspect-ratio:1}
+.lens{display:flex;align-items:center;gap:.5em;margin:auto;font-size:18px}
+.lens button:nth-child(2){width:4em;font-size:16px;border-bottom:1px solid #fff6}
+.samples{display:flex;gap:1vw;border-right:1px solid #fff6;padding-right:2vw;mix-blend-mode:screen}
+.samples button{width:clamp(48px,4.2vw,84px);aspect-ratio:1;opacity:.66}
+.samples button:first-child{opacity:1;border-bottom:2px solid #efc573}
+.samples button:hover{opacity:1}
+.exList{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:1em}
+.exList button{display:flex;align-items:center;gap:12px;text-align:left;border-top:1px solid #a1886444;padding:9px 0;font:500 16px/1.5 var(--serif)}
+.inside .exList img,.exList .specimen{width:76px;height:76px;object-fit:contain;margin:0;flex:none}
+.exList .specimen{background-color:#000}
+.exFilters{display:flex;flex-wrap:wrap;gap:15px}
+.exFilters [aria-pressed=true]{color:#904124;border-bottom:1px solid}
+html:lang(en) .museumCopy h1{font-size:clamp(24px,3.1vw,56px);letter-spacing:0}
+html:lang(en) .museumCopy{letter-spacing:.02em}
+@media(max-aspect-ratio:6/5){
+ .sinicaHall{min-height:540px}
+ .passage{background-size:cover;background-position:57% center}
+ .passage:before{content:"";position:absolute;inset:0;background:linear-gradient(#150c06e6,transparent 67%,#140c08bb)}
+ .sinicaHall .museumCopy{top:4%;left:6%;width:88%;transform:none}
+ .sinicaHall .museumCopy strong{font-size:min(17vw,10svh);margin:.09em 0}
+ .sinicaHall .museumCopy h1,html:lang(en) .sinicaHall .museumCopy h1{font-size:min(7.3vw,4.4svh);line-height:1.2}
+ .sinicaHall .museumCopy p{margin:.6em 0 0;font-size:15px}
+ .vault .museumCopy p{display:inline-block;margin-right:1em}
+ .vault .openEntry{margin-top:.65em;font-size:15px}
+ .previewNote{margin-top:.55em}
+ .wallArt{top:41%;right:10%;width:80%;height:41%;transform-origin:center}
+ .objectView{top:40%;width:94%;right:3%;height:46%}
+ .roomControls{gap:3px;left:2%;right:2%;bottom:2.3%}
+ .roomControls .way{font-size:25px}
+ .samples{display:none}
+ .exList{grid-template-columns:1fr}
+ .vault .way{margin:0 5px}
+ html:lang(en) .sinicaHall .museumCopy h1{font-size:min(5.5vw,3.45svh)}
+}
+@media(max-height:580px) and (orientation:landscape){
+ .sinicaHall{min-height:300px;font-size:14px}
+ .sinicaHall .museumCopy strong{font-size:15svh}
+ .sinicaHall .museumCopy h1,html:lang(en) .sinicaHall .museumCopy h1{font-size:min(3.15vw,6svh)}
+ .sinicaHall .museumCopy p,.vault .openEntry,.previewNote{margin-top:.4em}
+ .roomControls{bottom:1%;gap:4px}
+ .samples button{width:44px}
+ .objectView{height:76%}
+}
+@media(prefers-reduced-motion:reduce){.timeTrack{scroll-behavior:auto}}
+.sinicaHall{padding:0}.sinicaHall button{line-height:1.35}
+.museumCopy h1{margin:0}
+.sinicaHall .museumCopy strong{font-variant-numeric:lining-nums}
+.vault .objectView{line-height:0}
+.sinicaHall .samples button{padding:0}
+@media(min-width:1250px){.timeTrack button{flex:1 0 4.8%}}
+@media(max-aspect-ratio:6/5) and (min-height:740px){.vault .museumCopy{top:6%}.vault .objectView{top:37%;height:47%}.wallArt{top:38%;height:43%}}
+.walkDistance{position:relative;overflow:visible;background:#180f07;overflow-anchor:none}
+.walkDistance .passage{position:sticky;top:var(--bar);min-height:0;touch-action:pan-y pinch-zoom}
+.walkDistance .wallArt{z-index:auto}
+.walkDistance .walls{isolation:isolate}
+.walkDistance .scrollGuide{position:absolute;left:6%;bottom:18%;font:400 clamp(13px,1vw,18px)/1.6 var(--serif);color:#f4dcb0;letter-spacing:.11em;text-shadow:0 1px 5px #000;pointer-events:none}
+.walkDistance .passage:after{content:"";position:absolute;left:0;bottom:0;height:3px;width:var(--walkProgress,0%);background:#ecbd71;pointer-events:none}
+.walkDistance .timeTrack{touch-action:pan-x pan-y}
+@media(max-aspect-ratio:6/5){.walkDistance .scrollGuide{left:0;right:0;bottom:11.6%;text-align:center}}
+@media(max-height:690px){.walkDistance .scrollGuide{display:none}}
+@media(max-height:550px) and (orientation:landscape){.passage .museumCopy{top:40%}.passage .museumCopy strong{font-size:14svh}.passage .roomControls{bottom:.5%}}
+@media(prefers-reduced-motion:reduce){.walkDistance .timeTrack{scroll-behavior:auto}}
+.collection .vault{position:sticky;top:var(--bar);min-height:0;touch-action:pan-y pinch-zoom}
+.collection .vault::after{content:'';position:absolute;bottom:0;left:0;width:var(--progress);height:3px;background:#f7c374;transition:width .5s}
+.vault[data-scene=ring]{background:radial-gradient(ellipse at 71% 44%,#100603,#080605 44%,#140f0b 95%)}
+.vault[data-scene=quantum]{background:radial-gradient(ellipse at 70% 47%,#07273f,#050d19 58%,#03060c)}
+.vault[data-scene=quantum] strong{color:#92dafa}
+.vault[data-scene=quantum] h1{font-size:min(3.2vw,6svh)}
+.cover0,.cover1{background:center/contain no-repeat url(ring.webp)}
+.cover1{background-image:url(quantum.jpg)}
+.objectView video{object-fit:contain;min-width:0;min-height:0}
+.filmSwitch,.turnHint{font:14px/1.4 var(--serif);letter-spacing:.08em;color:#fae4bf}
+.filmSwitch{position:absolute;top:3%;right:4%;padding:10px;z-index:3}
+.turnHint{display:block;margin-top:1.4em}
+@media(max-aspect-ratio:6/5){
+.vault .filmSwitch{top:1%;right:2%;font-size:12px}
+.vault .museumCopy{pointer-events:none}
+.vault .openEntry{pointer-events:auto}
+.vault .museumCopy>div{font-size:min(3.4vw,16px);max-width:76%}
+.vault .turnHint{margin-top:.5em;font-size:12px}
+.vault .objectView{top:39%;height:48%}
+.vault .museumCopy p{font-size:min(3.5vw,15px)}
+.vault .previewNote{font-size:11px}
+}
+@media(max-height:680px){.turnHint{display:none}.vault .museumCopy{top:40%}}
+@media(max-height:680px) and (max-aspect-ratio:6/5){.vault .museumCopy{top:2%}}
+@media(prefers-reduced-motion:reduce){.collection .vault::after{transition:none}}
+@media(max-aspect-ratio:6/5){.vault[data-scene=quantum] .museumCopy h1{font-size:min(7vw,4.4svh)}html:lang(en) .vault[data-scene=quantum] .museumCopy h1{font-size:min(5.5vw,3.45svh)}}
+@media(max-height:680px) and (max-aspect-ratio:6/5){html:lang(en) .vault .previewNote{display:none}}
+.discover{background:#08131d;color:#ffefd3}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1.4vw}
+.pair>*{display:flex;position:relative;align-items:end;isolation:isolate;overflow:hidden;background:#050608;text-align:left;padding:clamp(22px,3vw,55px);min-height:clamp(280px,30vw,610px);color:#fff2d7}
+.pair img,.pair>*:after{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:-2;transition:transform 1s}
+.pair>*:after{content:"";z-index:-1;background:linear-gradient(transparent 44%,#04070bee)}
+.pair>*:hover img{transform:scale(1.08)}
+.pair strong,.fieldBtn span{display:block;font:500 clamp(22px,2.1vw,44px)/1.45 var(--serif);margin:.25em 0}
+.archivePair img{object-fit:cover;object-position:50% 20%}
+.archivePair button img{object-fit:contain;background:#eee6d4}
+.archivePair a{border-bottom:1px solid}
+.paper .archivePair :is(a,button):hover{color:#ffe699}
+.fieldTitle{text-align:center;margin:2em 0 .5em}
+.fieldBtn img{width:100%;height:clamp(145px,15vw,300px);object-fit:contain}
+.fieldBtn small{color:#795226}
+.units a{display:block;padding:14px 0;border-bottom:1px solid #fff4}
+.units small{display:block;color:white}
+.filmButtons{display:flex;gap:14px;flex-wrap:wrap;margin-top:20px}
+.roomQuery{background:transparent;border:1px solid #d1b880;color:white;padding:12px;font-size:16px}
+.roomQuery::placeholder{color:#eee}
+.campus .card{padding-block:4vw}
+@media(prefers-reduced-motion:no-preference) and (min-width:761px){
+@supports(animation-timeline:view()){.campus .card{animation:showSite linear both;animation-timeline:view();animation-range:entry 0% entry 100%}@keyframes showSite{from{opacity:.25;transform:translateY(45px)}to{opacity:1;transform:none}}}}
+@media(max-width:760px){.pair{grid-template-columns:1fr;gap:14px}.discover .row{flex-wrap:wrap}.discover h2{font-size:30px}}
+.roomControls .directory{font-size:14px;gap:3px;min-width:40px;padding:0}
+.roomControls .directory svg{width:21px;height:21px}
+.roomControls .directory small{font-size:12px}
+.exFilters [aria-pressed=true]{color:#ffda97;border-color:currentColor}
+@media(max-width:359px){.roomControls .lens button{min-width:34px}.vault .way{margin:0 1px}.vault .museumCopy>div{font-size:10px}}

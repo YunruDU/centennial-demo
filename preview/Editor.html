@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>中研院百年院慶｜離線編輯</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f2ea;font:16px/1.6 Arial,"Noto Sans CJK TC",sans-serif;color:#142e45}
+header{background:#102b40;color:#fff3da;padding:22px 6vw}h1{font:26px "Noto Serif CJK TC",serif;letter-spacing:.1em}main{max-width:1080px;margin:auto;padding:20px}section{display:grid;grid-template-columns:1fr 1fr;gap:14px}form{background:#fff;padding:24px;border-top:3px solid #ab7e39}label{display:block;font-weight:600;margin:6px 0}input,select,textarea,button{display:block;font:inherit;border:1px solid #b6bdc3;background:white;color:inherit;width:100%;padding:.56em;margin-top:4px}textarea{height:125px}button{cursor:pointer;border:0;background:#183d57;color:white;width:auto;padding-inline:18px}button:hover{background:#83571e}nav{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0}output{color:#86510a;font-weight:bold}small{display:block}button:disabled{opacity:.45}
+@media(max-width:640px){section{display:block}form{padding:12px}}
+</style><header><small>ACADEMIA SINICA　/　1928 – 2028</small><h1>百年院慶　離線內容編輯</h1></header>
+<main><p>請在完整解壓的資料夾中使用。修改先存於本頁，完成後匯出 <b>data.js</b>，備份網站原檔並替換同名檔案，再重新開啟 index.html。此工具不會連線或修改單檔版。</p>
+<section><label>單元<select id="kind"><option value="contributions">百大貢獻</option><option value="events">系列活動</option><option value="news">最新消息</option><option value="gifts">百年禮品</option><option value="campus">百年院區</option><option value="chronicle">百年大事記</option></select></label><label>選擇項目<select id="which"></select></label></section>
+<nav><button id="add">新增一筆</button><button id="save">匯出 data.js</button></nav><output aria-live="polite"></output>
+<form><section id="fields"></section><p>圖片請先放入網站資料夾，再填寫相對路徑。例如 assets/img/photos/lab.jpg。展間前 12 件的主視覺另外製作，這裡修改的是內頁圖片。院史長卷及電子書獨立維護。</p></form></main>
+<script src="data.js"></script><script>
+const $=id=>document.getElementById(id),kind=$('kind'),which=$('which'),out=document.querySelector('output'),form=document.querySelector('form');
+let dirty=false;
+const keys={contributions:{math:'數理科學',life:'生命科學',humanities:'人文社會科學'},events:{seminar:'講座論壇',exhibition:'展覽',celebration:'慶祝活動'}};
+function options(n=0){
+ which.replaceChildren();db[kind.value].forEach((x,j)=>which.add(new Option((j+1)+'　'+x.title.zh,j)));which.value=n;edit()
+}
+function edit(){
+ const k=kind.value,x=db[k][which.value],host=$('fields');host.replaceChildren();
+ $('add').disabled=!['contributions','news','events'].includes(k)||k==='contributions'&&db[k].length>=100;
+ function field(label,o,f){
+ const l=document.createElement('label'),node=document.createElement(f==='tag'?'select':label.includes('內文')||label.includes('補充')?'textarea':'input');l.textContent=label;
+ if(f==='tag')Object.entries(keys[k]).forEach(([a,b])=>node.add(new Option(b,a)));
+ node.value=o[f]||'';node.required=o===x.title||o===x.body||f==='image';
+ node.oninput=()=>{let v=node.value;let ok=!/[<>"'&]/.test(v);
+ if(f==='image')ok=/^[a-zA-Z0-9_\-./]+\.(jpe?g|png|svg|webp)$/i.test(v)&&!v.includes('..')&&!v.startsWith('/');
+ node.setCustomValidity(ok?'':'請檢查路徑，文字也請勿包含 HTML 特殊符號。');
+ if(!ok){node.reportValidity();return}
+ o[f]=v;dirty=true;out.textContent='尚未匯出';if(o===x.title&&f==='zh')which.selectedOptions[0].textContent=(+which.value+1)+'　'+v};
+ l.append(node);host.append(l)
+ }
+ if(keys[k])field('分類',x,'tag');
+ for(const [f,label] of Object.entries({title:'標題',time:'日期／年份／售價',image:'圖片路徑',alt:'圖片替代文字',body:'內文',extra:'補充說明'})){
+ if(f==='time'&&k==='chronicle')continue;
+ if((f==='alt'||f==='extra')&&!x[f])x[f]={zh:'',en:''};
+ if(typeof x[f]==='object'){field(label+'（中）',x[f],'zh');field(label+'（英）',x[f],'en')}else if(f in x)field(label,x,f)
+ }}
+kind.onchange=()=>options();which.onchange=edit;form.onsubmit=e=>e.preventDefault();
+$('add').onclick=()=>{if(!form.reportValidity())return;let k=kind.value,a=db[k],n=a.length+1;
+ a.push({id:(k==='contributions'?'k':k[0])+String(n).padStart(3,'0'),title:{zh:'新增項目 '+n,en:'New item '+n},time:'',tag:k==='events'?'seminar':k==='contributions'?'math':'',image:'assets/img/photos/lab.jpg',alt:'',body:{zh:'',en:''},extra:''});dirty=true;options(n-1);out.textContent='請填寫中英文內容後匯出'};
+$('save').onclick=()=>{if(!form.reportValidity())return;for(const [k,list] of Object.entries(db)){let j=list.findIndex(x=>!x.title.zh||!x.title.en||!x.body.zh||!x.body.en||!x.image);if(j>=0){kind.value=k;options(j);form.reportValidity();return}}
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['const db='+JSON.stringify(db,null,2)],{type:'text/javascript'}));a.download='data.js';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);dirty=false;out.textContent='已要求下載，請確認下載完成後再關閉編輯頁。'};
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};options()
+</script></html>
