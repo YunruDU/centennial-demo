@@ -27,44 +27,89 @@ function centenaryEvents(reset){
  list()
 }
 function campusWalk(reset){
- const records=db.campus,last=records.length-1
- let current=-1,spacing=1,frameId=0
- const title=x=>v(x.title),when=x=>v(x.time),image=x=>pathOf(x.image)
- main.innerHTML=`<div class="valleyWalk"><section class="valley">
- <div class="aerial" aria-hidden="true"><img src="${pathOf(campus)}" alt=""></div>
- <div class="mapLines" aria-hidden="true"><svg viewBox="0 0 1000 600" preserveAspectRatio="none">${Array.from({length:36},(_,j)=>`<path d="M-10 ${j*4+342} C 265 ${355+j*10} 203 ${700-j*2} 500 ${540+j*4} S 770 ${250+j*9} 1050 ${390+j*6}"/>`).join('')}</svg></div>
- <div class="valleyCaption"><h1>${label('campus')}　 /　 NANGANG</h1><div class="epoch"></div></div>
- <div class="prints">${records.map((x,n)=>`<button class="printFrame" data-id="${x.id}" aria-label="${when(x)}　${title(x)}"><img src="${image(x)}" alt=""><small>AS　/　${pad(n+1)}　　 ${when(x)}</small></button>`).join('')}</div>
- <div class="ridge"><div class="ridgeIntro"><span>${t('向下滑動，走過南港院區','Scroll through Nangang')}</span><button id="jumpView">${t('對照今昔','Compare eras')}　↓</button></div><div class="ridgeYears">${records.map((x,n)=>`<button data-era="${n}">${when(x)}</button>`).join('')}</div></div></section></div>
+ const records=db.campus,last=records.length-1,image=x=>pathOf(x.image)
+ const captions=[['舊院門','Old gate'],['交通車','Shuttle'],['早期館舍','Early buildings'],['新門址','Gate relocation'],['數理館舍','Science buildings'],['研究大樓','Research buildings']]
+ const yearsShort=['1950s','1955','1961','1968','1970–80s',t('今日','Today')]
+ main.innerHTML=`<div class="valleyWalk"><section class="siteValley">
+ <div class="siteIntro"><h1>${label('campus')} <i></i> NANGANG</h1><div class="siteEra"></div></div>
+ <div class="siteModel">
+ <div class="siteStage"><canvas role="img" aria-label="${t('南港院區立體變遷示意，可使用下方按鈕旋轉','Illustrative 3D campus model. Rotate using the buttons below.')}"></canvas>
+ <button class="sitePin"></button></div>
+ <div class="siteTools"><button data-view="-1" aria-label="${t('向左轉','Rotate left')}">↶</button><button data-view="0">${t('重設視角','Reset view')}</button><button data-view="1" aria-label="${t('向右轉','Rotate right')}">↷</button><button class="highView" aria-pressed="false">${t('俯視','Overhead')}</button></div>
+ <small>${t('拖曳旋轉・建築位置與比例為示意','Drag to rotate · Buildings and scale are illustrative')}</small></div>
+ <div class="siteRail"><div><button id="walkAuto"></button><button id="jumpView">${t('對照今昔','Compare eras')}　↓</button></div>
+ <div class="ridgeYears">${records.map((x,n)=>`<button data-era="${n}" aria-label="${v(x.time)} ${v(x.title)}">${yearsShort[n]}</button>`).join('')}</div></div></section></div>
  <section class="compareValley"><div class="thenNow"><div class="ridgeIntro"><h2>${t('同一座山谷，兩個年代','One valley, two eras')}</h2><button id="goFirst">${t('回到起點','Start again')} ↑</button></div><p>${t('左右拖曳分界線，對照 1961 年和今日從不同角度拍攝的南港院區。','Drag the divider to compare two different perspectives on Nangang, in 1961 and today.')}</p><div class="views"><img src="${pathOf(campus)}" alt="${t('南港院區空拍','Nangang today')}"><img src="${image(records[2])}" alt="${t('1961 年院區','Nangang in 1961')}"><b>1961</b><b>${t('今日','Today')}</b><i aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="${t('調整兩張照片的顯示比例','Compare images')}"></div></div></section>`
- const hall=$('.valley'),wrap=$('.valleyWalk'),prints=[...main.querySelectorAll('.printFrame')],stops=[...main.querySelectorAll('[data-era]')]
- function size(){spacing=Math.max(420,Math.round(hall.offsetHeight*.93));wrap.style.height=hall.offsetHeight+spacing*(last+.56)+'px'}
+ const stage=$('.siteStage'),pin=$('.sitePin'),hall=$('.siteValley'),wrap=$('.valleyWalk'),stops=[...main.querySelectorAll('[data-era]')]
+ const cv=stage.querySelector('canvas'),ctx=cv.getContext('2d'),auto=$('#walkAuto')
+ let current=-1,spacing=1,frame=0,yaw=0,tilt=0,above=false,held=null,timer=0,phase=0,live=true,lastDraw=-1
+ function size(){spacing=Math.max(480,Math.round(innerHeight*.95));hall.style.top='calc(var(--bar) - '+Math.max(0,hall.offsetHeight+wrap.getBoundingClientRect().top+scrollY-innerHeight)+'px)';wrap.style.height=hall.offsetHeight+spacing*(last+.45)+'px'}
+ function draw(){
+  const scale=Math.min(2,devicePixelRatio,1500/Math.max(1,stage.clientWidth))
+  const w=Math.round(stage.clientWidth*scale),h=Math.round(stage.clientHeight*scale)
+  if(!w||!h)return
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+  const a=(paused?.33:.46-.037*phase)+yaw,e=above?1.26:Math.min(.99,Math.max(.33,.56+tilt+(paused?0:.025*phase)))
+  const [px,py]=valleyModel(ctx,w,h,phase,a,e,1,0)
+  pin.style.left=Math.min(83,Math.max(16,px))+'%';pin.style.top=Math.max(23,py)+'%'
+ }
  function paint(){
-  frameId=0
-  let x=Math.min(last,Math.max(0,scrollY/spacing)),index=Math.round(x)
-  hall.style.setProperty('--through',x/last)
-  prints.forEach((el,j)=>{
-   let d=j-x,u=Math.min(1,Math.abs(d)),active=j===index
-   el.style.opacity=paused?+active:Math.max(0,1-u**2*1.9)
-   el.style.transform=paused?'none':`translate3d(${d*63}%,${u*4}%,0) rotate(${d*11+(j%2?2:-2)}deg) scale(${1-.32*u})`
-   el.inert=!active;el.style.visibility=u>.82?'hidden':'visible'
-  })
+  frame=0
+  const p=Math.min(last,Math.max(0,scrollY/spacing)),index=Math.round(p)
+  hall.style.setProperty('--through',p/last)
+  phase=paused?index:p
+  if(lastDraw!==phase){draw();lastDraw=phase}
   if(current===index)return
   current=campusIndex=index
-  const x1=records[index]
-  stops.forEach((b,j)=>b.setAttribute('aria-current',j===index?'step':'false'))
-  $('.epoch').innerHTML=`<div>${when(x1)}</div><h2>${title(x1)}</h2><p>${v(x1.body)}</p><button data-id="${x1.id}">${t('放大史料','View photograph')}　＋</button>`
-  if(!paused)$('.epoch').animate([{opacity:.1,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:530})
+  const x=records[index]
+  pin.dataset.id=x.id;pin.textContent=t(...captions[index])+'　＋'
+  stops.forEach((b,i)=>b.setAttribute('aria-current',i===index?'step':'false'))
+  $('.siteEra').innerHTML=`<div class="siteDate">${yearsShort[index]}</div><h2>${v(x.title)}</h2><p>${v(x.body)}</p><button data-id="${x.id}" class="siteArchive"><img src="${image(x)}" alt="${v(x.alt)}"><span><small>FIG.　${pad(index+1)}</small>${t('查看史料','View archive')}　↗</span></button>`
+  if(!paused)$('.siteEra').animate([{opacity:.3,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:430})
  }
- function scroll(){if(!frameId)frameId=requestAnimationFrame(paint)}
+ function schedule(){if(!frame)frame=requestAnimationFrame(paint)}
  function go(n){scrollTo({top:spacing*Math.min(last,Math.max(0,n)),behavior:paused?'instant':'smooth'})}
- function resize(){let part=scrollY/spacing;size();if(part<=last+.55)scrollTo({top:part*spacing,behavior:'instant'});paint()}
- function key(e){if(dlg.open||e.target.matches('input')||!['ArrowLeft','ArrowRight'].includes(e.key)||hall.getBoundingClientRect().top<0)return;e.preventDefault();go(current+(e.key==='ArrowLeft'?-1:1))}
- stops.forEach((b,n)=>b.onclick=()=>go(n))
- $('#jumpView').onclick=()=>$('.compareValley').scrollIntoView({behavior:paused?'instant':'smooth'})
+ function stop(){clearInterval(timer);timer=0;auto.textContent=t('▷　播放變遷','▷　Play timeline')}
+ function resize(){let part=scrollY/spacing;size();lastDraw=-1;if(part<=last+.43)scrollTo({top:part*spacing,behavior:'instant'});paint()}
+ function key(e){if(dlg.open||e.target.matches('input,select')||hall.getBoundingClientRect().top<0)return
+  if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();stop();go(current+(e.key==='ArrowLeft'?-1:1))}
+  else if(['PageDown','PageUp','Home','End','ArrowUp','ArrowDown',' '].includes(e.key))stop()
+ }
+ function setView(v){above=v;$('.highView').setAttribute('aria-pressed',String(v));draw()}
+ main.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{let d=Number(b.dataset.view);stop();if(!d){yaw=tilt=0;setView(false)}else{yaw+=d*Math.PI/8;draw()}})
+ $('.highView').onclick=()=>{stop();setView(!above)}
+ cv.onpointerdown=e=>{stop();held=[e.clientX,e.clientY,yaw,tilt];cv.setPointerCapture(e.pointerId)}
+ cv.onpointermove=e=>{if(held){yaw=held[2]+(e.clientX-held[0])*5/stage.clientWidth;tilt=Math.min(.38,Math.max(-.2,held[3]+(e.clientY-held[1])/stage.clientHeight));lastDraw=-1;schedule()}}
+ cv.onlostpointercapture=cv.onpointercancel=cv.onpointerup=()=>held=null
+ stops.forEach((b,i)=>b.onclick=()=>{stop();go(i)})
+ $('#jumpView').onclick=()=>{stop();$('.compareValley').scrollIntoView({behavior:paused?'instant':'smooth'})}
  $('#goFirst').onclick=()=>go(0)
- $('.views input').oninput=e=>$('.thenNow').style.setProperty('--pos',e.target.value+'%')
- size();if(!reset&&scrollY<spacing*last)scrollTo({top:campusIndex*spacing,behavior:'instant'});paint()
- addEventListener('scroll',scroll,{passive:true});addEventListener('resize',resize);addEventListener('keydown',key)
- cleanup.push(()=>{cancelAnimationFrame(frameId);removeEventListener('scroll',scroll);removeEventListener('resize',resize);removeEventListener('keydown',key)})
+ $('.views input').oninput=e=>$('.compareValley .thenNow').style.setProperty('--pos',e.target.value+'%')
+ auto.onclick=()=>{
+  if(timer)return stop()
+  if(current===last)go(0)
+  auto.textContent=t('Ⅱ　暫停','Ⅱ　Pause')
+  timer=setInterval(()=>{if(document.hidden||dlg.open||current===last||!live){stop();return}go(current+1)},4800)
+ }
+ const interact=e=>{if(!auto.contains(e.target))stop()}
+ function motion(){stop();lastDraw=-1;schedule()}
+ size();if(!reset&&scrollY<spacing*last)scrollTo({top:campusIndex*spacing,behavior:'instant'});paint();stop()
+ const ro=new ResizeObserver(()=>{if(live){size();draw()}});ro.observe(stage);ro.observe(hall)
+ for(const [name,fn] of [['scroll',schedule],['resize',resize],['keydown',key],['wheel',stop],['pointerdown',interact],['motionChange',motion],['visibilitychange',stop]]){
+  const target=name==='visibilitychange'?document:window
+  target.addEventListener(name,fn);cleanup.push(()=>target.removeEventListener(name,fn))
+ }
+ cleanup.push(()=>{live=false;stop();ro.disconnect();cancelAnimationFrame(frame)})
+}
+function sitePrint(x,back){
+ const i=db.campus.findIndex(r=>x.id===r.id)
+ const plates=[[x.image,v(x.alt)]]
+ if(!i)plates.push([imagePath(years[4]),t(years[4][9],years[4][10])])
+ if(i===4)plates.push([imagePath(years[7]),t('數學所大樓，1972','Mathematics, 1972')],['assets/img/history/ch6_02_chem_building_1983.jpg',t('化學館，1983','Chemistry, 1983')])
+ dlg.innerHTML=`<article class="albumBook bulletinSheet siteSheet"><div class="albumHead"><span>ACADEMIA SINICA　<i>NANGANG</i></span><button data-do="close" aria-label="${t('關閉','Close')}">×</button></div><div class="albumSpread"><div class="studio"><div class="viewer"><button class="showStill" aria-label="${t('放大或還原','Toggle zoom')}"><img></button></div><div class="photoControl"><output></output></div></div><div class="folioNote"><div>${label('campus')}　 /　${v(x.time)}</div><h2 id="dt">${v(x.title)}</h2><p>${v(x.body)}</p>${plates.length>1?plates.map((r,j)=>`<button class="plateSwitch" data-plate="${j}">${r[1]}</button>`).join(''):''}<p>${ext('https://anniversary.sec.sinica.edu.tw/tpe70/',t('南港院區史料','Nangang archives'))}</p>${back?'<button data-do="back">← '+t('回到搜尋','Back to results')+'</button>':''}</div></div></article>`
+ const viewer=dlg.querySelector('.viewer'),btn=viewer.firstChild,choices=dlg.querySelectorAll('.plateSwitch')
+ function zoom(on){viewer.classList.toggle('enlarge',on);btn.setAttribute('aria-pressed',on);viewer.scrollLeft=(viewer.scrollWidth-viewer.clientWidth)/2;viewer.scrollTop=(viewer.scrollHeight-viewer.clientHeight)/2}
+ function see(j){const [src,alt]=plates[j];btn.firstChild.src=src;btn.firstChild.alt=alt;dlg.querySelector('output').textContent=alt;choices.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===j)));zoom(false)}
+ choices.forEach((b,j)=>b.onclick=()=>{see(j);dlg.scrollTop=0});btn.onclick=()=>zoom(!viewer.classList.contains('enlarge'))
+ see(0);if(!dlg.open)dlg.showModal();dlg.scrollTop=0;dlg.querySelector('[data-do=close]').focus({preventScroll:true})
 }

@@ -1,0 +1,74 @@
+.valleyWalk{position:relative;background:#102e33;overflow-anchor:none}
+.siteValley{position:sticky;top:var(--bar);isolation:isolate;overflow:hidden;min-height:calc(100svh - var(--bar));display:grid;grid-template-columns:32% 65%;gap:0 3%;grid-template-rows:1fr auto;align-items:center;font-family:var(--serif);background:radial-gradient(ellipse at 71% 38%,#356260,#12373c 44%,#071c27 85%);padding:3svh 5.4vw 2.6svh;color:#fff9e7}
+.siteValley:before,.siteValley:after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none}
+.siteValley:before{opacity:.23;background:var(--grain),repeating-radial-gradient(ellipse 35% 43% at 82% 50%,#adc5ae77 0 1px,transparent 1.4px 13px);mask-image:linear-gradient(90deg,transparent 16%,black)}
+.siteValley:after{background:linear-gradient(110deg,#0a192550,transparent 45%),linear-gradient(0deg,#021822ae,transparent 29%)}
+.siteIntro{padding:1.5vh 0;align-self:center;min-width:0}
+.siteIntro h1{display:flex;align-items:center;gap:1em;color:#ffe0a4;font:500 clamp(.95rem,1.18vw,1.6rem)/1.45 var(--serif);letter-spacing:.12em}
+.siteIntro i{width:2.5em;height:1px;background:currentColor}
+.siteDate{font:clamp(3.25rem,min(6.45vw,12svh),10.5rem)/1.15 Georgia,var(--serif);letter-spacing:-.03em;color:#f6d495;margin:.35em 0 .14em}
+.siteEra h2{font:500 clamp(1.65rem,2.85vw,4.4rem)/1.36 var(--serif);letter-spacing:.06em}
+.siteEra p{font:clamp(1rem,1.2vw,1.65rem)/1.85 var(--serif);letter-spacing:.045em;margin:1em 0 1.25em;max-width:23em}
+.siteArchive{display:flex;align-items:center;text-align:left;gap:1.4vw;color:#fff1cb;line-height:1.7;font-size:clamp(1rem,1.12vw,1.55rem)}
+.siteArchive img{width:clamp(115px,10vw,244px);height:clamp(86px,14svh,180px);object-fit:contain;padding:4px;background:#e1d8bd;box-shadow:0 8px 16px #06171d91;transition:transform .3s}
+.siteArchive:hover img{transform:translateY(-4px)}
+.siteArchive small{display:block;letter-spacing:.18em;font:normal .82em Georgia;color:#e3c28d;margin-bottom:.6em}
+.siteModel{min-width:0;text-align:center;padding-bottom:.5em}
+.siteStage{height:clamp(325px,min(57svh,44vw),900px);position:relative}
+.siteStage canvas{width:100%;height:100%;display:block;touch-action:pan-y pinch-zoom;cursor:grab}
+.siteStage canvas:active{cursor:grabbing}
+.sitePin{position:absolute;transform:translate(-50%,calc(-100% - 32px));background:#102933f5;color:#ffe6ae;border:1px solid #edcb86;padding:.58em 1em;line-height:1.3;min-height:42px;font-size:clamp(.9rem,1.04vw,1.4rem);box-shadow:0 4px 10px #07172470;white-space:nowrap}
+.sitePin:before,.sitePin:after{content:'';position:absolute;top:100%;left:50%;background:#fff3bb;width:1px;height:32px;pointer-events:none}
+.sitePin:after{top:calc(100% + 29px);width:7px;height:7px;background:#fffcd8;border-radius:50%;transform:translateX(-50%);box-shadow:0 0 0 4px #ffa72ca1,0 0 14px 3px #ffef99}
+.sitePin:hover{background:#ffe1ad;color:#0c2938}
+.siteTools{display:flex;justify-content:center;gap:8px;align-items:center}
+.siteTools button{min-width:44px;min-height:44px;font-size:1rem;line-height:1.15;padding:0 .9em;border:1px solid #d1dcbe9e;background:#082832cc;border-radius:44px}
+.siteTools button[data-view]:not([data-view="0"]){font:1.45rem Georgia;padding:0}
+.siteTools button:hover,.siteTools button[aria-pressed=true]{color:#152b33;background:#ffe5b6}
+.siteModel small{display:block;margin-top:.68em;font-size:clamp(.86rem,.97vw,1.34rem);color:#e4eedf;letter-spacing:.04em}
+.siteRail{grid-column:1/-1;width:100%;align-self:end}
+.siteRail>div:first-child{display:flex;justify-content:space-between;gap:15px}
+.siteRail>div:first-child button{min-height:44px;color:#ffe7b5;font-size:clamp(1rem,1.08vw,1.36rem);letter-spacing:.07em}
+.siteRail .ridgeYears{margin-top:10px}
+.siteRail .ridgeYears button{min-height:44px;padding:14px 0 3px}
+.siteRail button[aria-current=step]{text-decoration:underline;text-underline-offset:.34em}
+.siteValley button:focus-visible,.siteSheet button:focus-visible{outline:3px solid white!important;outline-offset:2px;box-shadow:0 0 0 7px #102636!important}
+.siteSheet .plateSwitch{display:block;text-align:left;border-bottom:1px solid #867154;padding:.7em 0;color:#7c2619;min-height:44px}
+.siteSheet .plateSwitch[aria-pressed=true]{font-weight:bold;text-decoration:underline;text-underline-offset:4px}
+.siteSheet .photoControl{justify-content:center}
+.compareValley{padding:clamp(36px,6vw,116px) 6vw}
+.compareValley .thenNow p{margin:1.25em 0}
+@media(max-width:900px),(max-aspect-ratio:9/10){
+ .siteValley{padding:12px 5vw 16px;grid-template-columns:100%;grid-template-rows:auto 1fr auto}
+ .siteIntro{padding:0}
+ .siteIntro h1{font-size:.9rem}
+ .siteDate{font-size:clamp(1.75rem,7.8vw,3.7rem);margin:6px 0;display:inline-block;vertical-align:middle}
+ .siteEra{position:relative;padding-right:26%}
+ .siteEra h2{font-size:clamp(1.2rem,4.65vw,2rem);letter-spacing:.03em}
+ .siteEra p{font-size:clamp(.96rem,2.6vw,1.16rem);line-height:1.5;margin:.4em 0 0;max-width:none}
+ .siteArchive{position:absolute;right:0;top:0;width:23%;flex-direction:column;gap:4px;font-size:.83rem;text-align:center;line-height:1.4}
+ .siteArchive img{width:100%;height:clamp(69px,21vw,120px);padding:3px}
+ .siteArchive small{display:none}
+ .siteStage{height:clamp(202px,min(42svh,74vw),560px)}
+ .sitePin{font-size:.81rem;padding:4px 9px;min-height:32px;transform:translate(-50%,calc(-100% - 17px))}
+ .sitePin:before{height:17px}.sitePin:after{top:calc(100% + 14px)}
+ .siteTools{gap:5px}.siteTools button{font-size:.9rem;padding-inline:10px}
+ .siteRail .ridgeYears{margin:8px -1vw 0;gap:2px}
+ .siteRail .ridgeYears button{font-size:clamp(.76rem,3.27vw,1rem);max-width:none;letter-spacing:0;padding:8px 0 0}
+ .siteModel small{font-size:.8rem;letter-spacing:0;line-height:1.3}
+ .siteRail>div:first-child button{font-size:.94rem}
+}
+@media(max-height:700px) and (max-width:900px){
+ .siteValley{padding-block:9px}
+ .siteEra p{font-size:.9rem}.siteStage{height:clamp(177px,34svh,245px)}
+ .siteTools button,.siteRail>div:first-child button{min-height:37px}.siteModel{padding-bottom:0}
+ .siteModel small{margin-top:.3em}
+}
+@media(max-height:560px) and (orientation:landscape){
+ .siteValley{grid-template-columns:44% 52%;grid-template-rows:1fr auto;padding:7px 3vw}
+ .siteIntro h1,.siteEra p{font-size:.82rem}.siteEra{padding-right:0}.siteEra h2{font-size:1.15rem}.siteDate{font-size:1.5rem;margin:4px 0}
+ .siteStage{height:clamp(125px,42svh,210px)}.siteTools button{font-size:.82rem;min-width:36px;min-height:32px}
+ .siteArchive{position:static;width:auto;font-size:.85rem;display:block;padding:4px 0}.siteArchive img,.siteArchive small{display:none}
+ .siteRail .ridgeYears button{min-height:29px;font-size:.82rem}.siteRail>div:first-child button{min-height:26px;font-size:.81rem}
+}
+@media(prefers-reduced-motion:reduce){.siteArchive:hover img{transform:none}}

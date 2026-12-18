@@ -3170,8 +3170,8 @@ const db={
         "en": "White tee, front"
       },
       "body": {
-        "zh": "正面百年標誌、背面 1928–2028，白色與深藍兩款。",
-        "en": "Emblem on the front, 1928–2028 on the back, in white or navy."
+        "zh": "胸前是翻開的書與科學圖案。背面的金色軌道交織成「100」，下方以書頁襯托 ACADEMIA SINICA 院名。白色與深藍兩款。",
+        "en": "An open book and science motifs on the front. Gold orbits form the centennial 100 above an open book and ACADEMIA SINICA on the back. Available in white and navy."
       },
       "extra": {
         "zh": "院區遊客中心、百年院慶活動現場",

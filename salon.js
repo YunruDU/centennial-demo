@@ -415,8 +415,8 @@ function giftSheet(x,back,first=0){
  <div class="photoControl"><button data-dir="-1" aria-label="${t('上一張','Previous')}">←</button><output></output><button data-dir="1" aria-label="${t('下一張','Next')}">→</button></div></div>
  <div class="folioNote"><div class="series">Nº ${pad(index+1)}　 /　 ${t(copy[0],copy[1])}</div><h2 id="dt">${title}</h2><b>${t('參考價','Sample price')}　${v(x.time)}</b><p>${v(x.body)}${id==='tote'?t(' 袋身約 38 × 42 公分，提把 60 公分。',' Body 38 × 42 cm, handles 60 cm.'):''}</p>
  <div class="picChoices">${pics.map(([i,n])=>`<button>${viewPhoto(id,i)}<span>${n}</span></button>`).join('')}</div>
- <details class="plans"><summary>${t('查看原始設計圖','Design drawings')}　(${plans.length})</summary><div>${plans.map(([src,n])=>`<button>${n}</button>`).join('')}</div></details>
- <p class="whereShop">${t('預計販售地點（示意）','Illustrative outlets')}<br>${v(x.extra)}</p><small>${t('商品影像為 AI 模擬。款式與印字請以原始設計圖為準，販售資訊以院方公告為準。','AI visualizations. Check the drawings for details. Sales information is illustrative.')}</small>${back?'<button data-do="back">← '+t('回到搜尋','Back to results')+'</button>':''}</div></div></article>`
+ <details class="plans"><summary>${t('查看設計圖','Design drawings')}　(${plans.length})</summary><div>${plans.map(([src,n])=>`<button>${n}</button>`).join('')}</div></details>
+ <p class="whereShop">${t('預計販售地點（示意）','Illustrative outlets')}<br>${v(x.extra)}</p><small>${t('商品影像為 AI 模擬。款式與印字請以正式打樣為準，販售資訊以院方公告為準。','AI visualizations. Check final production samples for details. Sales information is illustrative.')}</small>${back?'<button data-do="back">← '+t('回到搜尋','Back to results')+'</button>':''}</div></div></article>`
  const q=s=>dlg.querySelector(s),large=q('.showStill'),viewer=q('.viewer'),choices=[...dlg.querySelectorAll('.picChoices button,.plans button')],all=pics.concat(plans)
  let current=first,point
  function zoom(on){viewer.classList.toggle('enlarge',on);large.setAttribute('aria-pressed',String(on));viewer.scrollTop=(viewer.scrollHeight-viewer.clientHeight)/2;viewer.scrollLeft=(viewer.scrollWidth-viewer.clientWidth)/2}

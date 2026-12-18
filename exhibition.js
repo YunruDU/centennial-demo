@@ -1,5 +1,5 @@
 function exhibitAbout(direct=false){
- const captions=[t('院長的話','President'),t('院史電子書','History'),t('三大學組','Divisions'),t('影音典藏','Films')],book=URL.createObjectURL(new Blob([readingCopy],{type:'text/html;charset=utf-8'}));cleanup.push(()=>URL.revokeObjectURL(book))
+ const captions=[t('院長的話','President'),t('院史電子書','History'),t('三大學組','Divisions'),t('影音典藏','Films')];
  main.innerHTML=`<div class="exhibit">
  <section class="dispatch" id="chapter0">
  <div class="orator"><img src="${pathOf('assets/img/history/event10.jpg')}" alt="${t('陳建仁在中央研究院院長交接典禮致詞','Chen Chien-jen speaking at the presidential handover')}"></div>
@@ -13,11 +13,7 @@ function exhibitAbout(direct=false){
  <div class="dispatchDate"><span>2026.06.18</span>　 ${t('南港　院長交接典禮','Nangang · Presidential handover')}</div>
  </section>
  <nav class="chapters">${captions.map((c,j)=>`<button data-hop="${j}" aria-label="0${j+1} ${c}"><em>0${j+1}</em><span>${c}</span></button>`).join('')}</nav>
- <section class="reading" id="chapter1"><div class="leaflet"><div class="rubric">02　 /　 1928 — 2028</div><h2>${captions[1]}</h2>
- <p>${t('從蔡元培的特任狀，翻到四分溪畔的第一批館舍。十四個片段，讀一座研究院的百年。','From the appointment of our first president to the first buildings by Sifen Creek, explore fourteen moments in a century of research.')}</p>
- <div class="folioActions"><a class="goldAction" href="${book}" target="_blank" rel="noopener">${t('閱讀試閱本','Read preview')} <i>→</i></a><a href="${book}" download="Sinica-History.html">${t('下載電子書','Download')} ↓</a></div></div>
- <div class="bookStage"><div class="spread" role="group" aria-label="${t('百年影像選輯，點擊左右頁翻閱','Select the left or right page to turn')}"></div>
- <div class="leafNav"><button aria-label="${t('上一張','Previous')}" data-leaf="-1">←</button><output></output><button aria-label="${t('下一張','Next')}" data-leaf="1">→</button></div></div></section>
+ <section id="chapter1" class="volume" aria-label="${captions[1]}"></section>
  <section id="chapter2" aria-label="${captions[2]}"></section>
  <section class="filmhouse" id="chapter3"><video muted playsinline loop preload="none" poster="${pathOf(campus)}" src="${pathOf('Sinica100.mp4')}"></video><div><div class="rubric">04　 /　 ${captions[3]}</div><h2>${t('鏡頭裡的中研院','Academia Sinica on film')}</h2><button class="goldAction" data-localfilm>▷　${t('播放百年短片','Centennial short')}</button><button class="goldAction" data-do="film">${t('形象影片','Institutional film')} · YouTube</button>${filmCuts()}</div></section></div>`
  const chapters=[...main.querySelectorAll('.exhibit>section')],tabs=[...main.querySelectorAll('[data-hop]')];
@@ -48,27 +44,8 @@ function exhibitAbout(direct=false){
  function mark(){let n=0;chapters.forEach((c,j)=>{if(c.getBoundingClientRect().top<innerHeight*.5)n=j});if(scrollY+innerHeight>=document.body.scrollHeight-5)n=3;
  if(n!==previous){tabs.forEach((b,j)=>b.setAttribute('aria-current',n===j?'step':'false'));previous=n;menu.style.setProperty('--step',n);trigger.textContent=t('章節 ','§ ')+pad(n+1)+' ⌄'}}
  mark();addEventListener('scroll',mark,{passive:true});cleanup.push(()=>removeEventListener('scroll',mark))
- let at=0,startX=null;const panel=$('.spread'),output=$('.leafNav output')
- function turn(d){
-  const was=panel.querySelector(d>0?'.recto':'.verso')?.cloneNode(true)
-  at=(at+d+years.length)%years.length
-  const r=years[at],src=pathOf(imagePath(r))
-  panel.innerHTML=`<button class="verso" aria-label="${t('上一個年代','Previous date')}"><small>ACADEMIA SINICA</small><b>${r[0]}</b><strong>${t(r[4],r[5])}</strong><span>${t(r[6],r[7])}</span><em>${pad(2*at+1)}</em></button><button class="recto" aria-label="${t('下一個年代','Next date')}"><small>${t('百年影像選輯','A CENTURY IN PICTURES')}</small><img src="${src}" alt="${t(r[9],r[10])}"><span>${t(r[9],r[10])}</span><em>${pad(2*at+2)}</em></button>`
-  output.textContent=pad(at+1)+'　/　'+years.length
-  if(was&&!paused&&panel.animate){
-   const leaf=document.createElement('div');leaf.className='turnLeaf '+(d>0?'forward':'backward');leaf.inert=true
-   const other=panel.querySelector(d>0?'.verso':'.recto').cloneNode(true)
-   leaf.append(was,other);panel.append(leaf)
-   leaf.animate([{transform:'rotateY(0deg)'},{transform:'rotateY('+(-180*d)+'deg)'}],{duration:800,easing:'cubic-bezier(.29,.04,.22,1)',fill:'forwards'}).onfinish=()=>leaf.remove()
-  }
- }
- turn(0);observatory(direct);mark()
- const moveLeaf=d=>{turn(d);panel.querySelector(d>0?'.recto':'.verso').focus({preventScroll:true})}
- panel.onclick=e=>{if(e.target.closest('button'))moveLeaf(e.target.closest('.verso')?-1:1)}
- panel.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();moveLeaf(e.key==='ArrowLeft'?-1:1)}}
- panel.ontouchstart=e=>startX=e.touches[0].clientX
- panel.ontouchend=e=>{if(startX==null)return;const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>50){if(e.cancelable)e.preventDefault();turn(dx<0?1:-1)}startX=null}
- main.querySelectorAll('[data-leaf]').forEach(b=>b.onclick=()=>turn(+b.dataset.leaf))
+ bindVolume($('#chapter1'),volumeRecords(),en)
+ observatory(direct);mark()
  const film=$('.filmhouse video');
  const resumeFilm=()=>{if(paused||dlg.open||film.getBoundingClientRect().top>=innerHeight)film.pause();else film.play().catch(()=>{})}
  dlg.addEventListener('close',resumeFilm);window.addEventListener('motionChange',resumeFilm);
