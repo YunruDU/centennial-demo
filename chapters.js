@@ -9,47 +9,13 @@ function centenaryEvents(reset){
  ${Array.from({length:14},(_,j)=>`<ellipse rx="${8+j*8}" ry="116" opacity=".56"/>`).join('')}
  ${Array.from({length:15},(_,j)=>`<ellipse cy="${(j-7)*15}" rx="${Math.sqrt(116**2-((j-7)*15)**2)}" ry="7" opacity=".48"/>`).join('')}
  ${[0,35,70].map((n,j)=>`<g transform="rotate(${n})"><ellipse rx="165" ry="42" stroke="#ffdda5"/><circle r="3.5" fill="#ffe4a0" stroke="none" class="traveller" style="animation-delay:-${j*3}s"/></g>`).join('')}</g></svg>`
- main.innerHTML=`<section class="playbill"><div class="eventHead"><div><h1>${namesake}</h1><small>${t('規劃示例，場次以正式公告為準','Programme preview · Details subject to confirmation')}</small></div><button class="toProgramme">${t('全部場次','All events')}　↓</button></div>
- <div class="headlineList">${chosen.map((x,j)=>`<button class="headline" data-id="${x.id}">
- <span class="posterArt" aria-hidden="true">${j===0?'<em>100</em><canvas></canvas>':j===1?'<img src="'+photo(x)+'" alt="">':globe}</span>
- <span class="serial">0${j+1}</span>
- <span class="eventName"><span>${t(...tags[x.tag])}　 /　${v(x.time)}</span><strong>${v(x.title)}</strong></span>
- <span class="eventOpen">${t('活動詳情','Details')} <i>↗</i></span></button>`).join('')}</div></section>
+ main.innerHTML=eventStage(chosen,namesake,globe,photo)+`
  <section class="programme"><div class="programHead"><h2>${t('活動日程','Programme')}</h2><input type="search" placeholder="${t('搜尋活動、時間或地點','Search events, dates or venues')}" aria-label="${t('活動搜尋','Search events')}"></div>
  <div class="billTools"><div>${kinds.map(k=>`<button data-genre="${k}">${k?t(...tags[k]):t('全部','All')}</button>`).join('')}</div>
  <select aria-label="${t('活動年份','Event year')}"><option value="">${t('所有年份','All years')}</option>${[...new Set(events.flatMap(x=>v(x.time).match(/20\d\d/g)||[]))].sort().map(y=>'<option>'+y+'</option>').join('')}</select></div>
  <div class="lineup" aria-live="polite"></div></section>`
- const stage=$('.playbill'),cv=$('.headline canvas'),g=cv.getContext('2d'),input=$('.programHead input'),yearsMenu=$('.billTools select')
- let shown=false,elapsed=0,last=0,raf=0
- function paint(){
-  const w=cv.width,h=cv.height,time=elapsed/1450
-  if(!w||!h)return
-  g.clearRect(0,0,w,h)
-  const ink=g.createLinearGradient(0,0,w,0)
-  ink.addColorStop(0,'#ff957100');ink.addColorStop(.34,'#d1685960');ink.addColorStop(.66,'#fff2b6');ink.addColorStop(1,'#ff915b')
-  g.strokeStyle=ink
-  for(let j=0;j<58;j++){
-   let n=j/57;g.beginPath()
-   for(let k=0;k<=155;k++){
-    const u=k/155,y=.71+.19*Math.cos(7*u+2*n+.42*time)+.135*Math.sin(8*u+3*n-time*.52)+.16*(n-.5)
-    g.lineTo(u*w,h*y)
-   }
-   g.globalAlpha=.26+.39*Math.pow(Math.cos(n*6+time),4);g.lineWidth=(j%11? .001:.0022)*h;g.stroke()
-  }
-  g.fillStyle='#ffdfa0'
-  for(let j=1;j<125;j++){
-   const r=(j*.618)%1,a=j*3.17+time*.1,x=.754+.32*r*Math.cos(a),y=.48+.54*r*Math.sin(a)
-   g.globalAlpha=.5+.43*Math.sin(j+time*2);g.beginPath();g.arc(w*x,h*y,(j%7===0?2.2:1.1)*w/1650,0,7);g.fill()
-  }
- }
- function size(){cv.width=Math.min(2100,cv.clientWidth*1.5);cv.height=Math.round(cv.width*cv.clientHeight/cv.clientWidth);paint()}
- function tick(ms){if(!shown)return;raf=requestAnimationFrame(tick);if(S.stopped||dlg.open||document.hidden){last=ms;return}if(ms-last<33)return;elapsed+=Math.min(60,ms-last);last=ms;paint()}
- const io=new IntersectionObserver(([e])=>{shown=e.isIntersecting;cancelAnimationFrame(raf);if(shown)raf=requestAnimationFrame(tick)})
- io.observe(stage);const ro=new ResizeObserver(size);ro.observe(cv)
- const onMotion=()=>{S.stopped=paused;stage.classList.toggle("noMovement",paused)};addEventListener('motionChange',onMotion)
- cleanup.push(()=>{io.disconnect();ro.disconnect();cancelAnimationFrame(raf);removeEventListener('motionChange',onMotion)})
- onMotion()
- $('.toProgramme').onclick=()=>$('.programme').scrollIntoView({behavior:paused?'instant':'smooth'})
+ const input=$('.programHead input'),yearsMenu=$('.billTools select')
+ windStage(chosen,S)
  input.value=term;yearsMenu.value=S.year
  function list(){
   const found=events.filter(x=>(!filter||filter===x.tag)&&(!S.year||v(x.time).includes(S.year))&&matches(x,term))

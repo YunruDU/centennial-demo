@@ -115,16 +115,15 @@ function home(){
  band.hidden=i===last;sheet.classList.toggle('handover',i!==last);
  if(i===last)return;
  band.querySelector('span').textContent=t(person[0]+'　任內留影',person[1]+' · Archive');
- strip.innerHTML=albums[i].map(([file,date,zh,us],j)=>`<button class="print" data-photo="${j}"><img alt="" src="${printSrc(file)}"><span><b>${date}</b>　${t(zh,us)}</span></button>`).join('');
+ strip.innerHTML=albums[i].map(([file,date,zh,us],j)=>`<button class="print" data-photo="${j}"><span class="mount"><img alt="" src="${printSrc(file)}"><i aria-hidden="true">＋</i></span><span class="slip"><b>${date}</b> ${t(zh,us)}</span></button>`).join('');
  strip.style.transform='';strip.scrollLeft=0;photoTarget=-1;photoCount();band.querySelector('.albumControl').hidden=albums[i].length<2;
  strip.querySelectorAll('img').forEach(img=>{
-  const fit=()=>{if(img.naturalHeight)img.parentElement.style.setProperty('--ratio',img.naturalWidth/img.naturalHeight)};
+  const fit=()=>{if(img.naturalHeight)img.closest('.print').style.setProperty('--ratio',img.naturalWidth/img.naturalHeight)};
   if(img.complete)fit();else img.addEventListener('load',fit,{once:true});
  });
  if(!paused&&strip.animate)strip.animate([{opacity:0,transform:'translateX(5vw)'},{opacity:1,transform:'none'}],{duration:950,easing:'ease-out'});
  strip.querySelectorAll('.print').forEach((b,j)=>b.onclick=()=>{
-   stop(true);const [file,year,zh,us,ch]=albums[i][j];
-   modal(year+'　'+t(zh,us),'<img style="width:100%;object-fit:contain;max-height:62vh" src="'+printSrc(file)+'" alt="'+t(zh,us)+'"><p>'+t('圖片來源　中央研究院','Photograph · Academia Sinica')+'　'+ext(year==='2026'?eventSource(2026):'https://anniversary.sec.sinica.edu.tw/tpe70/'+(ch?ch+'.0_1.html':''),t('查看出處','Source'))+'</p>')
+   stop(true);openAlbum(i,j,person)
  });
  }
  const coverPlay=$('#coverPlay');
@@ -195,12 +194,11 @@ function home(){
  current=i;let r=years[i],person=presidents[r[1]],n=r[1],who=n===1?t('代理院長','Acting President'):t('院長','President');
  album(i,person);
  $('.person').innerHTML=person?`<button class="viewPortrait" aria-label="${t("放大照片","View portrait")} · ${t(person[0],person[1])}"><img src="ink/p${n}.${n===9?'jpg':'png'}" alt="${t(person[0],person[1])}"></button><div><small>${who}</small><b>${t(person[0],person[1])}</b><em>${person[2]}</em></div>`:'<div class="finalMark">1928<br>│<br>2028</div>';
- if(person)$('.viewPortrait').onclick=()=>{stop(true);modal(t(person[0],person[1]),`<img src="${portraitSrc(n)}" style="object-fit:contain;width:100%;height:min(43svh,340px)" alt="${t(person[0],person[1])}"><p style="text-align:center">${who}　${person[2]}</p>`)};
+ if(person)$('.viewPortrait').onclick=()=>{stop(true);openAlbum(i,0,person,true);}
  $('.dated').innerHTML='<strong>'+r[0]+'</strong><span>'+t(r[2],r[3])+'</span>';
  let text=$('.event');text.innerHTML='<h2>'+t(r[4],r[5])+'</h2><p>'+t(r[6],r[7])+'</p>'+(i===last?'<a href="#campus">'+t('對照院區今昔','Compare views')+' ↗</a>':'<button id="original">'+t('看原圖與出處','Image & sources')+' ↗</button>');
  if(!paused&&text.animate)text.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:900});
- if(i===12){$('#original').textContent=t('交接典禮與出處','Ceremony & source')+' ↗';$('#original').onclick=()=>strip.querySelector('[data-photo="0"]').click()}
- else if(i!==last)$('#original').onclick=()=>{stop();modal(r[0]+'　'+t(r[4],r[5]),'<img src="'+imagePath(r)+'" alt="'+t(r[9],r[10])+'"><small>'+t(r[9],r[10])+'</small><p>'+t(r[6],r[7])+'</p><p>'+ext(eventSource(r[0]),t('院史與事件資料','Event source'))+'　'+ext(n===9?'https://www.sinica.edu.tw/tab/714':'https://www.sinica.edu.tw/cp/713',t('院長資料','Presidents'))+'　'+ext('https://anniversary.sec.sinica.edu.tw/tpe70/',t('院區影像展','Campus exhibition'))+'</p>')};
+ if(i!==last){if(i===12)$('#original').textContent=t('交接典禮與出處','Ceremony & source')+' ↗';$('#original').onclick=()=>{stop(true);openAlbum(i,i===12?0:albums[i].findIndex(x=>x[0]===r[8]),person)}}
  $('.caption').textContent=t(r[9],r[10]);stops.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));button()
  }
  function move(){

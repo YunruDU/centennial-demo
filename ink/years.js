@@ -25,7 +25,7 @@ const handovers=[
  ['ch6_05_wong_handover_2006.jpg','2006','翁啟惠接任院長','Chi-Huey Wong takes office'],
  ['ch6_06_liao_handover_2016.jpg','2016','廖俊智接任院長','James C. Liao takes office'],
  ['event5.jpg','2026','陳建仁接任院長','Chen Chien-jen takes office'],
- ['event13.jpg','2026','一碗擔仔麵，接下這副擔子','A bowl of noodles marks the handover']
+ ['event13.jpg','2026','致贈卸任院長紀念品','A farewell gift']
 ];
 const albums=(()=>{
 const archivePhotos={
@@ -68,7 +68,7 @@ const archivePhotos={
 const scenePrint=i=>[years[i][8],String(years[i][0]),years[i][9],years[i][10]];
 return [
  [scenePrint(0),102,103,104],
- [105,scenePrint(1),107,109],
+ [105,107,109],
  [112,113,scenePrint(2)],
  [scenePrint(3),['ch1_04_yangmei_working.jpg','1949','箱籠間的研究工作','Working among the crates'],200,203],
  [scenePrint(4),205,208,209],
