@@ -1,0 +1,11 @@
+中央研究院百年院慶提案｜南港院區
+此為非官方互動示意。模型採自訂鏡位、比例及材質，不可用於導航。影像不是模型的實景貼圖。
+使用者提供之開放日 3D 地圖 https://yunrudu.github.io/openhouse-demo/3D%E5%9C%B0%E5%9C%96/index.html
+ground.js 重新整合其中 3d/data/buildings.js、environment.js、terrain.js、trees_real.js、3d/building_styles.js。
+建物平面、道路和水系 © OpenStreetMap contributors，ODbL 1.0 https://www.openstreetmap.org/copyright
+地形 Mapzen Terrain Tiles https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+樹木點位沿用地圖的樹冠資料，樹冠圖是 AI 合成材質。現代道路與植被用於辨認方位，不代表早年道路和樹況。模型取南港主院區 64 組建築輪廓，省略周邊與生技園區等部分建物。建物樓高、屋頂、窗格及外牆依原地圖屬性與史料照片簡化。
+歷史圖像參考 https://anniversary.sec.sinica.edu.tw/tpe70/
+史語所建築地景 https://95th.ihp.sinica.edu.tw/ihp95th/buildings
+早期院門與 1955 年會議室位置為約略推定。以 1958 年臺灣考古館前棟、1961 年傅斯年圖書館第一棟、1986 年歷史文物陳列館、1994 年研究大樓為時間參照，沿用現有輪廓提示位置，未拆分各次增建。1950 年代的庫房和其他低層房舍屬示意。其他建築按階段安排出現，並非逐棟考證竣工日。動畫時間經壓縮。
+Three.js r160 依 MIT 授權，詳 THREE-LICENSE.txt。原始圖像、第三方資料及其他素材正式上線前仍應確認使用權與標示方式。

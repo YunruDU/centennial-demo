@@ -124,3 +124,11 @@
  .vStamp{padding-right:14vw}
  .vStory h3{margin-top:.65em}
 }
+.vSpread>.vA{cursor:w-resize}
+.vSpread>.vB{cursor:e-resize}
+.volume .vPlate{pointer-events:none;container-type:size;cursor:inherit}
+.volume .vPlate img,.volume .vPlate[data-doc] img{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:92%;max-height:92%;pointer-events:auto;cursor:zoom-in}
+.volume .vPlate span{pointer-events:auto;cursor:zoom-in}
+.volume .vPortrait{border:0;padding:0;margin:0;line-height:0;background:none;cursor:zoom-in}
+.vSpread a{cursor:pointer}
+.vPortrait:focus-visible,.vPlate:focus-visible{outline:3px solid #8a3218;outline-offset:3px}

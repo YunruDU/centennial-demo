@@ -72,3 +72,19 @@
  .siteRail .ridgeYears button{min-height:29px;font-size:.82rem}.siteRail>div:first-child button{min-height:26px;font-size:.81rem}
 }
 @media(prefers-reduced-motion:reduce){.siteArchive:hover img{transform:none}}
+.siteValley{background:linear-gradient(118deg,#1b2529,#283a3e 66%,#1d2e32)}
+.siteValley:before{background:var(--grain);opacity:.27}
+.siteStage{border:1px solid #baad8c88;box-shadow:0 14px 40px #0003;margin-bottom:14px;overflow:hidden}
+.siteStage canvas{transition:filter .45s}
+.siteTools[hidden]{display:none}
+.siteTools [data-lens]{padding:0;font-size:1.32rem}
+.geoCredit{padding:20px 5vw;text-align:center;font:14px/1.8 Georgia,serif;background:#f8f3e9;color:#152729}
+.geoCredit a{text-decoration:underline}
+@media(max-width:550px){.siteTools button{min-width:36px;min-height:40px;padding:3px 6px;font-size:14px}.siteTools{gap:4px}.siteStage{margin-bottom:8px}}
+.realShot{position:absolute;inset:0;background:#121a1a;width:100%;height:100%;object-fit:contain}
+.realShot:not([hidden])+.sitePin,.sitePin[hidden],.realShot[hidden]{display:none}
+.seeSource{position:absolute;top:10px;right:10px;font:15px/1.4 var(--serif);background:#10232c;color:white;padding:9px 14px;border:1px solid #fff9}
+.siteStage canvas{filter:contrast(1.08) saturate(.91)}
+.siteArchive img{height:auto;max-height:16vh}
+@media(max-width:900px){.seeSource{padding:6px 9px;font-size:13px;top:5px;right:5px}.siteArchive img{height:auto;max-height:19vw}.sitePin{max-width:43%}}
+@media(max-width:900px) and (max-height:700px) and (orientation:portrait){.siteValley{padding:5px 4vw}.siteModel small{font-size:12px}.siteIntro h1{font-size:13px}.siteEra p{font-size:14px;line-height:1.36}.siteDate{margin:2px 0;font-size:24px}.siteStage{height:30svh}.siteRail .ridgeYears{margin-top:1px}.siteRail .ridgeYears button{min-height:36px}.siteArchive span{font-size:12px}}

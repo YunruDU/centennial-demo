@@ -3035,10 +3035,7 @@ const db={
         "zh": "1950 年代的院區大門",
         "en": "The campus gate in the 1950s"
       },
-      "body": {
-        "zh": "院區在南港的山坡下起步，大門、庫房與第一批研究室陸續完成。",
-        "en": "The campus began at the foot of the Nangang hills, with a gate, storehouses and the first labs."
-      },
+      "body": {"zh": "從舊院門出發，低矮的庫房依山而建。", "en": "Start at the old gate, near the first storehouses."},
       "extra": ""
     },
     {
@@ -3057,10 +3054,7 @@ const db={
         "zh": "1955 年的交通車",
         "en": "The campus bus in 1955"
       },
-      "body": {
-        "zh": "交通車往返市區與院區，連起研究人員的每一天。",
-        "en": "A shuttle bus linked the campus with the city."
-      },
+      "body": {"zh": "交通車往返市區。會議室也在這一年落成，兼作總辦事處。", "en": "The shuttle linked the campus to town. A meeting hall doubled as the central office."},
       "extra": ""
     },
     {
@@ -3079,10 +3073,7 @@ const db={
         "zh": "1961 年院區全景",
         "en": "The campus in 1961"
       },
-      "body": {
-        "zh": "一棟棟研究所建築沿著山谷展開。",
-        "en": "Institute buildings spread along the valley."
-      },
+      "body": {"zh": "繼 1958 年臺灣考古館前棟落成，傅斯年圖書館第一棟也在這一年完工。", "en": "The first wing of the Fu Ssu-nien Library followed the 1958 archaeology building."},
       "extra": ""
     },
     {
@@ -3101,10 +3092,7 @@ const db={
         "zh": "1968 年拓寬後的大門",
         "en": "The widened gate in 1968"
       },
-      "body": {
-        "zh": "隨著研究人員增加，院區大門拓寬。",
-        "en": "As the community grew, the main gate was widened."
-      },
+      "body": {"zh": "大門拓寬，從山坡望去，館舍沿道路逐漸展開。", "en": "The entrance grew wider. More buildings lined the roads below the hills."},
       "extra": ""
     },
     {
@@ -3123,10 +3111,7 @@ const db={
         "zh": "1984 年的物理館",
         "en": "The physics building in 1984"
       },
-      "body": {
-        "zh": "數學、化學、物理等館舍相繼落成。",
-        "en": "Mathematics, chemistry and physics buildings were completed."
-      },
+      "body": {"zh": "從數學館、化學館到物理館，數理研究在南港有了新的空間。", "en": "Buildings for mathematics, chemistry and physics changed the skyline."},
       "extra": ""
     },
     {
@@ -3145,10 +3130,7 @@ const db={
         "zh": "南港院區空拍",
         "en": "Aerial view of the Nangang campus"
       },
-      "body": {
-        "zh": "今天的南港院區，是一座被山林環抱的研究聚落，也是市民散步、參與院區開放的地方。",
-        "en": "Today the campus is a research village among green hills, open to the public."
-      },
+      "body": {"zh": "歷史文物陳列館與史語所研究大樓先後於 1986、1994 年落成。拉遠看今日南港。", "en": "The museum building was completed in 1986. The research building followed in 1994."},
       "extra": ""
     }
   ],

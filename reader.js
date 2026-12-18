@@ -50,13 +50,27 @@ function bindVolume(root,rows,english=false,start=0,standalone=false){
   <div class="vHead"><span>ACADEMIA SINICA</span><span>${num(at+1)} / ${num(size)}</span></div>
   <div class="vStory"><div class="vStamp"><strong>${r.year}</strong><span>${txt(r.place)}</span></div>
   <h3>${title}</h3><p>${txt(r.body)}</p></div>
-  <div class="vWho">${r.name?`<img src="${r.portrait}" alt=""><div><small>${txt(r.role)}</small><b>${txt(r.name)}</b></div>`:`<b>1928　—　2028</b>`}</div>
+  <div class="vWho">${r.name?`<button class="vPortrait" aria-label="${tr('放大肖像','Enlarge portrait')} · ${txt(r.name)}"><img src="${r.portrait}" alt="${txt(r.name)}"></button><div><small>${txt(r.role)}</small><b>${txt(r.name)}</b></div>`:`<b>1928　—　2028</b>`}</div>
   <div class="vFoot"><span>${num(at*2+1)}</span><a href="${r.source}" target="_blank" rel="noopener" title="${tr('另開分頁','Opens in a new tab')}">${tr('延伸閱讀','Read more')} ↗</a></div></div>
   <div class="vB"><div class="vHead"><span>FIG.　${num(at+1)}</span><span>${tr('院史影像','Photo archive')}</span></div>
   <button class="vPlate" ${r.year===1928?"data-doc":""} aria-label="${tr('放大','Enlarge')} · ${cap}"><img src="${r.src}" alt="${cap}"><span aria-hidden="true">＋</span></button>
   <div class="vLegend"><b>${cap}</b><small>${credit}</small></div>
   <div class="vFoot"><span>AS　 /　 ${r.year}</span><span>${num(at*2+2)}</span></div></div>`
-  pick('.vPlate').onclick=()=>{win.firstChild.src=r.src;win.firstChild.alt=cap;light.querySelector('p').textContent=cap+'　·　'+credit;light.showModal();magnify(false)}
+  function inspect(src,caption){
+   win.firstChild.src=src;win.firstChild.alt=caption
+   light.querySelector('p').textContent=caption+'　·　'+credit
+   light.showModal();magnify(false)
+  }
+  const photo=pick('.vPlate img')
+  function fit(){
+   if(!photo.naturalWidth)return
+   const ratio=photo.naturalWidth/photo.naturalHeight
+   photo.style.aspectRatio=ratio
+   photo.style.width='min(92%, '+(92*ratio)+'cqh)'
+  }
+  photo.onload=fit;if(photo.complete)fit()
+  pick('.vPlate').onclick=()=>inspect(r.src,cap)
+  if(r.name)pick('.vPortrait').onclick=()=>inspect(r.portrait,txt(r.name))
   select.value=at
   pick('output').textContent=num(at+1)
   pick('output').setAttribute('aria-label',r.year+' '+title)
@@ -79,6 +93,12 @@ function bindVolume(root,rows,english=false,start=0,standalone=false){
  const step=d=>draw(at+d,d)
  root.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>step(+b.dataset.go))
  root.onkeydown=e=>{if(!light.open&&e.target!==select&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();let d=e.key==='ArrowLeft'?-1:1;step(d);pick('[data-go="'+d+'"]').focus({preventScroll:true})}}
+ spread.onclick=e=>{
+  if(e.target.closest('button,a,.vTurn')||window.getSelection()?.toString().trim())return
+  const page=e.target.closest('.vA,.vB')
+  if(page)step(page.classList.contains('vA')?-1:1)
+ }
+ spread.ontouchcancel=()=>origin=null
  spread.ontouchstart=e=>origin=e.touches.length===1?e.touches[0]:null
  spread.ontouchend=e=>{if(!origin)return;const touch=e.changedTouches[0],dx=touch.clientX-origin.clientX,dy=touch.clientY-origin.clientY;origin=null;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)){if(e.cancelable)e.preventDefault();step(dx>0?-1:1)}}
  draw(at)
