@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s),main=$('main'),dlg=$('dialog'),as='https://www.sinica.edu.tw/',photos='assets/img/photos/',pad=n=>String(n).padStart(2,'0');
-let en=new URLSearchParams(location.search).get('lang')==='en',page,slide=0,raf,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,filter='',term='',found=[],originSearch=null;
+let en=document.documentElement.lang==='en'||new URLSearchParams(location.search).get('lang')==='en',page,slide=0,raf,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,filter='',term='',found=[],originSearch=null;
 const t=(a,b)=>en?b:a, v=x=>typeof x==='object'?x[en?'en':'zh']:x||'';
 const names={about:['百年中研','About'],chronicle:['百年大事記','Milestones'],contributions:['百大貢獻','100 Contributions'],events:['系列活動','Events'],news:['最新消息','News'],campus:['百年院區','Campus'],gifts:['百年禮品','Gifts'],links:['相關連結','Resources']};
 const label=k=>t(...names[k]),tags={life:['生命科學','Life Sciences'],math:['數理科學','Mathematics & Physical Sciences'],humanities:['人文社會科學','Humanities & Social Sciences'],seminar:['講座論壇','Talks'],exhibition:['展覽','Exhibitions'],celebration:['慶典','Celebrations']};
@@ -16,6 +16,13 @@ $('header .brand').insertAdjacentHTML('beforeend','<span class="demoMark">'+t('�
 $('footer').innerHTML='<div class="row">'+brand()+'<div class="social">'+[['facebook','https://www.facebook.com/sinicaedu/'],['instagram','https://www.instagram.com/academiasinica_official/'],['youtube','https://www.youtube.com/channel/UCPk594oZYMU4Eak7By5wHyQ']].map(([k,u])=>'<a href="'+u+'" aria-label="'+k+'">'+icon(k)+'</a>').join('')+'<button data-do="lang">'+t('EN','中文')+'</button><button data-do="motion">'+motionLabel()+'</button></div></div><nav>'+nav()+'</nav><small>'+note()+'<br>Academia Sinica · '+t('臺北市南港區研究院路二段128號','128 Academia Road, Section 2, Nangang, Taipei, Taiwan')+'</small>';
  const socials=document.createElement('div');socials.className='headSocial';document.querySelectorAll('footer .social a').forEach(a=>socials.append(a.cloneNode(true)));$('header .actions').append(socials);
  main.dataset.route=page;
+ if(entryList&&page===initialPage){
+  const box=document.createElement('details');box.className='allPages';
+  box.innerHTML='<summary>'+t('逐篇閱讀','Read individual entries')+'</summary><ol>'+db[page].map(x=>'<li><a href="'+routeMap[page]+'-'+x.id+(en?'-en':'')+'.html"></a></li>').join('')+'</ol>';
+  box.querySelectorAll('a').forEach((a,i)=>a.textContent=v(db[page][i].title));$('footer').prepend(box)
+ }
+ const switchLink=document.createElement('a');switchLink.href=routeFile(page,!en);switchLink.textContent=t('English','繁體中文');$('footer').append(switchLink)
+
 }
 function motionLabel(){return paused?t('開啟動態','Enable motion'):t('暫停動態','Pause motion')}
 const eras=[
@@ -48,7 +55,7 @@ function article(){
 let arr=[['https://ash.ascdc.sinica.edu.tw/',archive(3).image,t('中央研究院院史網','Academia Sinica Archives')],['https://anniversary.sec.sinica.edu.tw/tpe70/',campus,t('院區 70 週年影像展','70 years in Nangang')],['https://openhouse.sinica.edu.tw/',photos+'campus-lawn.jpg',t('院區開放','Open House')],['https://research.sinica.edu.tw/',photos+'lab.jpg',t('研之有物','Research Stories')],['https://www.tang-prize.org/spirit.php?cat=71',photos+'lecture-hall.jpg',t('唐獎・提名及評選','Tang Prize · Selection')],[as,photos+'campus-aerial.jpg',t('中央研究院官網','Academia Sinica')]];
 return '<div class="grid">'+arr.map(([u,img,title],i)=>'<a class="card" href="'+(typeof u==='number'?as+t('','en/')+'cl/'+u:u)+'">'+pic({image:img})+'<span class="title">'+(page==='about'?t(...tags[['math','life','humanities'][i]]):title)+'</span>'+(page==='about'?title:'')+'</a>').join('')+'</div>'}
 function render(reset=true){
-const inGroups=!reset&&page==='about'&&$('#chapter2')?.getBoundingClientRect().top<innerHeight*.45&&$('#chapter2')?.getBoundingClientRect().bottom>innerHeight*.5;unmount();dlg.close();page=location.hash.slice(1);if(!Object.hasOwn(names,page))page='home';
+const inGroups=!reset&&page==='about'&&$('#chapter2')?.getBoundingClientRect().top<innerHeight*.45&&$('#chapter2')?.getBoundingClientRect().bottom>innerHeight*.5;unmount();dlg.close();page=location.hash.slice(1)||document.documentElement.dataset.screen;if(!Object.hasOwn(names,page))page='home';
 if(reset){term=filter='';slide=0;window.scrollTo(0,0);if(page==='contributions'&&galleryFilter){filter=galleryFilter;galleryFilter=''}}frame();
 if(page==='events'){centenaryEvents(reset);return}if(page==='campus'){campusWalk(reset);return}
 if(page==='home'){home();homeGuide();return}if(page==='about'){exhibitAbout(inGroups||reset&&new URLSearchParams(location.search).has("divisions"));return}
@@ -73,13 +80,28 @@ if('filter' in b.dataset){filter=b.dataset.filter;results();return}
 let k=b.dataset.do;
 switch(k){
 case 'replay':playCentury();break;
-case 'lang':en=!en;if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+(en?'?lang=en':'')+location.hash);render(false);$('.lang').focus({preventScroll:true});break;
+case 'lang':en=!en;if(location.protocol!=='file:')history.replaceState(null,'',routeFile(page));render(false);$('.lang').focus({preventScroll:true});break;
 case 'close':dlg.close();break;
 case 'motion':paused=!paused;document.body.classList.toggle('paused',paused);document.querySelectorAll('[data-do="motion"]').forEach(a=>a.textContent=motionLabel());window.dispatchEvent(new Event("scroll"));window.dispatchEvent(new Event("motionChange"));break;
 case 'search':search();break;
 case 'back':search(originSearch);break;
 case 'menu':modal(t('網站導覽','Explore'),'<div class="menu"><a href="#home">'+t('首頁','Home')+'</a>'+nav()+'</div><div class="social">'+$('footer .social').innerHTML+'</div>');break;
 case 'film':if(location.protocol==='file:'){window.open('https://www.youtube.com/watch?v=obL2fu-pCsM','_blank','noopener');break}modal(t('中央研究院形象影片','Academia Sinica on film'),'<iframe title="Academia Sinica" src="https://www.youtube-nocookie.com/embed/obL2fu-pCsM?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><p>'+ext('https://www.youtube.com/watch?v=obL2fu-pCsM',t('在 YouTube 觀看','Watch on YouTube'))+'</p>');break;
-case 'campus':case 'contributions':location.hash=k;break;
+case 'campus':case 'contributions':location.href=routeFile(k);break;
 }});
+const routeMap={"home": "index", "about": "About", "chronicle": "History", "contributions": "Collection", "events": "Events", "news": "News", "campus": "Campus", "gifts": "Gifts", "links": "Links"},initialPage=document.documentElement.dataset.screen,entryList=document.getElementById('entryIndex');
+function routeFile(k,english=en){return routeMap[k]+(english?'-en':'')+'.html'}
+function fixLinks(root){
+ if(root.nodeType!==1)return;
+ const links=root.matches('a[href^="#"]')?[root]:root.querySelectorAll('a[href^="#"]');
+ for(const el of links){
+  const k=el.getAttribute('href').slice(1);
+  if(Object.hasOwn(routeMap,k))el.href=routeFile(k)+(el.hasAttribute('data-pick')?'?pick='+el.dataset.pick:'')
+ }
+}
+new MutationObserver(records=>{for(const r of records)for(const n of r.addedNodes)fixLinks(n)}).observe(document.body,{childList:true,subtree:true});
+const argsMP=new URLSearchParams(location.search);
+if(['life','math','humanities'].includes(argsMP.get('group')))galleryFilter=argsMP.get('group');
+if(['0','1','2'].includes(argsMP.get('pick')))featuredEntry=Number(argsMP.get('pick'));
+document.body.classList.remove('plain');
 window.onhashchange=()=>{render();main.focus({preventScroll:true})};render();

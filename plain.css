@@ -1,0 +1,17 @@
+body.plain{background:#faf6ed;color:#24232a;margin:0;line-height:1.85;font:1.1rem/1.85 Georgia,"Noto Serif TC",serif;overflow-wrap:anywhere;min-height:100vh}
+.plain :is(header,main,footer){position:static;display:block;height:auto;width:100%;max-width:66rem;margin:auto;padding:1.3rem 5%;background:none;color:inherit;border:0}
+.plain header>div{display:flex;align-items:center;justify-content:space-between}
+.plain header img{width:12rem;max-width:58vw}
+.plain header nav{display:flex;gap:.6rem 1.3rem;flex-wrap:wrap;white-space:normal;font-size:1rem;border-block:1px solid #baa88d;padding:1rem 0;margin-top:1em}
+.plain a,.allPages a{color:#763120;text-decoration:underline;text-underline-offset:.25em;display:inline-block}
+.plain h1{font-size:clamp(2rem,4vw,3.8rem);font-weight:500;line-height:1.35;margin:.5em 0}
+.plain h2{margin:1em 0 .35em;font-size:1.5em}
+.plain p{margin:.85em 0}
+.plain main img{display:block;width:100%;max-height:57vh;object-fit:contain;background:#efe7d6}
+.plain .prelude{font-size:.9em;letter-spacing:.09em;color:#81522d}
+.plain main li,.allPages li{margin:.4em 0}
+.plain :is(ol,ul),.allPages ol{padding-left:1.8em}
+.plain #skip{position:static;display:block;padding:.5em 5%;background:#421524;color:white;transform:none}
+.allPages{margin-bottom:2rem}
+.allPages summary{cursor:pointer;padding:.7em 0}
+.allPages a{color:inherit}

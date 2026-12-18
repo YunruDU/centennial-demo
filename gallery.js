@@ -231,7 +231,7 @@ function home(){
  for(let k of ['wheel','touchstart','pointerdown','keydown'])addEventListener(k,cancel,{passive:k!=='keydown'});
  addEventListener('scroll',move,{passive:true});addEventListener('resize',move);move();if(!paused&&position()<-.95)play();
  cleanup.push(()=>{stop();for(let k of ['wheel','touchstart','pointerdown','keydown'])removeEventListener(k,cancel);removeEventListener('scroll',move);removeEventListener('resize',move)});
- main.querySelectorAll('[data-division]').forEach(el=>el.onclick=()=>{galleryFilter=el.dataset.division;location.hash='contributions'});
+ main.querySelectorAll('[data-division]').forEach(el=>el.onclick=()=>{galleryFilter=el.dataset.division;location.href=routeFile('contributions')+'?group='+galleryFilter});
  const lazy=new IntersectionObserver(entries=>{for(let e of entries)if(e.isIntersecting){lazy.unobserve(e.target);try{cleanup.push(sculpture(e.target,Number(e.target.dataset.model)))}catch(err){console.warn('Static exhibit')}}},{rootMargin:'300px'});
  document.querySelectorAll('.model').forEach((el,i)=>{el.dataset.model=i+1;lazy.observe(el)});cleanup.push(()=>lazy.disconnect())
 }
