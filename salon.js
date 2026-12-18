@@ -368,17 +368,33 @@ const giftCopy={
  pen:['把靈感寫下來','A thought on paper','筆記本上的深藍紀念筆','The navy pen on a notebook'],
  blocks:['一塊一塊，拼成百年','A century, brick by brick','桌上拼成 100 的紀念積木','The 100 brick sculpture on a desk']
 }
+const stills={
+ tee:[['白色正面','White front'],['白色背面','White back'],['深藍正面','Navy front'],['深藍背面','Navy back']],
+ tote:[['深藍正面','Navy'],['肩背','Shoulder'],['白色正面','White'],['袋口','Opening']],
+ towel:[['深藍展開','Navy open'],['深藍摺疊','Navy folded'],['白色展開','White open'],['白色摺疊','White folded']],
+ pen:[['全貌','Profile'],['刻字','Engraving'],['禮盒','Gift box'],['筆夾','Clip']],
+ blocks:[['完成圖','Built'],['零件','Pieces'],['組裝','Assembly'],['底座','Base']]
+}
+function viewPhoto(id,i,alt=''){
+ const file=i===-2?'navy':i===-1?id:id+'-studio'
+ return `<span class="proof q${i}"><img src="${giftRoot+file}.webp" alt="${alt}"></span>`
+}
 function giftSalon(){
  const items=db.gifts,shot=x=>giftRoot+x.id+'.webp'
- main.innerHTML=`<div class="boutique"><section class="shopLead"><div class="shopText"><small>ACADEMIA SINICA　 /　 1928 — 2028</small><h1>${label('gifts')}</h1><p>${t('把中研院的百年，帶進你的日常。','A century of Academia Sinica, made for everyday life.')}</p><div id="pickInfo" aria-live="polite"></div><div class="pickStrip">${items.map((x,i)=>`<button aria-label="${v(x.title)}"><img src="${shot(x)}" alt=""></button>`).join('')}</div><a href="#giftList" class="browseShop">${t('瀏覽全部禮品','All gifts')}　↓</a></div><button class="coverGift"></button></section>
+ main.innerHTML=`<div class="boutique"><section class="shopLead"><div class="shopText"><small class="shopEyebrow">ACADEMIA SINICA　 /　 1928 — 2028</small><h1>${label('gifts')}</h1><p>${t('把中研院的百年，帶進你的日常。','A century of Academia Sinica, made for everyday life.')}</p><div id="pickInfo" aria-live="polite"></div><div class="pickStrip">${items.map((x,i)=>`<button aria-label="${v(x.title)}"><img src="${shot(x)}" alt=""></button>`).join('')}</div><a href="#giftList" class="browseShop">${t('瀏覽全部禮品','All gifts')}　↓</a></div><div class="campaign"><button class="coverGift"></button><button class="insetGift"></button><span class="printCredit"></span></div></section>
  <section id="giftList" tabindex="-1"><div class="shopTools"><h2>${t('百年選物','The collection')}</h2><input type="search" aria-label="${t('搜尋禮品','Search gifts')}" placeholder="${t('搜尋禮品','Search gifts')}"></div>
  <p>${t('AI 情境示意圖。款式、售價及販售地點以院方公告為準。','AI concept photography. Designs, prices and outlets are illustrative.')}</p><div class="giftGrid"></div></section></div>`
- const focus=$('.coverGift'),tabs=main.querySelectorAll('.pickStrip button')
+ const inset=$('.insetGift'),focus=$('.coverGift'),tabs=main.querySelectorAll('.pickStrip button')
  function select(i){
   const x=items[i],copy=giftCopy[x.id]
   tabs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
-  focus.dataset.id=x.id;focus.innerHTML=`<img src="${shot(x)}" alt="${t(copy[2],copy[3])}"><span>${t('AI 情境示意','AI concept')}</span>`
+  inset.innerHTML=viewPhoto(x.id,i?[0,1,2,2,0][i]:-2)
+  inset.setAttribute('aria-label',v(x.title)+' · '+(i?t('查看細節','Close up'):t('深藍實穿','Navy styling')))
+  inset.onclick=()=>giftSheet(x,false,i?[0,2,3,3,1][i]:1)
+  $('.printCredit').textContent='Nº '+pad(i+1)+'　 /　 '+t('AI 情境示意','AI concept')
+  focus.dataset.id=x.id;focus.setAttribute('aria-label',v(x.title)+' · '+t('查看商品','View item'));focus.innerHTML=`<img src="${shot(x)}" alt="${t(copy[2],copy[3])}">`
   $('#pickInfo').innerHTML=`<small>0${i+1}　/　05　　 ${t(copy[0],copy[1])}</small><button data-id="${x.id}">${v(x.title)}　↗</button>`
+  if(!paused)inset.firstChild.animate([{opacity:.4,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:500})
   if(!paused)focus.firstChild.animate([{opacity:.35},{opacity:1}],{duration:470})
  }
  tabs.forEach((b,i)=>b.onclick=()=>select(i));select(0)
@@ -389,13 +405,37 @@ function giftSalon(){
  }
  input.oninput=results;results()
 }
-function giftSheet(x,back){
- const views=[['',t('AI 情境照','AI scene')],...giftViews[x.id].map(([f,z,u])=>[f,t(z,u)])],copy=giftCopy[x.id]
+function giftSheet(x,back,first=0){
+ const id=x.id,copy=giftCopy[id],title=v(x.title)
+ const pics=[[-1,id==='tee'?t('白色實穿','White fit'):t('情境照','Lifestyle')],...(id==='tee'?[[-2,t('深藍實穿','Navy fit')]]:[]),...stills[id].map((n,i)=>[i,t(...n)])]
+ const plans=giftViews[id].map(([file,z,u])=>[giftRoot+id+'-'+file+'.svg',t(z,u)])
+ const index=db.gifts.findIndex(y=>y.id===id)
  dlg.innerHTML=`<article class="albumBook bulletinSheet shopSheet"><div class="albumHead"><span>ACADEMIA SINICA　<i>${label('gifts')}</i></span><button data-do="close" aria-label="${t('關閉','Close')}">×</button></div>
- <div class="albumSpread"><div class="lookBook"><img class="lookImage"><div>${views.map(([f,name])=>`<button>${name}</button>`).join('')}</div></div>
- <div class="folioNote"><div>${t(copy[0],copy[1])}</div><h2 id="dt">${v(x.title)}</h2><b>${t('參考價','Sample price')}　${v(x.time)}</b><p>${v(x.body)}</p><p>${t('預計販售地點（示意）','Illustrative outlets')}<br>${v(x.extra)}</p><small>${t('AI 情境照僅供參考。款式與細節請對照設計圖，實際販售資訊以院方公告為準。','AI images are illustrative. See the design drawings for details. Sales information is subject to confirmation.')}</small>${back?'<button data-do="back">← '+t('回到搜尋','Back to results')+'</button>':''}</div></div></article>`
- const img=dlg.querySelector('.lookImage'),keys=dlg.querySelectorAll('.lookBook button')
- function pick(i){const [f,name]=views[i];img.src=giftRoot+x.id+(f?'-'+f+'.svg':'.webp');img.alt=f?v(x.title)+' · '+name:t(copy[2],copy[3]);keys.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
- keys.forEach((b,i)=>b.onclick=()=>pick(i));pick(0)
- if(!dlg.open)dlg.showModal();dlg.scrollTop=0;dlg.querySelector('[data-do=close]').focus()
+ <div class="albumSpread"><div class="studio"><div class="viewer"><button class="showStill" aria-label="${t('放大或還原','Zoom or restore')}"></button></div>
+ <div class="photoControl"><button data-dir="-1" aria-label="${t('上一張','Previous')}">←</button><output></output><button data-dir="1" aria-label="${t('下一張','Next')}">→</button></div></div>
+ <div class="folioNote"><div class="series">Nº ${pad(index+1)}　 /　 ${t(copy[0],copy[1])}</div><h2 id="dt">${title}</h2><b>${t('參考價','Sample price')}　${v(x.time)}</b><p>${v(x.body)}${id==='tote'?t(' 袋身約 38 × 42 公分，提把 60 公分。',' Body 38 × 42 cm, handles 60 cm.'):''}</p>
+ <div class="picChoices">${pics.map(([i,n])=>`<button>${viewPhoto(id,i)}<span>${n}</span></button>`).join('')}</div>
+ <details class="plans"><summary>${t('查看原始設計圖','Design drawings')}　(${plans.length})</summary><div>${plans.map(([src,n])=>`<button>${n}</button>`).join('')}</div></details>
+ <p class="whereShop">${t('預計販售地點（示意）','Illustrative outlets')}<br>${v(x.extra)}</p><small>${t('商品影像為 AI 模擬。款式與印字請以原始設計圖為準，販售資訊以院方公告為準。','AI visualizations. Check the drawings for details. Sales information is illustrative.')}</small>${back?'<button data-do="back">← '+t('回到搜尋','Back to results')+'</button>':''}</div></div></article>`
+ const q=s=>dlg.querySelector(s),large=q('.showStill'),viewer=q('.viewer'),choices=[...dlg.querySelectorAll('.picChoices button,.plans button')],all=pics.concat(plans)
+ let current=first,point
+ function zoom(on){viewer.classList.toggle('enlarge',on);large.setAttribute('aria-pressed',String(on));viewer.scrollTop=(viewer.scrollHeight-viewer.clientHeight)/2;viewer.scrollLeft=(viewer.scrollWidth-viewer.clientWidth)/2}
+ function pick(n){
+  current=n
+  const plan=n>=pics.length,[file,name]=all[n],alt=title+' · '+name
+  large.innerHTML=plan?`<img src="${file}" alt="${alt}">`:viewPhoto(id,file,alt)
+  zoom(false)
+  q('output').textContent=(plan?t('設計圖','Drawing'):t('AI 示意','AI concept'))+'　'+pad(plan?n-pics.length+1:n+1)+' / '+pad(plan?plans.length:pics.length)+'　'+name
+  choices.forEach((b,i)=>b.setAttribute('aria-pressed',n===i))
+  if(!paused)large.firstChild.animate([{opacity:.5},{opacity:1}],{duration:300})
+ }
+ function step(d){const offset=current>=pics.length?pics.length:0,len=offset?plans.length:pics.length;pick(offset+(current-offset+d+len)%len)}
+ choices.forEach((b,i)=>b.onclick=()=>{pick(i);if(viewer.getBoundingClientRect().top<dlg.getBoundingClientRect().top)dlg.scrollTop=0})
+ large.onclick=()=>zoom(!viewer.classList.contains('enlarge'))
+ q('.plans').ontoggle=e=>{if(!e.target.open&&current>=pics.length)pick(0)}
+ dlg.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>step(+b.dataset.dir))
+ q('.shopSheet').onkeydown=e=>{if(!viewer.classList.contains('enlarge')&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}}
+ viewer.ontouchstart=e=>point=e.touches.length===1&&!viewer.classList.contains('enlarge')?e.touches[0]:null
+ viewer.ontouchend=e=>{if(!point)return;const dx=e.changedTouches[0].clientX-point.clientX,dy=e.changedTouches[0].clientY-point.clientY;point=null;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)){if(e.cancelable)e.preventDefault();step(dx>0?-1:1)}}
+ pick(first);if(!dlg.open)dlg.showModal();dlg.scrollTop=0;q('[data-do=close]').focus({preventScroll:true})
 }
