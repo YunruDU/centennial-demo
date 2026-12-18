@@ -12,7 +12,7 @@ function exhibitAbout(direct=false){
  </div>
  <div class="dispatchDate"><span>2026.06.18</span>　 ${t('南港　院長交接典禮','Nangang · Presidential handover')}</div>
  </section>
- <nav class="chapters">${captions.map((c,j)=>`<button data-hop="${j}"><em>0${j+1}</em>${c}</button>`).join('')}</nav>
+ <nav class="chapters">${captions.map((c,j)=>`<button data-hop="${j}" aria-label="0${j+1} ${c}"><em>0${j+1}</em><span>${c}</span></button>`).join('')}</nav>
  <section class="reading" id="chapter1"><div class="leaflet"><div class="rubric">02　 /　 1928 — 2028</div><h2>${captions[1]}</h2>
  <p>${t('從蔡元培的特任狀，翻到四分溪畔的第一批館舍。十四個片段，讀一座研究院的百年。','From the appointment of our first president to the first buildings by Sifen Creek, explore fourteen moments in a century of research.')}</p>
  <div class="folioActions"><a class="goldAction" href="${book}" target="_blank" rel="noopener">${t('閱讀試閱本','Read preview')} <i>→</i></a><a href="${book}" download="Sinica-History.html">${t('下載電子書','Download')} ↓</a></div></div>
@@ -22,9 +22,9 @@ function exhibitAbout(direct=false){
  <section class="filmhouse" id="chapter3"><video muted playsinline loop preload="none" poster="${pathOf(campus)}" src="${pathOf('Sinica100.mp4')}"></video><div><div class="rubric">04　 /　 ${captions[3]}</div><h2>${t('鏡頭裡的中研院','Academia Sinica on film')}</h2><button class="goldAction" data-localfilm>▷　${t('播放百年短片','Centennial short')}</button><button class="goldAction" data-do="film">${t('形象影片','Institutional film')} · YouTube</button>${filmCuts()}</div></section></div>`
  const chapters=[...main.querySelectorAll('.exhibit>section')],tabs=[...main.querySelectorAll('[data-hop]')];
  const bar=$('header'),menu=$('.chapters'),trigger=document.createElement('button')
- menu.id='sectionNav';menu.setAttribute('aria-label',label('about'))
+ menu.id='sectionNav';menu.setAttribute('aria-label',t('百年中研章節','About sections'))
  trigger.className='quickJump';trigger.setAttribute('aria-controls',menu.id);trigger.textContent=t('章節 ⌄','Explore ⌄')
- bar.querySelector('nav').replaceWith(menu);bar.querySelector('.actions').prepend(trigger)
+ bar.querySelector('nav').setAttribute('aria-label',t('全站導覽','Main navigation'));bar.after(menu);bar.querySelector('.actions').prepend(trigger)
  function expand(open){menu.classList.toggle('expanded',open);trigger.setAttribute('aria-expanded',String(open))}
  expand(false)
  trigger.onclick=()=>{expand(!menu.classList.contains('expanded'));if(menu.classList.contains('expanded'))menu.querySelector('[aria-current="step"]')?.focus({preventScroll:true})}
@@ -33,9 +33,20 @@ function exhibitAbout(direct=false){
  document.addEventListener('pointerdown',dismiss);document.addEventListener('focusin',dismiss);document.addEventListener('keydown',esc)
  cleanup.push(()=>{document.removeEventListener('pointerdown',dismiss);document.removeEventListener('focusin',dismiss);document.removeEventListener('keydown',esc);trigger.remove();menu.remove()})
  tabs.forEach((b,j)=>b.onclick=()=>{if(menu.classList.contains('expanded'))trigger.focus({preventScroll:true});expand(false);scrollTo({top:j?scrollY+chapters[j].getBoundingClientRect().top-bar.offsetHeight:0,behavior:paused?'instant':'smooth'})})
+ const narrow=matchMedia('(max-width:1020px), (max-height:440px)')
+ const adjust=()=>{expand(false);mark()}
+ const toStart=e=>{
+  if(e.target.closest('a[href="#about"]')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
+   e.preventDefault();expand(false);scrollTo({top:0,behavior:paused?'instant':'smooth'})
+  }
+ }
+ document.addEventListener('click',toStart)
+ cleanup.push(()=>document.removeEventListener('click',toStart))
  let previous=-1;
+ narrow.addEventListener('change',adjust);addEventListener('resize',mark)
+ cleanup.push(()=>{narrow.removeEventListener('change',adjust);removeEventListener('resize',mark)})
  function mark(){let n=0;chapters.forEach((c,j)=>{if(c.getBoundingClientRect().top<innerHeight*.5)n=j});if(scrollY+innerHeight>=document.body.scrollHeight-5)n=3;
- if(n!==previous){tabs.forEach((b,j)=>b.setAttribute('aria-current',n===j?'step':'false'));previous=n}}
+ if(n!==previous){tabs.forEach((b,j)=>b.setAttribute('aria-current',n===j?'step':'false'));previous=n;menu.style.setProperty('--step',n);trigger.textContent=t('章節 ','§ ')+pad(n+1)+' ⌄'}}
  mark();addEventListener('scroll',mark,{passive:true});cleanup.push(()=>removeEventListener('scroll',mark))
  let at=0,startX=null;const panel=$('.spread'),output=$('.leafNav output')
  function turn(d){

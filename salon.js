@@ -224,34 +224,29 @@ function openAlbum(i,j,person,portrait=false){
 }
 const eventNames=[['百年音樂會','Concert'],['今昔攝影展','Photo exhibition'],['國際論壇','Forum']]
 function eventStage(list,name,globe,photo){
- const grooves=Array.from({length:66},(_,i)=>`<ellipse cx="250" cy="250" rx="232" ry="${130+i*1.55}" transform="rotate(${i*5.4545} 250 250)"/>`).join('')
  return `<section class="turntable" data-song="0" aria-label="${name}">
- <div class="discDeck"><div class="discRail">
- <svg aria-hidden="true" viewBox="0 0 500 500" class="rim"><circle cx="250" cy="250" r="246" stroke-dasharray="1 6.728" stroke-width="7"/><circle cx="250" cy="250" r="232"/><circle cx="250" cy="250" r="215" stroke-dasharray="80 28 3 28"/><circle class="elapsedArc" pathLength="1" cx="250" cy="250" r="232" stroke-width="3" stroke-dasharray="1" transform="rotate(-90 250 250)"/></svg>
- <button class="recordFace" data-id="${list[0].id}">
- <span class="discDisc" aria-hidden="true"><svg class="engrave" viewBox="0 0 500 500">${grooves}</svg><span class="labelDisc"><em>100</em><small>1928　—　2028</small></span></span>
- <span class="discDisc" aria-hidden="true"><img src="${photo(list[1])}" alt=""></span>
- <span class="discDisc" aria-hidden="true">${globe}</span></button>
- <div class="spokes">${list.map((x,i)=>`<button data-spin="${i}" aria-label="${v(x.title)}"><span>0${i+1}</span></button>`).join('')}</div>
- </div></div>
- <div class="sideA"><h1>${name}</h1><div class="programmeInfo"></div><div class="playerKeys"><button data-turn="-1" aria-label="${t('上一場','Previous event')}">←</button><output></output><button data-turn="1" aria-label="${t('下一場','Next event')}">→</button><button class="holdRecord"></button></div></div>
+ <button class="scoreArt" data-id="${list[0].id}">
+ <span aria-hidden="true" class="scoreFrame symphony"><em>100</em><small>1928　—　2028</small><canvas></canvas></span>
+ <span aria-hidden="true" class="scoreFrame thenNow"><img src="${photo(list[1])}" alt=""><img src="assets/img/photos/campus-aerial.jpg" alt=""></span>
+ <span aria-hidden="true" class="scoreFrame atlas">${globe}</span></button>
+  <div class="sideA"><h1>${name}</h1><div class="programmeInfo"></div><div class="playerKeys"><button data-turn="-1" aria-label="${t('上一場','Previous event')}">←</button><output></output><button data-turn="1" aria-label="${t('下一場','Next event')}">→</button><button class="holdRecord"></button></div></div>
  <div class="trackList">${list.map((x,i)=>`<button data-spin="${i}"><i>0${i+1}</i>${t(...eventNames[i])}</button>`).join('')}<button class="toProgramme">${t('全部場次','All events')} ↓</button></div></section>`
 }
 function windStage(list,S){
- const root=$('.turntable'),disc=$('.recordFace'),copy=$('.programmeInfo'),pause=$('.holdRecord'),arc=$('.elapsedArc')
- let pos=S.index||0,angle=0,elapsed=0,prev=0,frame,inside=false,swipe=null
+ const root=$('.turntable'),disc=$('.scoreArt'),copy=$('.programmeInfo'),pause=$('.holdRecord'),paint=stringScore(disc.querySelector('canvas'))
+ let pos=S.index||0,elapsed=0,prev=0,frame,inside=false,swipe=null
  const buttons=root.querySelectorAll('[data-spin]'),faces=disc.children
  function set(n){
   const next=(n+3)%3
-  angle+=((next-pos+4)%3)-1;pos=S.index=next;elapsed=0
-  const x=list[pos];root.dataset.song=pos;root.style.setProperty('--angle',(-120*angle)+'deg')
+  pos=S.index=next;elapsed=0
+  const x=list[pos];root.dataset.song=pos;
   copy.innerHTML=`<small>${v(x.time)}　 /　${t(...tags[x.tag])}</small><h2>${v(x.title)}</h2><p>${v(x.body)}</p><button data-id="${x.id}">${t('活動詳情','Details')}　↗</button>`
   if(!paused&&!S.stopped)copy.animate([{opacity:0,translate:'0 12px'},{opacity:1,translate:'0'}],{duration:600})
   disc.dataset.id=x.id;disc.setAttribute('aria-label',v(x.title)+' '+t('活動詳情','Details'))
   root.querySelector('output').textContent=pad(pos+1)+' / 03'
   buttons.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.spin===pos))
   Array.from(faces).forEach((el,i)=>el.classList.toggle('playingSide',i===pos))
-  arc.style.strokeDashoffset=1
+  paint(0);root.style.setProperty("--played",0)
  }
  function refresh(){
   pause.textContent=S.stopped?t('▷ 播放','▷ Play'):t('Ⅱ 暫停','Ⅱ Pause')
@@ -262,10 +257,10 @@ function windStage(list,S){
  function loop(now){
   if(prev)elapsed+=Math.min(now-prev,120);prev=now
   if(elapsed>=8800)set(pos+1)
-  arc.style.strokeDashoffset=1-elapsed/8800
+  if(!pos)paint(elapsed);root.style.setProperty("--played",elapsed/8800)
   frame=requestAnimationFrame(loop)
  }
- const choose=n=>{S.stopped=true;set(n);refresh()}
+ const choose=n=>{set(n);refresh()}
  buttons.forEach(b=>b.onclick=()=>choose(+b.dataset.spin))
  root.querySelectorAll('[data-turn]').forEach(b=>b.onclick=()=>choose(pos+Number(b.dataset.turn)))
  pause.onclick=()=>{S.stopped=!S.stopped;refresh()}
@@ -273,10 +268,11 @@ function windStage(list,S){
  root.ontouchend=e=>{if(!swipe)return;let a=e.changedTouches[0],dx=a.clientX-swipe.clientX;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(a.clientY-swipe.clientY)){if(e.cancelable)e.preventDefault();choose(pos+(dx<0?1:-1))}swipe=null}
  root.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();choose(pos+(e.key==='ArrowLeft'?-1:1))}}
  root.onfocusin=e=>{if(e.target.matches(':focus-visible')&&e.target!==pause){S.stopped=true;refresh()}}
+ const resizeArt=new ResizeObserver(()=>paint(elapsed));resizeArt.observe(disc)
  const observer=new IntersectionObserver(([e])=>{inside=e.isIntersecting;refresh()});observer.observe(root)
  const watch=new MutationObserver(refresh);watch.observe(dlg,{attributes:true,attributeFilter:['open']})
  const motion=()=>{S.stopped=paused;refresh()};addEventListener('motionChange',motion)
- cleanup.push(()=>{inside=false;watch.disconnect();observer.disconnect();removeEventListener('motionChange',motion);cancelAnimationFrame(frame)})
+ cleanup.push(()=>{inside=false;resizeArt.disconnect();watch.disconnect();observer.disconnect();removeEventListener('motionChange',motion);cancelAnimationFrame(frame)})
  set(pos);refresh()
 }
 function pressRoom(){
@@ -315,7 +311,91 @@ function pressRoom(){
 }
 
 function openIssue(x,back){
- dlg.innerHTML=`<article class="albumBook dispatch"><div class="albumHead"><span>ACADEMIA SINICA　<i>${label(x.k)}</i></span><button data-do="close" aria-label="${t('關閉','Close')}">×</button></div><div class="albumSpread"><div class="negative"><img src="${x.image}" alt="${v(x.alt)}"></div><div class="folioNote"><div>${meta(x)}</div><h2 id="dt">${v(x.title)}</h2><p>${v(x.body)}</p>${v(x.extra)?'<p>'+v(x.extra)+'</p>':''}${extraDetail(x)}<small>${t('規劃示例，以本院正式公告為準。','Preview only. Please refer to official announcements.')}</small>${back?'<p><button data-do="back">'+t('← 回到搜尋','← Back to results')+'</button></p>':''}</div></div></article>`
+ dlg.innerHTML=`<article class="albumBook bulletinSheet"><div class="albumHead"><span>ACADEMIA SINICA　<i>${label(x.k)}</i></span><button data-do="close" aria-label="${t('關閉','Close')}">×</button></div><div class="albumSpread"><div class="negative"><img src="${x.image}" alt="${v(x.alt)}"></div><div class="folioNote"><div>${meta(x)}</div><h2 id="dt">${v(x.title)}</h2><p>${v(x.body)}</p>${v(x.extra)?'<p>'+v(x.extra)+'</p>':''}${extraDetail(x)}<small>${t('規劃示例，以本院正式公告為準。','Preview only. Please refer to official announcements.')}</small>${back?'<p><button data-do="back">'+t('← 回到搜尋','← Back to results')+'</button></p>':''}</div></div></article>`
  if(!dlg.open)dlg.showModal()
  dlg.scrollTop=0;dlg.querySelector('[data-do=close]').focus()
+}
+
+function stringScore(cv){
+ const g=cv.getContext('2d')
+ let last=-100
+ return ms=>{
+  if(ms>last&&ms-last<31)return
+  last=ms
+  const ratio=Math.min(2,devicePixelRatio,2200/cv.clientWidth)
+  const w=Math.round(cv.clientWidth*ratio),h=Math.round(cv.clientHeight*ratio)
+  if(!w||!h)return
+  if(w!==cv.width||h!==cv.height){cv.width=w;cv.height=h}
+  const time=ms*.001
+  g.clearRect(0,0,w,h)
+  const gold=g.createLinearGradient(0,0,w,0)
+  ;['#e6672500','#ee954887','#fbb34d','#ffebb3','#ffbf59','#fffbd7','#f89645'].forEach((c,i)=>gold.addColorStop(i/6,c))
+  g.globalCompositeOperation='lighter'
+  const wave=(x,n,b)=>.69-.22*x+.095*Math.sin(6*x+time*.9)+(.11+.06*Math.cos(2.65*time))*
+    Math.sin(x*8+time*1.35+n*2.9+b)+.19*(n-.5)*Math.cos(11*x+time+b)+.046*Math.sin(19*x-time*2+n+b)
+  g.strokeStyle=gold
+  for(let j=0;j<89;j++){
+   const n=(j%65)/64,b=j<65?0:2.4
+   g.beginPath()
+   for(let k=0;k<=170;k++){const x=k/170;g.lineTo(x*w,h*wave(x,n,b))}
+   g.lineWidth=(j%13===0?1.35:.62)*ratio;g.globalAlpha=j%13===0?.79:j<65?.35:.18;g.stroke()
+  }
+  g.fillStyle='#ffcd74'
+  for(let j=1;j<780;j++){
+   const x=(j*.618034+time*.043)%1,n=(j*.75488)%1
+   const y=wave(x,n,0)+(j%3?1:.18)*Math.sin(j*53+time*.5)*.36
+   g.globalAlpha=(.46+.42*Math.sin(j*7.28+time*2))*Math.min(1,x*3)
+   const r=(j%11?0.76:1.85)*ratio
+   g.beginPath();g.arc(x*w,y*h,r,0,Math.PI*2);g.fill()
+   if(j%35===0){g.globalAlpha*=.36;g.fillRect(x*w-r*6,y*h,r*12,ratio);g.fillRect(x*w,y*h-r*6,ratio,r*12)}
+  }
+  g.globalAlpha=1;g.globalCompositeOperation='source-over'
+ }
+}
+
+const giftRoot='assets/img/gifts/'
+const giftViews={
+ tee:[['white-front','白色正面','White front'],['white-back','白色背面','White back'],['navy-front','深藍正面','Navy front'],['navy-back','深藍背面','Navy back']],
+ tote:[['navy-front','深藍','Navy'],['navy-size','深藍尺寸','Navy size'],['white-front','白色','White'],['white-size','白色尺寸','White size']],
+ towel:[['navy-open','深藍展開','Navy open'],['navy-folded','深藍摺疊','Navy folded'],['white-open','白色展開','White open'],['white-folded','白色摺疊','White folded']],
+ pen:[['full','全貌','Profile'],['engrave','刻字','Engraving'],['box','禮盒','Gift box']],
+ blocks:[['built','完成圖','Assembled'],['exploded','組裝圖','Assembly']]
+}
+const giftCopy={
+ tee:['穿上百年','A century to wear','虛擬模特兒穿著白色百年紀念 T 恤','Virtual model in the white anniversary T-shirt'],
+ tote:['帶一本書出門','Room for a book','手提深藍帆布包的穿搭示意','The navy tote carried by hand'],
+ towel:['走過南港的午後','After a walk','深藍毛巾與金色織紋','Navy towel with gold stripes'],
+ pen:['把靈感寫下來','A thought on paper','筆記本上的深藍紀念筆','The navy pen on a notebook'],
+ blocks:['一塊一塊，拼成百年','A century, brick by brick','桌上拼成 100 的紀念積木','The 100 brick sculpture on a desk']
+}
+function giftSalon(){
+ const items=db.gifts,shot=x=>giftRoot+x.id+'.webp'
+ main.innerHTML=`<div class="boutique"><section class="shopLead"><div class="shopText"><small>ACADEMIA SINICA　 /　 1928 — 2028</small><h1>${label('gifts')}</h1><p>${t('把中研院的百年，帶進你的日常。','A century of Academia Sinica, made for everyday life.')}</p><div id="pickInfo" aria-live="polite"></div><div class="pickStrip">${items.map((x,i)=>`<button aria-label="${v(x.title)}"><img src="${shot(x)}" alt=""></button>`).join('')}</div><a href="#giftList" class="browseShop">${t('瀏覽全部禮品','All gifts')}　↓</a></div><button class="coverGift"></button></section>
+ <section id="giftList" tabindex="-1"><div class="shopTools"><h2>${t('百年選物','The collection')}</h2><input type="search" aria-label="${t('搜尋禮品','Search gifts')}" placeholder="${t('搜尋禮品','Search gifts')}"></div>
+ <p>${t('AI 情境示意圖。款式、售價及販售地點以院方公告為準。','AI concept photography. Designs, prices and outlets are illustrative.')}</p><div class="giftGrid"></div></section></div>`
+ const focus=$('.coverGift'),tabs=main.querySelectorAll('.pickStrip button')
+ function select(i){
+  const x=items[i],copy=giftCopy[x.id]
+  tabs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+  focus.dataset.id=x.id;focus.innerHTML=`<img src="${shot(x)}" alt="${t(copy[2],copy[3])}"><span>${t('AI 情境示意','AI concept')}</span>`
+  $('#pickInfo').innerHTML=`<small>0${i+1}　/　05　　 ${t(copy[0],copy[1])}</small><button data-id="${x.id}">${v(x.title)}　↗</button>`
+  if(!paused)focus.firstChild.animate([{opacity:.35},{opacity:1}],{duration:470})
+ }
+ tabs.forEach((b,i)=>b.onclick=()=>select(i));select(0)
+ $('.browseShop').onclick=e=>{e.preventDefault();$('#giftList').focus({preventScroll:true});$('#giftList').scrollIntoView({behavior:paused?'instant':'smooth'})}
+ const input=$('.shopTools input')
+ function results(){
+  $('.giftGrid').innerHTML=items.filter(x=>matches(x,input.value)).map(x=>`<button data-id="${x.id}"><span><img alt="" src="${shot(x)}"></span><strong>${v(x.title)}　↗</strong><small>${t('參考價','Sample')}　${v(x.time)}</small></button>`).join('')||empty()
+ }
+ input.oninput=results;results()
+}
+function giftSheet(x,back){
+ const views=[['',t('AI 情境照','AI scene')],...giftViews[x.id].map(([f,z,u])=>[f,t(z,u)])],copy=giftCopy[x.id]
+ dlg.innerHTML=`<article class="albumBook bulletinSheet shopSheet"><div class="albumHead"><span>ACADEMIA SINICA　<i>${label('gifts')}</i></span><button data-do="close" aria-label="${t('關閉','Close')}">×</button></div>
+ <div class="albumSpread"><div class="lookBook"><img class="lookImage"><div>${views.map(([f,name])=>`<button>${name}</button>`).join('')}</div></div>
+ <div class="folioNote"><div>${t(copy[0],copy[1])}</div><h2 id="dt">${v(x.title)}</h2><b>${t('參考價','Sample price')}　${v(x.time)}</b><p>${v(x.body)}</p><p>${t('預計販售地點（示意）','Illustrative outlets')}<br>${v(x.extra)}</p><small>${t('AI 情境照僅供參考。款式與細節請對照設計圖，實際販售資訊以院方公告為準。','AI images are illustrative. See the design drawings for details. Sales information is subject to confirmation.')}</small>${back?'<button data-do="back">← '+t('回到搜尋','Back to results')+'</button>':''}</div></div></article>`
+ const img=dlg.querySelector('.lookImage'),keys=dlg.querySelectorAll('.lookBook button')
+ function pick(i){const [f,name]=views[i];img.src=giftRoot+x.id+(f?'-'+f+'.svg':'.webp');img.alt=f?v(x.title)+' · '+name:t(copy[2],copy[3]);keys.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
+ keys.forEach((b,i)=>b.onclick=()=>pick(i));pick(0)
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0;dlg.querySelector('[data-do=close]').focus()
 }
