@@ -3,7 +3,7 @@ function valleyEngine(cv,refresh){
  const T=SinicaScene,{ter,env,trees,b,leaf}=NangangLand
  const renderer=new T.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true})
  const scene=new T.Scene(),cam=new T.PerspectiveCamera(36,1,1,4100)
- scene.background=new T.Color(0xe8decb);scene.fog=new T.FogExp2(0xe8decb,.00076)
+ scene.background=new T.Color(0x142633);scene.fog=new T.FogExp2(0x142633,.00076)
  let seed=72,rand=()=>((seed=seed*16807%2147483647)/2147483647)
  const sat=n=>Math.min(1,Math.max(0,n)),ease=n=>sat(n)**2*(3-2*sat(n))
  function alt(x,z){
@@ -14,35 +14,32 @@ function valleyEngine(cv,refresh){
  function canvas(w,h){let c=document.createElement('canvas');c.width=w;c.height=h;return c.getContext('2d')}
  function texture(c){let t=new T.CanvasTexture(c.canvas);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;tex.push(t);return t}
  function mesh(parent,g,m){let a=new T.Mesh(g,m);parent.add(a);a.castShadow=a.receiveShadow=true;return a}
- const ctx=canvas(3072,3072)
- ctx.scale(3072/2400,3072/2400);ctx.translate(1200,1200)
- ctx.fillStyle='#617852';ctx.fillRect(-1200,-1200,2400,2400)
- for(let i=0;i<64000;i++){
-  let x=rand()*2400-1200,z=rand()*2400-1200
-  ctx.fillStyle=alt(x,z)>8?['#28432f88','#455839aa','#293922aa'][i%3]:['#caae7517','#87a06636','#35563f20'][i%3]
-  ctx.fillRect(x,z,5+rand()*15,5+rand()*10)
- }
+ const ctx=canvas(2048,2048)
+ ctx.scale(2048/2400,2048/2400);ctx.translate(1200,1200)
  function path(p,col,w){ctx.beginPath();for(let [x,z] of p)ctx.lineTo(x,z)
  if(w){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.stroke()}else{ctx.fillStyle=col;ctx.fill()}}
  ctx.lineCap=ctx.lineJoin='round'
- for(let i=0;i<110000;i++){
-   let x=rand()*1200-600,z=rand()*1160-520
-   ctx.fillStyle=i%2?'#c3bd8342':'#26371e30';ctx.fillRect(x,z,rand()*2+.6,rand()+.7)
-  }
- for(let p of env.water)path(p,'#4c7270')
- for(let {p,w} of env.streams){path(p,'#445944',w*3);path(p,'#acac8d',w*2);path(p,'#497271',w*1.65)}
- for(let p of env.parking)path(p,'#aaa596')
- for(let {p,w} of env.roads)path(p,'#cec4ad',w+1.5)
- for(let {p,w} of env.roads){path(p,w>3?'#878881':'#bfb69d',w);if(w>=7){ctx.setLineDash([3,3]);path(p,'#f6ddb5',.65);ctx.setLineDash([])}}
- for(let [x,z] of trees){const g=ctx.createRadialGradient(x+2,z,0,x+2,z,6);g.addColorStop(0,'#0d231892');g.addColorStop(1,'#16211300');ctx.fillStyle=g;ctx.fillRect(x-4,z-6,12,12)}
+ // Draw survey grid and the contours of the ridge on the same terrain as the roads.
+ ctx.fillStyle='#0b2636';ctx.fillRect(-1200,-1200,2400,2400)
+ for(let k=-1200;k<=1200;k+=20){path([[k,-1200],[k,1200]],'#699ea32e',.44);path([[-1200,k],[1200,k]],'#699ea32e',.44)}
+ for(let z=-960;z<=960;z+=6)for(let x=-960;x<=960;x+=6){
+  const q=alt(x,z),west=alt(x+6,z),south=alt(x,z+6)
+  if(q<2)continue
+  if(Math.floor(q/6)!==Math.floor(west/6))path([[x,z],[x,z+6]],'#7cabb16a',1)
+  if(Math.floor(q/6)!==Math.floor(south/6))path([[x,z],[x+6,z]],'#7cabb16a',1)
+ }
+ for(let p of env.water)path(p,'#487f92')
+ for(let {p,w} of env.streams){path(p,'#afe1e3',w*2.25);path(p,'#29677d',w*1.96)}
+ for(let {p,w} of env.roads){path(p,w>3?'#9db5b7':'#486879',w+.85);path(p,'#243949',w)}
+ for(let {p,w} of env.roads)if(w>=4){ctx.setLineDash([3.5,4]);path(p,'#efc581',.56);ctx.setLineDash([])}
  const terrain=new T.PlaneGeometry(2400,2400,160,160);terrain.rotateX(-Math.PI/2)
  let vert=terrain.attributes.position
  for(let i=0;i<vert.count;i++)vert.setY(i,alt(vert.getX(i),vert.getZ(i)))
  terrain.computeVertexNormals()
  mesh(scene,terrain,new T.MeshLambertMaterial({map:texture(ctx)})).castShadow=false
- scene.add(new T.AmbientLight(0xe2efff,1.32))
- const light=new T.DirectionalLight(0xffefd5,2.52);scene.add(light,light.target)
- renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap
+ scene.add(new T.AmbientLight(0xacccef,1.08))
+ const light=new T.DirectionalLight(0xfbd599,2.28);scene.add(light,light.target)
+ renderer.shadowMap.enabled=false;renderer.shadowMap.type=T.PCFSoftShadowMap
  light.castShadow=true;light.shadow.mapSize.set(1024,1024);light.shadow.bias=-.00024;light.shadow.normalBias=.28
  const mat=c=>new T.MeshLambertMaterial({color:c,side:T.DoubleSide})
  function box(o,x,z,y,w,d,h,c){let a=mesh(o,new T.BoxGeometry(w,h,d),mat(c));a.position.set(x,y+h/2,z);return a}
@@ -55,13 +52,13 @@ function valleyEngine(cv,refresh){
    if(ww){
     c.fillStyle='#4b4642';c.fillRect(u-3,19,ww+6,77)
     let grad=c.createLinearGradient(0,20,0,95);grad.addColorStop(0,'#212d30');grad.addColorStop(1,['#668088','#9eaaa4','#50606a'][i])
-    c.fillStyle=grad;c.fillRect(u,26,ww,65);c.fillStyle='#c3c1b4';c.fillRect(x+62,22,3,71);c.fillRect(u,42,ww,2)
+    c.fillStyle=i===1||rand()>.52?'#ffd990':grad;c.fillRect(u,26,ww,65);c.fillStyle='#c3c1b4';c.fillRect(x+62,22,3,71);c.fillRect(u,42,ww,2)
     c.fillStyle='#32302b55';c.fillRect(u-5,93,ww+10,8)
    }
    c.fillStyle=a.trim||'#e3daca';c.fillRect(x,0,7,128);c.fillRect(x,0,128,10)
    c.fillStyle='#26242255';c.fillRect(x+7,10,4,118);c.fillRect(x,10,128,5)
   }
-  return new T.MeshLambertMaterial({map:texture(c),side:T.DoubleSide})
+  const face=texture(c);return new T.MeshLambertMaterial({map:face,side:T.DoubleSide,emissive:0x967244,emissiveMap:face})
  }
  function structure(a,i,start,end,remove){
   let o=group(start,end,remove),p=a.p,n=a.floors||a.lv||Math.max(1,Math.round(a.h/3.8)),height=a.height||n*3.8
@@ -77,8 +74,18 @@ function valleyEngine(cv,refresh){
   })
   const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.computeVertexNormals()
   mesh(o,geo,facade(a))
+  let lines=[],gilt=new T.MeshBasicMaterial({color:'#ffce78',side:T.DoubleSide})
+  for(let k=0;k<p.length;k++){
+   let [X,Z]=p[k],[U,V]=p[(k+1)%p.length],dist=Math.hypot(X-U,Z-V)
+   function edge(h,thickness){let m=new T.BoxGeometry(dist,thickness,thickness);m.rotateY(-Math.atan2(V-Z,U-X));m.translate((X+U)/2-x,h,(Z+V)/2-z);let ar=m.toNonIndexed().attributes.position.array;lines.push(...ar);m.dispose()}
+   edge(height+.63,.28)
+   if(dist>6)for(let l=1;l<n;l++)edge(l*height/n,.12)
+  }
+  let trim=new T.BufferGeometry();trim.setAttribute('position',new T.Float32BufferAttribute(lines,3));mesh(o,trim,gilt).castShadow=false
+  o.userData.light=gilt
+
   const roof=new T.ShapeGeometry(shape);roof.rotateX(-Math.PI/2)
-  mesh(o,roof,mat(a.roof||'#a49d8e')).position.y=height+.04
+  mesh(o,roof,mat('#486374')).position.y=height+.04
   p.forEach(([X,Z],k)=>{let [U,V]=p[(k+1)%p.length]
    box(o,(X+U)/2-x,(Z+V)/2-z,height-.25,Math.hypot(U-X,V-Z),.46,.8,a.trim||'#e0d7c7').rotation.y=-Math.atan2(V-Z,U-X)
   })
@@ -120,25 +127,25 @@ function valleyEngine(cv,refresh){
    trees.forEach(([x,z,y,h],j)=>{if(j%4!==i||Math.hypot(x-270,z-355)<24)return
     positions.push(x,alt(x,z)+5,z)})
    let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(positions,3))
-   let points=new T.Points(g,new T.PointsMaterial({map:texture(brush),size:15+i,alphaTest:.42,color:0xd2dfc6}))
+   let points=new T.Points(g,new T.PointsMaterial({map:texture(brush),size:15+i,alphaTest:.42,color:0x456976}))
    forest.push(points);scene.add(points)
   }
   refresh()
  };img.src=leaf
  const stops=[[270,349,79],[243,363,159],[253,305,205],[218,301,325],[226,213,412],[35,128,937]]
  const pins=[[277,355,5],[223,383,7],[271,285,14],[231,318,10],[295,216,29],[223,386,29]]
- function draw(w,h,p,a,e,zoom){
+ function draw(w,h,p,a,e,zoom,shift=0){
   let j=Math.min(4,Math.floor(p)),f=ease(p-j)
   let [x,z,d]=stops[j].map((n,i)=>n+(stops[j+1][i]-n)*f)
   d*=Math.max(1,1.48*h/w)/zoom
-  renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()
-  let theta=1.38+a+p*.186
+  if(w!==cv.width||h!==cv.height)renderer.setSize(w,h,false);cam.aspect=w/h;cam.setViewOffset(w,h,-shift*w,0,w,h);cam.updateProjectionMatrix()
+  let theta=1.1+a+p*.298
   cam.position.set(x+Math.sin(theta)*d*Math.cos(e),5+d*Math.sin(e),z+Math.cos(theta)*d*Math.cos(e));cam.lookAt(x,5,z)
   light.position.set(x-430,590,z+470);light.target.position.set(x,0,z)
   let l=Math.min(580,d*.66);Object.assign(light.shadow.camera,{left:-l,right:l,top:l,bottom:-l,near:10,far:1700});light.shadow.camera.updateProjectionMatrix()
-  scene.fog.density=.275/d
-  for(let {o,start,end,remove} of groups){let k=ease((p-start)/(end-start))*(1-ease((p-remove)*7));o.visible=k>.002;if(o.userData.height)o.position.y=o.userData.base-(1-k)*o.userData.height;else o.scale.y=Math.max(.001,k)}
-  forest.forEach((q,i)=>q.material.size=(24+i+23*ease((p-2)/3))*Math.min(1,d/230+.34))
+  scene.fog.density=.39/d
+  for(let {o,start,end,remove} of groups){let k=ease((p-start)/(end-start))*(1-ease((p-remove)*7));o.visible=k>.002;if(o.userData.light)o.userData.light.color.setScalar(1).setRGB(.45+.55*(1-k),.29+.42*(1-k),.11+.28*(1-k));if(o.userData.height)o.position.y=o.userData.base-(1-k)*o.userData.height;else o.scale.y=Math.max(.001,k)}
+  forest.forEach((q,i)=>q.material.size=(20+i+14*ease((p-2)/3))*Math.min(1,d/230+.34))
   renderer.render(scene,cam)
   let [X,Z,Y]=pins[Math.round(p)],v=new T.Vector3(X,Y,Z).project(cam)
   return [50+v.x*50,50-v.y*50]

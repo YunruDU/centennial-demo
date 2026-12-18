@@ -26,12 +26,12 @@ function centenaryEvents(reset){
  main.querySelectorAll('[data-genre]').forEach(b=>b.onclick=()=>{filter=b.dataset.genre;list()})
  list()
 }
-function campusWalk(reset){
+function campusMap(reset){
  const records=db.campus,last=records.length-1,image=x=>pathOf(x.image)
  const captions=[['舊院門','Old entrance'],['會議室','Meeting hall'],['傅斯年圖書館','Fu Ssu-nien Library'],['臺灣考古館','Archaeology Building'],['物理研究所','Physics'],['歷史文物陳列館','Museum of the IHP']]
  const yearsShort=['1950s','1955','1961','1968','1970–80s',t('今日','Today')]
  main.innerHTML=`<div class="valleyWalk"><section class="siteValley">
- <div class="siteIntro"><h1>${label('campus')} <i></i> NANGANG</h1><div class="siteEra"></div></div>
+ <div class="siteIntro"><button class="backStory">←　${t("回到百年故事","Return to story")}</button><h1>${label('campus')} <i></i> NANGANG</h1><div class="siteEra"></div></div>
  <div class="siteModel">
  <div class="siteStage"><canvas role="img" aria-label="${t('南港院區立體變遷示意，可使用下方按鈕旋轉','Illustrative 3D campus model. Rotate using the buttons below.')}"></canvas>
  <img class="realShot" alt="" hidden><button class="sitePin"></button><button class="seeSource" aria-pressed="false"></button></div>
@@ -44,7 +44,11 @@ function campusWalk(reset){
  const cv=stage.querySelector('canvas'),auto=$('#walkAuto')
  let current=-1,spacing=1,frame=0,yaw=0,tilt=0,above=false,held=null,timer=0,phase=0,live=true,lastDraw=-1
  let engine,zoom=1
- try{engine=valleyEngine(cv,()=>{if(live)draw()})}catch(err){console.warn(err);$('.siteTools').hidden=true}
+ let loading=requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(!live)return
+  try{engine=valleyEngine(cv,()=>{if(live)draw()});cv.style.background='';pin.style.display='';draw()}
+  catch(err){console.warn(err);$('.siteTools').hidden=true}
+ }))
  function size(){spacing=Math.max(480,Math.round(innerHeight*.95));hall.style.top='calc(var(--bar) - '+Math.max(0,hall.offsetHeight+wrap.getBoundingClientRect().top+scrollY-innerHeight)+'px)';wrap.style.height=hall.offsetHeight+spacing*(last+.45)+'px'}
  function draw(){
   const scale=Math.min(2,devicePixelRatio,1500/Math.max(1,stage.clientWidth))
@@ -113,7 +117,7 @@ function campusWalk(reset){
  }
  const interact=e=>{if(!auto.contains(e.target))stop()}
  function motion(){stop();lastDraw=-1;schedule()}
- size();if(!reset&&scrollY<spacing*last)scrollTo({top:campusIndex*spacing,behavior:'instant'});paint();stop()
+ $(".backStory").onclick=()=>{unmount();campusWalk(false);$(".toMap").focus({preventScroll:true})};size();if(scrollY<spacing*last)scrollTo({top:campusIndex*spacing,behavior:'instant'});paint();stop()
  const ro=new ResizeObserver(()=>{if(live){size();draw()}});ro.observe(stage);ro.observe(hall)
  for(const [name,fn] of [['scroll',schedule],['resize',resize],['keydown',key],['wheel',stop],['pointerdown',interact],['motionChange',motion],['visibilitychange',stop]]){
   const target=name==='visibilitychange'?document:window

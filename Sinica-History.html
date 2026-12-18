@@ -127,8 +127,8 @@
 }
 .vSpread>.vA{cursor:w-resize}
 .vSpread>.vB{cursor:e-resize}
-.volume .vPlate{pointer-events:none;container-type:size;cursor:inherit}
-.volume .vPlate img,.volume .vPlate[data-doc] img{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:92%;max-height:92%;pointer-events:auto;cursor:zoom-in}
+.volume .vPlate{pointer-events:none;cursor:inherit}
+.volume .vPlate img,.volume .vPlate[data-doc] img{position:absolute;inset:4%;margin:0;width:92%;height:92%;object-fit:contain;pointer-events:auto;cursor:zoom-in}
 .volume .vPlate span{pointer-events:auto;cursor:zoom-in}
 .volume .vPortrait{border:0;padding:0;margin:0;line-height:0;background:none;cursor:zoom-in}
 .vSpread a{cursor:pointer}
@@ -211,14 +211,17 @@ function bindVolume(root,rows,english=false,start=0,standalone=false){
    light.showModal();magnify(false)
   }
   const photo=pick('.vPlate img')
-  function fit(){
-   if(!photo.naturalWidth)return
-   const ratio=photo.naturalWidth/photo.naturalHeight
-   photo.style.aspectRatio=ratio
-   photo.style.width='min(92%, '+(92*ratio)+'cqh)'
+  pick('.vPlate').onclick=e=>{
+   if(e.detail && e.target===photo && photo.naturalWidth){
+    const b=photo.getBoundingClientRect()
+    const scale=Math.min(b.width/photo.naturalWidth,b.height/photo.naturalHeight)
+    if(Math.abs(e.clientX-b.left-b.width/2)>photo.naturalWidth*scale/2 ||
+       Math.abs(e.clientY-b.top-b.height/2)>photo.naturalHeight*scale/2){
+      e.stopPropagation();step(1);return
+    }
+   }
+   inspect(r.src,cap)
   }
-  photo.onload=fit;if(photo.complete)fit()
-  pick('.vPlate').onclick=()=>inspect(r.src,cap)
   if(r.name)pick('.vPortrait').onclick=()=>inspect(r.portrait,txt(r.name))
   select.value=at
   pick('output').textContent=num(at+1)

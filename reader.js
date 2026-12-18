@@ -62,14 +62,17 @@ function bindVolume(root,rows,english=false,start=0,standalone=false){
    light.showModal();magnify(false)
   }
   const photo=pick('.vPlate img')
-  function fit(){
-   if(!photo.naturalWidth)return
-   const ratio=photo.naturalWidth/photo.naturalHeight
-   photo.style.aspectRatio=ratio
-   photo.style.width='min(92%, '+(92*ratio)+'cqh)'
+  pick('.vPlate').onclick=e=>{
+   if(e.detail && e.target===photo && photo.naturalWidth){
+    const b=photo.getBoundingClientRect()
+    const scale=Math.min(b.width/photo.naturalWidth,b.height/photo.naturalHeight)
+    if(Math.abs(e.clientX-b.left-b.width/2)>photo.naturalWidth*scale/2 ||
+       Math.abs(e.clientY-b.top-b.height/2)>photo.naturalHeight*scale/2){
+      e.stopPropagation();step(1);return
+    }
+   }
+   inspect(r.src,cap)
   }
-  photo.onload=fit;if(photo.complete)fit()
-  pick('.vPlate').onclick=()=>inspect(r.src,cap)
   if(r.name)pick('.vPortrait').onclick=()=>inspect(r.portrait,txt(r.name))
   select.value=at
   pick('output').textContent=num(at+1)
