@@ -1,6 +1,6 @@
 .demoMark{position:absolute;left:103%;white-space:nowrap;background:#772435;color:#fff4da;font:0.75rem/1.6 sans-serif;letter-spacing:.07em;padding:1px 6px}
 header .brand{margin-right:55px}
-.leadIn{font-size:clamp(1.0rem,1.25vw,1.625rem);line-height:1.95;text-align:justify;padding-left:1.2em;border-left:2px solid #ba9258}
+.leadIn{font-size:clamp(1rem,1.25vw,1.625rem);line-height:1.95;text-align:justify;padding-left:1.2em;border-left:2px solid #ba9258}
 .filmCuts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;pointer-events:auto}
 .filmCuts a{display:block;width:min(19vw,240px);font:0.875rem/1.6 sans-serif;color:white;background:#081c2c;text-shadow:none;letter-spacing:0}
 .filmCuts a:hover{outline:1px solid #ecc385;color:#ecd3a4}
@@ -38,7 +38,7 @@ header .quickJump{padding:0 4px!important}
 body:has(.exhibit){--bar:clamp(64px,4.7vw,78px)}
 header:has(#sectionNav) .quickJump{display:none}
 header #sectionNav{display:flex;align-items:stretch;position:static;height:100%;gap:clamp(22px,3vw,80px);color:#3d3125;box-shadow:none;background:none}
-header #sectionNav button{width:auto;white-space:nowrap;letter-spacing:.06em;font:500 clamp(1.0rem,1.11vw,1.375rem) var(--serif)}
+header #sectionNav button{width:auto;white-space:nowrap;letter-spacing:.06em;font:500 clamp(1rem,1.11vw,1.375rem) var(--serif)}
 header #sectionNav em{display:inline;color:#8c6536;margin:0 .55em 0 0}
 header #sectionNav button:before{inset:auto 0 0;width:100%;background:#a64730}
 header #sectionNav button[aria-current=step],header #sectionNav button:hover{color:#932918}
@@ -48,7 +48,7 @@ header #sectionNav button[aria-current=step],header #sectionNav button:hover{col
  #chapter1 .leaflet{width:33%}
  #chapter1 .leafNav{margin-top:28px}
  #chapter1 h2{font-size:min(4.35vw,9svh)}
- #chapter1 .leaflet p{font-size:clamp(1.0rem,min(1.38vw,2.85svh),1.75rem)}
+ #chapter1 .leaflet p{font-size:clamp(1rem,min(1.38vw,2.85svh),1.75rem)}
  #chapter1 .spread span{line-height:1.65}
 }
 @media(max-width:1020px){
@@ -93,12 +93,12 @@ dialog:has(.archiveView)::backdrop{background:#160e0bd9;backdrop-filter:blur(9px
 .archiveEssay small{letter-spacing:.14em;color:#775230}
 .archiveEssay strong{display:block;margin:.22em 0;font:normal clamp(3.625rem,6.1vw,6.875rem)/1 Georgia;letter-spacing:-.05em;color:#902f20}
 .archiveEssay h2{font:500 clamp(1.5rem,2.15vw,2.625rem)/1.37 var(--serif);letter-spacing:.06em;text-wrap:balance}
-.archiveEssay p{margin:1.15em 0;padding-top:1em;border-top:1px solid #b999666b;font-size:clamp(1.0rem,1.18vw,1.4375rem);line-height:1.9}
+.archiveEssay p{margin:1.15em 0;padding-top:1em;border-top:1px solid #b999666b;font-size:clamp(1rem,1.18vw,1.4375rem);line-height:1.9}
 .archiveEssay>div{font-size:0.875rem;line-height:1.9;color:#6f5940}
 .archiveEssay a{color:#812a1d;border-bottom:1px solid}
 .archiveFoot{grid-column:1/-1;padding:6px 3vw;background:#eee3d0;border-top:1px solid #b9976366;position:sticky;bottom:0}
 .archiveFoot button{min-height:44px;color:#6d281d;font-size:1.0625rem}
-.archiveFoot output{font:1.0rem Georgia;color:#704c2b}
+.archiveFoot output{font:1rem Georgia;color:#704c2b}
 @media(max-width:800px){
  .archiveView{grid-template-columns:100%}
  .archivePlate{padding:48px 4vw 10px}
@@ -120,7 +120,7 @@ dialog:has(.archiveView)::backdrop{background:#160e0bd9;backdrop-filter:blur(9px
 .dispatchCopy{width:47%;position:relative}
 .dispatchOver{color:#efcc92;font:clamp(0.75rem,1vw,1.1875rem) Georgia;letter-spacing:.18em;display:flex;align-items:center;gap:.8em;white-space:nowrap}
 .dispatchOver i{width:4em;height:1px;background:#d3ac78}
-#chapter0 h1{font:500 clamp(4.0rem,min(8.15vw,16svh),12.1875rem)/1.23 var(--serif);letter-spacing:.09em;margin:.31em 0;color:#fff5dd}
+#chapter0 h1{font:500 clamp(4rem,min(8.15vw,16svh),12.1875rem)/1.23 var(--serif);letter-spacing:.09em;margin:.31em 0;color:#fff5dd}
 html:lang(en) #chapter0 h1{font:normal min(6.8vw,10svh)/1 Georgia;letter-spacing:-.035em}
 .byline{display:flex;align-items:center;gap:1em;color:#f4d49d;font-size:clamp(1.4375rem,2vw,2.625rem);letter-spacing:.18em}
 .byline span{font-size:clamp(0.875rem,1.1vw,1.4375rem);border-left:1px solid #dfba7c8a;padding-left:1.5em;letter-spacing:.085em}
@@ -144,10 +144,10 @@ dialog:has(.dispatchStory)::backdrop{background:#1b070dd9;backdrop-filter:blur(1
 .storyCopy{padding-left:3.2vw}
 .storyCopy small{color:#975624;letter-spacing:.15em}
 .storyCopy h2{font:500 clamp(1.75rem,2.6vw,3.5rem)/1.36 var(--serif);letter-spacing:.04em;margin:.46em 0;color:#68212b}
-.storyCopy p{font-size:clamp(1.0rem,min(1.13vw,2.4svh),1.4375rem);line-height:1.85;margin:1em 0;text-wrap:pretty}
+.storyCopy p{font-size:clamp(1rem,min(1.13vw,2.4svh),1.4375rem);line-height:1.85;margin:1em 0;text-wrap:pretty}
 .storyCopy a{color:#822633;border-bottom:1px solid;font-size:0.9375rem}
 .storySteps{bottom:0;border-top:1px solid #9c785747;gap:3vw;justify-content:flex-start}
-.storySteps button{padding:14px .25em;font-size:clamp(1.0rem,1.18vw,1.5rem);border-bottom:3px solid transparent}
+.storySteps button{padding:14px .25em;font-size:clamp(1rem,1.18vw,1.5rem);border-bottom:3px solid transparent}
 .storySteps i{color:#a17b45;font-family:Georgia;margin-right:.5em}
 .storySteps button[aria-pressed=true]{border-color:#822633}
 .storyNext{margin-left:auto}
@@ -162,7 +162,7 @@ dialog:has(.dispatchStory)::backdrop{background:#1b070dd9;backdrop-filter:blur(1
  html:lang(en) #chapter0 h1{font-size:9vw}
  .byline{font-size:1.25rem;letter-spacing:.07em;gap:.7em}
  .byline span{font-size:0.8125rem;padding-left:1em;letter-spacing:.03em}
- .dispatchCopy p{font-size:1.0rem;line-height:1.75;margin:1.2em 0;width:auto}
+ .dispatchCopy p{font-size:1rem;line-height:1.75;margin:1.2em 0;width:auto}
  .dispatchDate{position:static;margin:22px 6vw 0;font-size:0.75rem;color:#d8be99}
  .openDispatch i{font-size:1.3125rem}
  .storyGrid{display:block;padding:4vw}
@@ -175,5 +175,25 @@ dialog:has(.dispatchStory)::backdrop{background:#1b070dd9;backdrop-filter:blur(1
  .storySteps button{font-size:0.875rem;padding:12px 0}
  .storySteps i{margin-right:0}
  html:lang(en) .storySteps i{display:none}
- html:lang(en) .storySteps button{font-size:clamp(0.6875rem,3.3vw,1.0rem)}
+ html:lang(en) .storySteps button{font-size:clamp(0.6875rem,3.3vw,1rem)}
 }
+
+/* A single accessible heading stays in the reading order as the cover fades. */
+.readingTitle{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;margin:0;padding:0;border:0}
+#skip:focus{color:white;top:0;left:0;z-index:100}
+header:has(.paperLogo),.paperEdition{width:100%;max-width:68rem;margin:auto;padding:1.8rem 5%;color:#34221b;background:#fbf7ed;font:1.1rem/1.85 var(--serif);overflow-wrap:anywhere}
+header:has(.paperLogo){display:block;position:static;height:auto}
+header .paperLogo{display:block;width:12rem;max-width:100%;margin-bottom:1.25rem}
+header:has(.paperLogo) nav{display:flex;flex-wrap:wrap;white-space:normal;gap:.45rem 1.6rem;font-size:1rem}
+body:has(.paperEdition){background:#fbf7ed}
+main:has(.paperEdition){padding:0;margin:0}
+.paperEdition section{padding:1.5rem 0;border-top:1px solid #cdbb9e;margin-top:1.25rem}
+.paperEdition h1{font-size:clamp(2rem,6vw,4rem);font-weight:500;line-height:1.35}
+.paperEdition h2{font-size:1.75rem;font-weight:500;margin-bottom:.6em}
+.paperEdition a,header:has(.paperLogo) a{color:#78281c;text-decoration:underline;text-underline-offset:.22em}
+.paperEdition .range{font:1rem Georgia;color:#763822;letter-spacing:.1em}
+.paperEdition p{margin:.8em 0}
+.paperEdition summary{cursor:pointer;padding:.65em 0;border-top:1px solid #d6cbb6}
+.paperEdition details[open] summary{color:#752911;font-weight:bold}
+.paperEdition details p{padding-left:1em}
+.paperEdition .backTop{display:inline-block;margin-top:.75rem}

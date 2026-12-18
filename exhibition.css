@@ -24,7 +24,7 @@ header .headSocial{display:flex;gap:.7vw;border-left:1px solid #9f876f66;padding
 .goldAction:hover i{transform:translateX(9px)}
 .dateline{position:absolute;bottom:5%;right:4%;color:white;font-size:0.8125rem}
 .chapters{background:#210a11;display:flex;position:sticky;top:var(--bar);height:var(--tabs);z-index:4;color:#f9e9d3;justify-content:center;gap:0;box-shadow:0 8px 26px #17050a14}
-.chapters button{position:relative;width:21%;height:100%;font-size:clamp(1.0rem,1.35vw,1.6875rem);letter-spacing:.12em}
+.chapters button{position:relative;width:21%;height:100%;font-size:clamp(1rem,1.35vw,1.6875rem);letter-spacing:.12em}
 .chapters button:before{content:'';position:absolute;top:0;left:5%;width:90%;height:2px;background:#edc681;transform:scaleX(0);transition:transform .6s}
 .chapters button[aria-current=step]:before,.chapters button:hover:before{transform:scaleX(1)}
 .chapters button[aria-current=step]{color:var(--amber)}
@@ -38,7 +38,7 @@ header .headSocial{display:flex;gap:.7vw;border-left:1px solid #9f876f66;padding
 .paperBook{width:min(31vw,47svh);background:repeating-linear-gradient(0deg,#e6decc 0 2px,#b1a894 2px 3px);box-shadow:1px 4px 0 #412e25,0 32px 39px -13px #27160677;transform:rotateY(-16deg) rotateX(12deg) rotateZ(6deg);padding:0 0 10px;border-radius:3px;transition:transform .8s;transform-style:preserve-3d}
 .paperBook:hover{transform:rotateY(-5deg) rotateX(4deg) rotateZ(1deg)}
 .bound{display:flex;flex-direction:column;text-align:left;background:linear-gradient(90deg,#ab946c,#ddcdb3 2%,#f6e7c7 3%,#b89f76 4%,#eee2c9 6%,#f9f1e3 80%,#e6d4b5);color:#453023;padding:10% 6% 6% 10%;transform-origin:left;box-shadow:0 2px 6px #1c0e0936}
-.bound small{font:clamp(0.5625rem,.7vw,1.0rem) Georgia;letter-spacing:.13em}
+.bound small{font:clamp(0.5625rem,.7vw,1rem) Georgia;letter-spacing:.13em}
 .bound strong{font:500 clamp(1.375rem,3vw,4.25rem)/1.2 var(--serif);margin:11% 0 19%;letter-spacing:.05em}
 .bound img{width:100%;aspect-ratio:1.43;object-fit:cover;object-position:top;mix-blend-mode:multiply}
 .plate{font-size:0.8125rem;line-height:1.4;margin-top:6%}
@@ -72,7 +72,7 @@ header .headSocial{display:flex;gap:.7vw;border-left:1px solid #9f876f66;padding
 .chapters button{width:25%;font-size:clamp(0.8125rem,3.5vw,1.25rem);letter-spacing:.02em}
 .chapters em{display:block;margin:0 auto .38em}
 .reading{flex-direction:column;padding-block:60px}
-.bookStage,.leaflet{width:100%}.leaflet p{margin-top:1em;font-size:1.0rem}
+.bookStage,.leaflet{width:100%}.leaflet p{margin-top:1em;font-size:1rem}
 .paperBook{width:min(62vw,340px);margin-top:42px}.bound strong{font-size:6vw}
 .fieldGrid{grid-template-columns:1fr}
 .fieldGrid button{border:0;border-top:1px solid #d6bd842f;display:grid;grid-template-columns:40% 1fr;align-items:end;text-align:left;column-gap:15px;padding:16px 0}
@@ -89,7 +89,7 @@ main .page{background:#0b2333;isolation:isolate;position:relative;overflow:hidde
 .page:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(94deg,#091f32 27%,#0a2638ca 45%,#07142724 86%)}
 .page .folioNum{position:absolute;bottom:-.14em;right:3%;font:italic clamp(8.125rem,16vw,26.25rem)/1 Georgia;opacity:.56;color:transparent;-webkit-text-stroke:1px #fff4d7;pointer-events:none}
 main .page h1{letter-spacing:.1em;font-size:clamp(2.6875rem,5vw,7.5rem);animation:arrive .8s both}
-.page p{font:clamp(1.0rem,1.4vw,1.5rem) var(--serif);letter-spacing:.12em}
+.page p{font:clamp(1rem,1.4vw,1.5rem) var(--serif);letter-spacing:.12em}
 main[data-route=gifts] .featureImage{width:55%;object-fit:contain;background:#e8dabb;padding:1%}
 main[data-route=gifts] .page:after{background:linear-gradient(100deg,#241c28 38%,transparent 70%)}
 main[data-route=events] .page:after{background:linear-gradient(105deg,#480f1b 31%,#55202a95 56%,transparent)}
@@ -174,7 +174,7 @@ header .quickJump:hover{background:#531926;color:#fff}
 @media(max-width:1080px),(max-aspect-ratio:1/1){
 .reading{flex-direction:column;align-items:center;gap:32px;padding:44px 5vw}
 .reading .bookStage,.reading .leaflet{width:100%;max-width:750px}
-.leaflet h2{font-size:2.125rem}.leaflet .rubric{margin-bottom:1em}.leaflet p{font-size:1.0rem;margin-top:.6em}
+.leaflet h2{font-size:2.125rem}.leaflet .rubric{margin-bottom:1em}.leaflet p{font-size:1rem;margin-top:.6em}
 .reading .goldAction{margin-top:1em}
 .spread button{min-height:68cqw;padding-bottom:8cqw}
 .spread strong{font-size:max(0.875rem,3.2cqw)}

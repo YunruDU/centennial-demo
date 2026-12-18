@@ -1,4 +1,4 @@
-.sinicaHall{position:relative;isolation:isolate;overflow:hidden;color:#fff8e8;height:calc(100svh - var(--bar));min-height:440px;font:400 clamp(1.0rem,1.45vw,1.625rem)/1.5 var(--serif);touch-action:pan-y;user-select:none}
+.sinicaHall{position:relative;isolation:isolate;overflow:hidden;color:#fff8e8;height:calc(100svh - var(--bar));min-height:440px;font:400 clamp(1rem,1.45vw,1.625rem)/1.5 var(--serif);touch-action:pan-y;user-select:none}
 .sinicaHall button:hover,.sinicaHall button:focus-visible{color:#ffcf82}
 .sinicaHall button:focus-visible{outline:2px solid #ffcf82;outline-offset:2px}
 .passage{background:linear-gradient(to top,#0d0804ed,transparent 23%),linear-gradient(90deg,#0a0705a1,transparent 43%),url(passage.png) center/100% 100% no-repeat #271406}
@@ -40,13 +40,13 @@
 .objectView:not(.enlarged) .specimen{transition:transform .4s}
 .vault .way{border:1px solid #f6e3c6aa;border-radius:50%;width:clamp(46px,4vw,72px);aspect-ratio:1}
 .lens{display:flex;align-items:center;gap:.5em;margin:auto;font-size:1.125rem}
-.lens button:nth-child(2){width:4em;font-size:1.0rem;border-bottom:1px solid #fff6}
+.lens button:nth-child(2){width:4em;font-size:1rem;border-bottom:1px solid #fff6}
 .samples{display:flex;gap:1vw;border-right:1px solid #fff6;padding-right:2vw;mix-blend-mode:screen}
 .samples button{width:clamp(48px,4.2vw,84px);aspect-ratio:1;opacity:.66}
 .samples button:first-child{opacity:1;border-bottom:2px solid #efc573}
 .samples button:hover{opacity:1}
 .exList{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:1em}
-.exList button{display:flex;align-items:center;gap:12px;text-align:left;border-top:1px solid #a1886444;padding:9px 0;font:500 1.0rem/1.5 var(--serif)}
+.exList button{display:flex;align-items:center;gap:12px;text-align:left;border-top:1px solid #a1886444;padding:9px 0;font:500 1rem/1.5 var(--serif)}
 .inside .exList img,.exList .specimen{width:76px;height:76px;object-fit:contain;margin:0;flex:none}
 .exList .specimen{background-color:#000}
 .exFilters{display:flex;flex-wrap:wrap;gap:15px}
@@ -117,7 +117,7 @@ html:lang(en) .museumCopy{letter-spacing:.02em}
 .vault .filmSwitch{top:1%;right:2%;font-size:0.75rem}
 .vault .museumCopy{pointer-events:none}
 .vault .openEntry{pointer-events:auto}
-.vault .museumCopy>div{font-size:min(3.4vw,1.0rem);max-width:76%}
+.vault .museumCopy>div{font-size:min(3.4vw,1rem);max-width:76%}
 .vault .turnHint{margin-top:.5em;font-size:0.75rem}
 .vault .objectView{top:39%;height:48%}
 .vault .museumCopy p{font-size:min(3.5vw,0.9375rem)}
@@ -145,7 +145,7 @@ html:lang(en) .museumCopy{letter-spacing:.02em}
 .units a{display:block;padding:14px 0;border-bottom:1px solid #fff4}
 .units small{display:block;color:white}
 .filmButtons{display:flex;gap:14px;flex-wrap:wrap;margin-top:20px}
-.roomQuery{background:transparent;border:1px solid #d1b880;color:white;padding:12px;font-size:1.0rem}
+.roomQuery{background:transparent;border:1px solid #d1b880;color:white;padding:12px;font-size:1rem}
 .roomQuery::placeholder{color:#eee}
 .campus .card{padding-block:4vw}
 @media(prefers-reduced-motion:no-preference) and (min-width:761px){

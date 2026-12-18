@@ -14,16 +14,16 @@ header button:hover,header a:hover,.folio a:hover,.folio button:hover{color:var(
 .vista:after,.wash:after{content:"";position:absolute;inset:auto auto 0 0;width:36%;height:12%;background:radial-gradient(ellipse at 10% 70%,var(--paper) 51%,transparent 72%)}
 .vista:after{height:33%}
 .bookTitle{position:absolute;top:5%;right:5%;width:19%;display:flex;align-items:center;flex-direction:column}
-.bookTitle h1{display:flex;flex-direction:row-reverse;gap:.42em;font:600 min(4.12vw,7.15svh)/1.16 var(--serif);letter-spacing:.09em}
-.bookTitle h1 span{writing-mode:vertical-rl}
-.bookTitle h1 span+span:after{content:'百年';display:inline-block;border:1.5px solid;border-radius:3px;font-size:.29em;letter-spacing:.1em;color:var(--cinnabar);padding:.18em .22em;margin:.25em auto 0}
+.bookTitle .coverName{display:flex;flex-direction:row-reverse;gap:.42em;font:600 min(4.12vw,7.15svh)/1.16 var(--serif);letter-spacing:.09em}
+.bookTitle .coverName span{writing-mode:vertical-rl}
+.bookTitle .coverName span+span:after{content:'百年';display:inline-block;border:1.5px solid;border-radius:3px;font-size:.29em;letter-spacing:.1em;color:var(--cinnabar);padding:.18em .22em;margin:.25em auto 0}
 .yearsMark{font:normal min(2.05vw,3.5svh) Georgia,serif;letter-spacing:.13em;margin:2.5svh 0}
-#begin{font-weight:600;font-size:clamp(1.0rem,1.35vw,1.5rem);letter-spacing:.22em}
+#begin{font-weight:600;font-size:clamp(1rem,1.35vw,1.5rem);letter-spacing:.22em}
 #begin i{display:block;border-radius:50%;border:1px solid;width:2.1em;line-height:2em;letter-spacing:0;font-style:normal;margin:0 auto .38em;color:var(--cinnabar);transition:.35s}
 #begin:hover i{color:white;background:var(--cinnabar);transform:translateY(4px)}
 .imprint{position:absolute;left:3%;bottom:3%;font:500 1vw Georgia;letter-spacing:.21em}
 html:lang(en) .bookTitle{top:18%;right:3%;width:23%;text-align:center}
-html:lang(en) .bookTitle h1{display:block;font-size:3vw;letter-spacing:-.02em}
+html:lang(en) .bookTitle .coverName{display:block;font-size:3vw;letter-spacing:-.02em}
 .record{isolation:isolate}
 .scenes{bottom:var(--rail);top:38%;mix-blend-mode:multiply}
 .scene{position:absolute;inset:0;display:grid;place-items:center;mask-image:radial-gradient(ellipse 37% 70% at 50% 55%,#000 36%,#000c 57%, transparent 93%)}
@@ -48,7 +48,7 @@ html:lang(en) .bookTitle h1{display:block;font-size:3vw;letter-spacing:-.02em}
 .dated span{display:block;margin-top:.9em;font-size:clamp(0.9375rem,1.3vw,1.5rem)}
 .event{border-left:1px solid #9b795965;padding-left:3.1vw}
 .event h2{font:600 clamp(1.4375rem,2.35vw,3.25rem)/1.35 var(--serif);letter-spacing:.045em}
-.event p{margin:.75em 0;line-height:1.9;font-size:clamp(1.0rem,1.23vw,1.5rem)}
+.event p{margin:.75em 0;line-height:1.9;font-size:clamp(1rem,1.23vw,1.5rem)}
 .event :is(button,a){color:var(--cinnabar);font-size:0.9375rem;letter-spacing:.1em;border-bottom:1px solid}
 .caption{position:absolute;bottom:calc(var(--rail) + 12px);right:3.5%;color:#fff;background:#181916ac;padding:.3em .95em;font:0.875rem/1.6 var(--serif);letter-spacing:.05em}
 .reel{position:absolute;inset:auto 0 0;height:var(--rail);padding:0 3%;background:var(--grain),var(--paper);display:flex;align-items:center;gap:1.6vw;border-top:1px solid #91784e55}
@@ -67,23 +67,23 @@ html:lang(en) .event p{font-family:Georgia;line-height:1.45;font-size:clamp(0.93
  .vista{width:125%;height:30%;background-size:100% 350%}
  .imprint{display:none}.wash:after{display:none}
  .bookTitle,html:lang(en) .bookTitle{top:49%;width:100%;right:0;text-align:center}
- .bookTitle h1,html:lang(en) .bookTitle h1{display:block;font-size:min(7.35vw,5svh);line-height:1.3;letter-spacing:.08em}
- .bookTitle h1 span{writing-mode:horizontal-tb}.bookTitle h1 span+span:after{display:none}
- .yearsMark{font-size:clamp(1.0rem,4vw,1.625rem);margin:1.6svh 0}
- #begin{font-size:1.0rem}#begin i{display:inline-block;margin:0 .7em 0 0}
+ .bookTitle .coverName,html:lang(en) .bookTitle .coverName{display:block;font-size:min(7.35vw,5svh);line-height:1.3;letter-spacing:.08em}
+ .bookTitle .coverName span{writing-mode:horizontal-tb}.bookTitle .coverName span+span:after{display:none}
+ .yearsMark{font-size:clamp(1rem,4vw,1.625rem);margin:1.6svh 0}
+ #begin{font-size:1rem}#begin i{display:inline-block;margin:0 .7em 0 0}
  .inkText{grid-template-columns:54% 44%;top:3%;align-content:start;gap:0 2%}
  .person img{width:min(23vw,11svh);height:min(33vw,16svh)}
  .person{gap:2.5vw}.person b,html:lang(en) .person b{writing-mode:initial;font-size:clamp(1.0625rem,4vw,1.6875rem);letter-spacing:.04em}
  .person small,.person em{font-size:0.75rem}.finalMark{font-size:4.3vw}
  .dated strong{font-size:12vw}.dated span{font-size:0.8125rem;margin-top:.35em}
  .event{grid-column:1/3;margin-top:2svh;border:0;padding:0}
- .event h2{font-size:clamp(1.3125rem,5.7vw,2.0rem)}
+ .event h2{font-size:clamp(1.3125rem,5.7vw,2rem)}
  .event p,html:lang(en) .event p{font-size:clamp(0.9375rem,3.9vw,1.1875rem);line-height:1.58;margin:.45em 0}
  .scenes{top:53%}.scene{mask-image:linear-gradient(transparent,#000 33%)}.scene img{width:100%;left:0;mask-image:none}
  .folio{--rail:78px}.reel{gap:2.3vw;font-size:0.875rem}.stops button{display:none}.stops button:first-child,.stops button:last-child,.stops [aria-pressed=true]{display:block}
  .caption{font-size:0.75rem}
- html:lang(en) .bookTitle h1{font-size:6.4vw;letter-spacing:.01em}
- html:lang(en) .bookTitle h1 br{display:none}
+ html:lang(en) .bookTitle .coverName{font-size:6.4vw;letter-spacing:.01em}
+ html:lang(en) .bookTitle .coverName br{display:none}
 }
 @media(max-width:860px),(max-height:570px){
  #skipYears{display:none}.stops button{display:none}.stops button:first-child,.stops button:last-child,.stops [aria-pressed=true]{display:block}
@@ -112,7 +112,7 @@ html:lang(en) .event p{font-family:Georgia;line-height:1.45;font-size:clamp(0.93
 .vista{background-size:100% 370%;mask-image:linear-gradient(transparent 15%,#000 42%)}
 .scene:not(.recent){mask-image:linear-gradient(transparent,#000 31% 89%,transparent)}
 .s5 img{width:100%;left:0;object-position:50% 39%}
-html:lang(en) .bookTitle h1 br{display:block}
+html:lang(en) .bookTitle .coverName br{display:block}
 html:lang(en) .bookTitle{top:45%}
 }
 @media(max-height:570px) and (orientation:landscape){
@@ -201,7 +201,7 @@ html:lang(en) .bookTitle{top:45%}
  .albumControl button{width:35px;height:35px;font:1.5rem/1 Georgia;color:#752f21}
  .bandTitle{margin-bottom:3px;background:#fbf3e18c;padding-left:5px}
  .bandTitle small{display:none}
- .bandTitle span{font-size:clamp(0.75rem,3.4vw,1.0rem);letter-spacing:0}
+ .bandTitle span{font-size:clamp(0.75rem,3.4vw,1rem);letter-spacing:0}
  .filmRail .print span{white-space:normal;line-height:1.3}
 }
 @media(max-height:735px) and (orientation:portrait){

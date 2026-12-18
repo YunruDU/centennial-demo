@@ -74,12 +74,12 @@ function sculptureBox(i){
 }
 function home(){
  const research='<section class="research"><div class="kicker">'+t('RESEARCH AT ACADEMIA SINICA','ACADEMIA SINICA')+'</div><h2>'+t('三大學組','Research divisions')+'</h2><div class="museum">'+['math','life','humanities'].map((k,i)=>'<button class="division" data-division="'+k+'">'+sculptureBox(i+1)+'<span>'+t(...tags[k])+'</span><small>'+t(['數理與宇宙','分子與生態','語言與歷史'][i],['Matter and the universe','Molecules and ecosystems','Languages and history'][i])+'</small></button>').join('')+'</div><a href="#contributions" class="outline">'+t('探索百大貢獻','View 100 Contributions')+'</a></section>'
- main.innerHTML=`<section class="river" aria-label="${t('百年長卷','Centennial scroll')}">
+ main.innerHTML=`<h1 class="readingTitle">${t('中央研究院百年院慶','Academia Sinica Centennial')}</h1><section class="river" aria-label="${t('百年長卷','Centennial scroll')}">
  <div class="folio">
  <div class="vista" aria-hidden="true"></div>
  <div class="opening">
  <div class="wash" aria-hidden="true"></div>
- <div class="bookTitle"><h1 aria-label="${t('中央研究院百年院慶','Academia Sinica Centennial')}">${t('<span>中央研究院</span><span>百年院慶</span>','Academia Sinica<br>Centennial')}</h1>
+ <div class="bookTitle"><div class="coverName" aria-hidden="true">${t('<span>中央研究院</span><span>百年院慶</span>','Academia Sinica<br>Centennial')}</div>
  <div class="yearsMark">1928 — 2028</div>
  <button id="begin"><i>↓</i>${t('走進百年','Enter the scroll')}</button></div>
  <button id="goModels">${t("三大學組","Research")} ↓</button><button id="coverPlay"></button><div class="imprint">ACADEMIA SINICA CENTENNIAL</div>
@@ -231,7 +231,7 @@ function home(){
  for(let k of ['wheel','touchstart','pointerdown','keydown'])addEventListener(k,cancel,{passive:k!=='keydown'});
  addEventListener('scroll',move,{passive:true});addEventListener('resize',move);move();if(!paused&&position()<-.95)play();
  cleanup.push(()=>{stop();for(let k of ['wheel','touchstart','pointerdown','keydown'])removeEventListener(k,cancel);removeEventListener('scroll',move);removeEventListener('resize',move)});
- main.querySelectorAll('[data-division]').forEach(el=>el.onclick=()=>{galleryFilter=el.dataset.division;location.href=routeFile('contributions')+'?group='+galleryFilter});
+ main.querySelectorAll('[data-division]').forEach(el=>el.onclick=()=>{galleryFilter=el.dataset.division;location.hash='contributions'});
  const lazy=new IntersectionObserver(entries=>{for(let e of entries)if(e.isIntersecting){lazy.unobserve(e.target);try{cleanup.push(sculpture(e.target,Number(e.target.dataset.model)))}catch(err){console.warn('Static exhibit')}}},{rootMargin:'300px'});
  document.querySelectorAll('.model').forEach((el,i)=>{el.dataset.model=i+1;lazy.observe(el)});cleanup.push(()=>lazy.disconnect())
 }
