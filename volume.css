@@ -132,3 +132,65 @@
 .volume .vPortrait{border:0;padding:0;margin:0;line-height:0;background:none;cursor:zoom-in}
 .vSpread a{cursor:pointer}
 .vPortrait:focus-visible,.vPlate:focus-visible{outline:3px solid #8a3218;outline-offset:3px}
+
+/* Keep both controls in one sticky row, including in the offline edition. */
+#chapter1.volume{overflow:clip;scroll-margin-top:var(--bar)}
+.vStand{display:block;min-width:0;max-width:100%}
+.vToolbar{position:sticky;top:var(--bar,0px);z-index:4;display:flex;align-items:center;gap:1em;padding:5px 0 9px;background:linear-gradient(#1e3546 84%,transparent);color:var(--vIvory)}
+.vToolbar .vKeys{flex:1;width:auto;min-width:0;gap:clamp(6px,1.2cqw,20px);margin:0;order:1}
+.vToolbar .vSelect{order:2;white-space:nowrap;letter-spacing:.02em}
+.vToolbar .vKeys button{flex:none}
+.vToolbar .vName{letter-spacing:.07em}
+.vToolbar .vName,.vToolbar .vSelect{font-size:clamp(.9rem,1.68cqw,1.35rem)}
+@container(max-width:43rem){.vToolbar .vName{display:none}}
+@container(max-width:25rem){
+ .vToolbar{gap:6px}
+ .vToolbar .vKeys{font-size:.92rem;justify-content:space-between}
+ .vToolbar .vKeys button{width:36px;height:38px}
+ .vToolbar .vLine,.vToolbar .vKeys>span{display:none}
+ .vToolbar .vSelect{font-size:.85rem}
+}
+@media(min-width:761px) and (max-height:740px) and (min-aspect-ratio:3/2){
+ #chapter1.volume{grid-template-columns:25% 72%;padding:12px max(8vw,80px) 18px 4vw;gap:3%;align-items:center}
+ #chapter1.volume .vStand{max-width:min(100%,max(565px,calc((100svh - var(--bar) - 84px)*1.86)))}
+ #chapter1.volume .vIntro{display:block;min-width:0}
+ #chapter1.volume .vIntro h2{font-size:clamp(1.55rem,3vw,3rem);margin:0 0 .6em;letter-spacing:.04em}
+ #chapter1.volume .vIntro p,#chapter1.volume .vEdition{display:none}
+ .vActions{align-items:flex-start;flex-direction:column;gap:.4em}
+ .volume .vOpen{padding:.55em .7em;gap:.5em}
+ .vA,.vB{padding:2cqw 2.8cqw 1.5cqw;min-height:49cqw}
+ .vStory{padding:1cqw 0}
+ .vStamp strong{font-size:8cqw}
+ .vStory h3{margin:.22em 0;font-size:1.24rem}
+ .vStory p{line-height:1.48;letter-spacing:0}
+ .vHead,.vFoot{padding-block:.5cqw;letter-spacing:.03em}
+ .vWho{margin-bottom:.5cqw}
+ .vWho img{height:7cqw}
+ .vWho>div{display:flex;align-items:center;gap:8px}
+ .vWho small{margin:0}
+ .vLegend{margin:0 0 .5cqw}
+ .vToolbar .vKeys button{height:38px;width:38px}
+ .vToolbar{padding:2px 0 6px}
+}
+@media(min-width:761px) and (max-width:1020px){#chapter1.volume{padding-inline:3vw}}
+@media(max-width:760px){
+ .vHead,.vFoot{flex-wrap:wrap;gap:.25em}
+ .vWho{top:auto;margin-top:calc(2.1rem + 16px)}
+ .vStory h3,.vStory p{overflow-wrap:anywhere}
+ .vStamp strong{font-size:min(3.3rem,15vw)}
+ .vStory .vStamp{min-height:17vw}
+ .vActions{gap:.6em 1em}
+ .vLight>div{flex-wrap:wrap}
+}
+@media(max-width:760px){
+ .vA .vWho{position:static;margin:0 0 8px;display:flex}
+ .vA .vWho:empty{display:none}
+ .vA .vWho>div,.vA .vWho b{display:block}
+ .vA .vWho img{height:clamp(44px,13vw,66px);width:auto}
+ .vA .vWho{gap:12px}
+ .vA .vStamp{padding:0;min-height:0}
+ .vA .vStory h3{margin-top:.32em}
+ .vA .vHead{padding-right:12vw}
+ .vIntro .vOpen{padding:.68em 1em}
+ .vToolbar{padding:4px 0 6px}
+}

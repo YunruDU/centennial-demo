@@ -1,0 +1,206 @@
+/* Compact navigation by available space, never by disabling zoom. */
+@media(max-width:82em){
+ body header:has(.brand) nav{display:none!important}
+ header .headSocial{display:none!important}
+}
+@media(max-width:38em){
+ header .actions{gap:clamp(4px,1.8vw,12px)}
+ header .actions .lang svg{display:none}
+ header .actions .quickJump{white-space:nowrap;font-size:.85rem}
+}
+@media(max-width:24em){
+ header .actions .lang{font-size:.9rem}
+ header .actions .quickJump{font-size:.78rem}
+ header .actions button svg{width:19px}
+}
+.folio{--rail:max(74px,4.5rem,env(safe-area-inset-bottom))}
+.folio .reel{height:var(--rail);padding-inline:2.4%;padding-bottom:env(safe-area-inset-bottom)}
+.folio .scrub{align-self:center}
+.folio .stops button{line-height:1.25}
+@media(min-width:54em) and (min-aspect-ratio:6/5){
+ .folio .stops button{display:block}
+}
+@media(max-width:54em){
+ .folio .stops button,.folio #skipYears{display:none}
+ .folio .stops :is(button:first-child,button:last-child,[aria-pressed=true]){display:block}
+}
+@media(min-aspect-ratio:6/5) and (max-height:760px){
+ .folio{--rail:max(64px,3.4rem)}
+ .folio .inkText{grid-template-columns:24% 19% 53%;top:3%;left:4%;right:4%}
+ .folio .person b{writing-mode:horizontal-tb;font-size:1.18rem;line-height:1.25}
+ .folio .person .viewPortrait img{height:clamp(60px,17svh,122px);object-fit:contain;width:auto;max-width:10vw;mask-image:none}
+ .folio .dated strong{font-size:min(7.3vw,12svh)}
+ .folio .dated span{margin-top:.4em}
+ .folio .event h2{font-size:1.25rem}
+ .folio .event p{line-height:1.5;margin:.28em 0}
+ .folio .memoryBand{bottom:calc(var(--rail) + 6px)}
+ .folio .memoryBand .filmRail{--photoH:min(24svh,18vw);padding-block:2px 6px}
+ .folio .filmRail .print .slip{padding:.3em 0;line-height:1.35}
+ .folio .bandTitle{margin-bottom:4px}
+}
+@media(max-height:570px) and (orientation:landscape){
+ .folio .memoryBand .filmRail{--photoH:24svh}
+ .folio .memoryBand .filmRail .print{width:clamp(22vw,calc(var(--photoH)*var(--ratio,1.6)),36vw)}
+ .folio .memoryBand .filmRail .slip{font-size:.8125rem}
+ .folio .handover .event p,.folio.handover .event p{font-size:.9rem;line-height:1.4}
+ .folio .reel .scrub input{height:22px}
+ .folio .memoryBand .bandTitle{display:none}
+}
+.folio .inkText{max-height:var(--text-room,none);overflow:auto;overscroll-behavior:auto}
+.folio .inkText:focus-visible{outline-offset:-3px}
+@media(max-width:420px){
+ .folio .reel{gap:4px}
+ .folio .reel #auto{min-width:0;white-space:nowrap}
+ .folio .stops button{font-size:.8rem}
+}
+.folio .inkText{scrollbar-width:thin;scrollbar-color:#84432f transparent}
+.folio .inkText[tabindex]{padding-right:6px}
+.folio .inkText>div,.folio .inkText>article{min-width:0;overflow-wrap:anywhere}
+.folio .inkText .person em{white-space:normal}
+@media(max-height:570px) and (orientation:landscape){
+ .folio .memoryBand .filmRail{--photoH:min(23svh,calc(38svh - 2.3rem));gap:2vw;scroll-snap-type:x proximity}
+ .folio .memoryBand .filmRail .print{width:max(27vw,9rem)}
+ .folio .filmRail .print .slip{letter-spacing:0}
+ .folio .event h2{font-size:1.1rem}
+ .folio .event p,.folio.handover .event p{line-height:1.32}
+ .folio .memoryBand .bandTitle:has(.albumControl:not([hidden])){display:flex;position:static;margin:0 4%;background:transparent}
+ .folio .memoryBand .bandTitle span{display:block}
+ .folio .memoryBand .bandTitle .albumControl button{height:26px;width:32px}
+}
+@media(max-height:440px) and (orientation:landscape){
+ .folio .memoryBand .bandTitle:has(.albumControl:not([hidden])){display:none}
+ .folio .filmRail .print .slip{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+}
+@media(max-width:390px){
+ .folio .scrub .stops button{min-width:0;padding:0}
+ .folio .scrub .stops:has([aria-pressed=true]:not(:first-child,:last-child)) button:not([aria-pressed=true]){display:none}
+ .folio .scrub .stops [aria-pressed=true]:not(:first-child,:last-child){margin:auto}
+}
+header.compactBar nav{display:none!important}
+header.compactBar .headSocial{display:none!important}
+header.compactBar .actions{flex-shrink:0}
+header.compactBar .brand{flex-shrink:1;min-width:0}
+header.compactBar .brand img{max-width:100%}
+header.tightBar .actions{gap:5px}
+header.tightBar .lang svg{display:none}
+header.tightBar .brand{margin-right:6px!important}
+header.tightBar .demoMark{position:static;display:block;width:max-content;margin:auto;font-size:10px;line-height:1.2}
+header.tightBar .brand img{width:auto;max-height:34px}
+header.tightBar .actions .quickJump{font-size:.75rem;padding:3px!important}
+header.tightBar .actions .lang{font-size:.8rem}
+/* The mark gets a line of its own if the tools need more room. */
+header.tightBar .brand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;max-height:100%}
+header.tightBar .demoMark{inset:auto;transform:none;margin:0;flex:none}
+header.tightBar .brand img:first-child{width:100%;max-height:32px;object-fit:contain}
+@media(max-width:370px){
+ body header:has(.quickJump) .brand{display:flex;flex-direction:column;gap:2px;margin-right:6px!important;align-items:center;justify-content:center;min-width:0}
+ body header:has(.quickJump) .demoMark{position:static;inset:auto;transform:none;font-size:10px;line-height:1.3}
+ body header:has(.quickJump) .actions{gap:4px}
+ body header:has(.quickJump) .brand img:first-child{max-height:30px;object-fit:contain}
+}
+@media(max-width:450px){
+ .folio .inkText{grid-template-columns:61% 37%;left:4%;right:4%}
+ .folio .inkText .person{gap:1.6vw}
+ .folio .person .viewPortrait img{max-width:19vw;height:min(12svh,28vw)}
+ .folio .person b{font-size:1rem;letter-spacing:0}
+ .folio .inkText .event{margin-top:.6em}
+ .folio .inkText .event h2{font-size:1.15rem}
+ .folio .person small{letter-spacing:0}
+ .folio .inkText[tabindex]{background:linear-gradient(transparent 96%,#c5b39c44);border-bottom:1px dotted #927458}
+}
+@media(min-aspect-ratio:6/5) and (max-height:570px){
+ .folio .memoryBand .bandTitle:has(.albumControl:not([hidden])){display:none}
+ .folio .memoryBand .filmRail{scroll-snap-type:none;scrollbar-width:thin;gap:2vw}
+}
+@media(max-width:760px) and (orientation:portrait){
+ .folio .memoryBand .filmRail .print{width:90vw}
+ .folio .filmRail .print .slip{white-space:normal}
+}
+/* Explicit reading cue only when the text area really scrolls. */
+.folio .inkText[tabindex="0"]:after{content:"向下捲動閱讀 ↓";grid-column:1/-1;position:sticky;bottom:0;justify-self:end;padding:2px 8px;background:#f8efdf;color:#70331e;font-size:.8rem;line-height:1.4;pointer-events:none}
+html:lang(en) .folio .inkText[tabindex="0"]:after{content:"Scroll to read ↓"}
+.folio .inkText.atEnd[tabindex="0"]:after{visibility:hidden}
+
+/* Exhibition views: keep the text, object and navigation in separate areas. */
+.sinicaHall .timeTrack button{min-width:3.65em}
+.sinicaHall .directory{flex:none}
+@media(max-aspect-ratio:6/5){
+ .sinicaHall:is(.passage,.vault){display:grid;grid-template: minmax(0,auto) minmax(0,1fr) auto / minmax(0,1fr);gap:8px;padding:12px 0 7px}
+ .sinicaHall .museumCopy{position:relative;inset:auto;grid-area:1/1;margin:0 auto;width:90%;align-self:start;max-height:calc((100svh - var(--bar)) * .54);overflow:auto;scrollbar-width:thin;letter-spacing:.035em}
+ .sinicaHall .museumCopy>div:first-child{font-size:.83rem;line-height:1.45;overflow-wrap:anywhere}
+ .vault .museumCopy>div:first-child{padding-right:4.6rem}
+ .sinicaHall .museumCopy strong{font-size:min(15vw,9svh);line-height:1.05}
+ .sinicaHall .museumCopy p,.vault .museumCopy .openEntry{margin-top:.32em;line-height:1.4}
+ .sinicaHall .museumCopy .turnHint,.walkDistance .scrollGuide{display:none}
+ .sinicaHall .walls,.sinicaHall.vault .objectView{position:relative;inset:auto;grid-area:2/1;min-height:0;width:100%;height:100%;align-self:stretch}
+ .sinicaHall .wallArt{inset:3% 8%;width:84%;height:94%}
+ .sinicaHall .roomControls{grid-area:3/1;position:relative;inset:auto;margin-inline:2%;min-width:0;gap:3px}
+ .sinicaHall .roomControls .way{margin:0}
+ .vault .lens{min-width:0;flex:1;justify-content:center;gap:0}
+ .vault .lens button:nth-child(2){width:min(3em,15vw);white-space:nowrap}
+ .vault .roomControls button{min-width:32px}
+ .vault .roomControls .way{width:40px;min-height:40px}
+ .vault .filmSwitch{padding:6px}
+ .vault .lens button{font-size:.9rem}
+ .sinicaHall .roomControls .directory{font-size:.72rem}
+}
+@media(min-aspect-ratio:6/5) and (max-height:680px){
+ main .sinicaHall .museumCopy{top:42%;max-height:76%;overflow:auto;scrollbar-width:thin;letter-spacing:.045em}
+ .sinicaHall .museumCopy p,.vault .openEntry{margin-top:.5em}
+ .sinicaHall .museumCopy strong{font-size:min(11vw,18svh)}
+ .sinicaHall .roomControls{bottom:1.6%}
+ .vault .turnHint{display:none}
+ .vault .lens{gap:4px}
+}
+/* Topic pages and detail sheets */
+.albumHead>span{min-width:0;overflow-wrap:anywhere}
+.albumHead>button{flex:none}
+.archiveFoot{gap:6px}
+.archiveFoot output{white-space:nowrap}
+@media(max-width:33rem){
+ .albumHead span i{display:block;margin:2px 0 0}
+ .albumHead{padding-block:5px;line-height:1.3}
+ .albumHead button{position:static;flex:0 0 44px}
+ .press .pressHead{align-items:stretch;flex-direction:column}
+ .press .pressHead input{width:100%;min-width:0}
+ .pressHead h1{font-size:1.75rem}
+ .pressOver{letter-spacing:.045em}
+ .dispatch .dispatchOver{white-space:normal;flex-wrap:wrap;gap:.4em;line-height:1.45;letter-spacing:.06em}
+ .dispatchOver i{max-width:8vw}
+ .dispatch .byline{flex-direction:column;align-items:start;gap:4px}
+ .dispatch .byline span{padding-left:0;border:0}
+ .archiveFoot{display:grid;grid-template-columns:1fr auto 1fr}
+ .archiveFoot button{font-size:.8rem;line-height:1.25;letter-spacing:0}
+ .archiveFoot output{font-size:.78rem}
+ .turntable .trackList{grid-template-columns:1fr 1fr}
+ .turntable .trackList button{text-align:center;padding:.75em .2em;overflow-wrap:anywhere}
+ .turntable .playerKeys{flex-wrap:wrap;gap:.5em}
+ .divisionPicker button,.oDirectory,.oUnits button{min-width:0;overflow-wrap:anywhere}
+ .oUnits button{height:auto;line-height:1.5}
+ .oUnits{grid-template-columns:1fr}
+ .folioNote,.shopText,.pressDesk,.dispatchCopy,.newsChoices button{overflow-wrap:anywhere;min-width:0}
+ .cover .folioCopy p{max-width:92vw;margin-inline:auto;letter-spacing:.06em}
+}
+@media(min-width:761px) and (max-height:670px){
+ .turntable{min-height:calc(100svh - var(--bar));padding-top:0}
+ .turntable .sideA{padding:.9em 0}
+ .turntable .programmeInfo{margin:1em 0}
+ .programmeInfo h2{font-size:clamp(1.65rem,3.25vw,3rem)}
+ .programmeInfo p{line-height:1.45}
+ .programmeInfo button{margin-top:.35em}
+ .turntable .trackList button{padding:.8em .35em;letter-spacing:.04em}
+ .turntable .scoreArt{min-height:0;margin-top:0}
+ .press{padding-block:3svh}
+ .pressHead{margin:1vh 0 2vh}
+ .press .newsChoices button{padding-block:.5em}
+ .press .pressDesk small{padding-top:.55em}
+ .turntable .playerKeys{flex-wrap:wrap}
+}
+@media(max-aspect-ratio:6/5){.sinicaHall.vault .museumCopy{pointer-events:auto}}
+@media(max-width:820px){
+ .studying .oRight{height:auto;display:block}
+ .studying .armillary{display:none}
+ .studying .oProfile:not([hidden]){position:relative;overflow-wrap:anywhere}
+ .studying .oBody{flex:auto;overflow:visible;padding:0}
+ .studying .oFoot,.studying .oPaging{flex-wrap:wrap}
+}

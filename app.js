@@ -88,3 +88,26 @@ case 'film':if(location.protocol==='file:'){window.open('https://www.youtube.com
 case 'campus':case 'contributions':location.hash=k;break;
 }});
 window.onhashchange=()=>{render();main.focus({preventScroll:true})};render();
+// Measure navigation at the user's actual text size, including after a language change.
+;(()=>{
+ const head=$('header')
+ let task
+ function fit(){
+  head.classList.remove('compactBar','tightBar')
+  const nav=head.querySelector('nav'),act=head.querySelector('.actions'),logo=head.querySelector('.demoMark')
+  if(!nav||!act||!logo)return
+  const rect=e=>e.getBoundingClientRect()
+  if(!nav.offsetWidth||rect(logo).right+18>rect(nav).left||rect(nav).right+14>rect(act).left||head.scrollWidth>innerWidth)head.classList.add('compactBar')
+  if(rect(logo).right+6>rect(act).left||head.scrollWidth>innerWidth)head.classList.add('tightBar')
+ }
+ function schedule(){cancelAnimationFrame(task);task=requestAnimationFrame(fit)}
+ const observer=new MutationObserver(schedule)
+ observer.observe(head,{childList:true,subtree:true})
+ window.addEventListener('resize',schedule)
+ document.fonts?.ready.then(schedule)
+ const em=document.createElement('span')
+ em.style.cssText='pointer-events:none;position:fixed;visibility:hidden;left:0;top:0;width:1rem;height:1rem'
+ document.body.append(em)
+ new ResizeObserver(schedule).observe(em)
+ fit()
+})()

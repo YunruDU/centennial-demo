@@ -31,6 +31,7 @@ function bindVolume(root,rows,english=false,start=0,standalone=false){
  <div class="vLine" aria-hidden="true"><i></i></div><span>${num(size)}</span>
  <button data-go="1" aria-label="${tr('下一個年代','Next entry')}">→</button></div></div>
  <dialog class="vLight" aria-label="${tr('影像細讀','Inspect photograph')}"><div><button class="vClose">${tr('關閉','Close')}　×</button><button class="vMagnify"></button></div><div class="vWindow"><img></div><p></p></dialog>`
+ const tools=pick(".vTop");tools.className="vToolbar";tools.firstElementChild.className="vName";tools.append(pick(".vKeys"))
  const spread=pick('.vSpread'),select=pick('select'),light=pick('.vLight'),win=pick('.vWindow')
  if(standalone)pick('.vIntro').remove()
  function draw(n,d=0){

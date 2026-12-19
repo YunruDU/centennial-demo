@@ -99,8 +99,24 @@ function home(){
  const stage=$('.river'),sheet=$('.folio'),intro=$('.opening'),record=$('.record'),rail=$('.scrub input'),auto=$('#auto'),frames=[...document.querySelectorAll('.scene')],stops=[...document.querySelectorAll('[data-stop]')],last=years.length-1;
  const limit=x=>Math.max(0,Math.min(1,x)),smooth=x=>limit(x)**2*(3-2*limit(x));
  function printSrc(file){return 'assets/img/history/'+file}
+ 
  const band=$('.memoryBand'),strip=$('.filmRail');
- const singlePhoto=matchMedia('(max-aspect-ratio:6/5), (max-height:570px) and (orientation:landscape)');
+ // Reflow to the real content height (zoom, text size and language can change independently).
+ const storyText=record.querySelector('.inkText'),barRow=record.querySelector('.reel')
+ function fitText(){
+  if(!stage.isConnected)return
+  const bottom=band.hidden?barRow:band
+  const room=Math.max(60,bottom.offsetTop-storyText.offsetTop-8)
+  storyText.style.setProperty('--text-room',room+'px')
+  const overflow=storyText.scrollHeight>room+1
+  if(overflow){storyText.tabIndex=0;storyText.setAttribute('aria-label',t('院史說明，可捲動','Scrollable history'))}
+  else{storyText.removeAttribute('tabindex');storyText.removeAttribute('aria-label')}
+ }
+ storyText.addEventListener("scroll",()=>storyText.classList.toggle("atEnd",storyText.scrollTop+storyText.clientHeight>=storyText.scrollHeight-2),{passive:true})
+ const layoutWatch=new ResizeObserver(fitText)
+ ;[sheet,barRow,band,storyText,storyText.querySelector('.event')].forEach(el=>layoutWatch.observe(el))
+ cleanup.push(()=>layoutWatch.disconnect())
+ const singlePhoto=matchMedia('(max-aspect-ratio:6/5)');
  const photoIndex=()=>Math.min(strip.children.length-1,Math.round(strip.scrollLeft/(strip.clientWidth||1)));
  let photoTarget=-1;
  function photoCount(){
@@ -219,7 +235,7 @@ function home(){
  request=requestAnimationFrame(step)
  }
  function show(i){
- current=i;let r=years[i],person=presidents[r[1]],n=r[1],who=n===1?t('代理院長','Acting President'):t('院長','President');
+ current=i;storyText.classList.remove("atEnd");storyText.removeAttribute("tabindex");storyText.scrollTop=0;let r=years[i],person=presidents[r[1]],n=r[1],who=n===1?t('代理院長','Acting President'):t('院長','President');
  prepare(i);queue(i);album(i,person);
  $('.person').innerHTML=person?`<button class="viewPortrait" aria-label="${t("放大照片","View portrait")} · ${t(person[0],person[1])}"><img src="ink/p${n}.${n===9?'jpg':'png'}" alt="${t(person[0],person[1])}"></button><div><small>${who}</small><b>${t(person[0],person[1])}</b><em>${person[2]}</em></div>`:'<div class="finalMark">1928<br>│<br>2028</div>';
  if(person)$('.viewPortrait').onclick=()=>{stop(true);openAlbum(i,0,person,true);}
