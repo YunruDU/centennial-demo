@@ -6,14 +6,14 @@ const label=k=>t(...names[k]),tags={life:['生命科學','Life Sciences'],math:[
 const icons={search:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/>',globe:'<circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12H22"/>',menu:'<path d="M1 6H23M1 12H23M1 18H23"/>',play:'<path d="M6 3L21 12 6 21Z"/>',prev:'<path d="m15 4-8 8 8 8"/>',next:'<path d="m9 4 8 8-8 8"/>',close:'<path d="M5 5L19 19M19 5L5 19"/>',facebook:'<circle cx="12" cy="12" r="10"/><path d="M13 22V9Q13 6 17 7M9 12H16" stroke-width="2.4"/>',instagram:'<rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="5"/><circle cx="18" cy="6" r=".6"/>',youtube:'<rect x="1" y="5" width="22" height="14" rx="4"/><path d="M10 9L15 12 10 15Z"/>'};
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24">'+icons[k]+'</svg>',btn=(key,title,cls='')=>'<button class="'+cls+'" data-do="'+key+'" aria-label="'+title+'">'+icon(key)+'</button>',nav=n=>Object.keys(names).slice(0,n).map(k=>'<a class="'+(k===page?'active':'')+'" href="#'+k+'">'+label(k)+'</a>').join('');
 const brand=()=>'<a href="#home" class="brand"><img src="logo.png" alt="'+t('中央研究院首頁','Academia Sinica home')+'"><img src="logo.png" alt=""></a>';
-const note=()=>t('概念展示版｜活動、消息、研究選題及禮品均為示意，請以本院正式公告為準。','Concept preview. Events, news, research selections and gifts are illustrative.');
+const note=()=>t('非官方概念展示｜本站僅供網站設計展示，並非中央研究院官方網站。活動、消息、研究選題及禮品均為示意。','Unofficial design concept. This is not an official Academia Sinica website. Events, news, research selections and gifts are illustrative.');
 const ext=(url,name)=>'<a href="'+url+'" target="_blank" rel="noopener" aria-label="'+name+t('（另開視窗）',' (new tab)')+'">'+name+'</a>';
 function frame(){
 document.documentElement.lang=t('zh-Hant','en');$('#skip').textContent=t('跳至主要內容','Skip to content');
-document.title=t('【示意站】','[Demo] ')+(page==='home'?'':label(page)+' | ')+t('中央研究院百年院慶','Academia Sinica Centennial');
+document.title=t('【非官方概念展示】','[Unofficial demo] ')+(page==='home'?'':label(page)+' | ')+t('中央研究院百年院慶','Academia Sinica Centennial');
 $('header').innerHTML=brand()+'<nav>'+nav()+'</nav><div class="actions">'+btn('search',t('全站搜尋','Search'))+'<button class="lang" data-do="lang">'+icon('globe')+t('EN','中文')+'</button>'+btn('menu',t('選單','Menu'))+'</div>';
-$('header .brand').insertAdjacentHTML('beforeend','<span class="demoMark">'+t('示意站','DEMO')+'</span>');
-$('footer').innerHTML='<div class="row">'+brand()+'<div class="social">'+[['facebook','https://www.facebook.com/sinicaedu/'],['instagram','https://www.instagram.com/academiasinica_official/'],['youtube','https://www.youtube.com/channel/UCPk594oZYMU4Eak7By5wHyQ']].map(([k,u])=>'<a href="'+u+'" aria-label="'+k+'">'+icon(k)+'</a>').join('')+'<button data-do="lang">'+t('EN','中文')+'</button><button data-do="motion">'+motionLabel()+'</button></div></div><nav>'+nav()+'</nav><small>'+note()+'<br>Academia Sinica · '+t('臺北市南港區研究院路二段128號','128 Academia Road, Section 2, Nangang, Taipei, Taiwan')+'</small>';
+$('header .brand').insertAdjacentHTML('beforeend','<span class="demoMark">'+t('非官方','Unofficial')+'</span>');
+$('footer').innerHTML='<div class="row">'+brand()+'<div class="social">'+[['facebook','https://www.facebook.com/sinicaedu/'],['instagram','https://www.instagram.com/academiasinica_official/'],['youtube','https://www.youtube.com/channel/UCPk594oZYMU4Eak7By5wHyQ']].map(([k,u])=>'<a href="'+u+'" aria-label="'+k+'">'+icon(k)+'</a>').join('')+'<button data-do="lang">'+t('EN','中文')+'</button><button data-do="motion">'+motionLabel()+'</button></div></div><nav>'+nav()+'</nav><small>'+note()+'</small>';
  const socials=document.createElement('div');socials.className='headSocial';document.querySelectorAll('footer .social a').forEach(a=>socials.append(a.cloneNode(true)));$('header .actions').append(socials);
  main.dataset.route=page;
 }
@@ -38,7 +38,7 @@ if(['chronicle','campus'].includes(k))return b+tag+pic(x)+'<span>'+title+'<span 
 return b+pic(x)+tag+title+'<span class="desc">'+v(x.body)+'</span></button>'}
 const heading=k=>'<div class="row"><div><div class="kicker">'+t(names[k][1].toUpperCase(),'ACADEMIA SINICA')+'</div><h2>'+label(k)+'</h2></div><a class="outline" href="#'+k+'">'+t('查看全部','View all')+'</a></div>';
 const group=(k,list)=>'<div class="'+(['chronicle','campus'].includes(k)?'history':k==='news'?'':'grid')+' '+k+'">'+list.map(x=>card(x,k)).join('')+'</div>';
-const block=(k,cl)=>'<section class="'+cl+'">'+(k==='events'?heading(k).replace('<h2>'+label(k),'<h2>'+t('近期活動','Upcoming events')):heading(k))+group(k,db[k].slice(0,3))+'<p style="margin-top:30px;font-size:.9rem">'+t('示意內容，請以正式公告為準。','Illustrative selection for this preview.')+'</p></section>';
+const block=(k,cl)=>'<section class="'+cl+'">'+(k==='events'?heading(k).replace('<h2>'+label(k),'<h2>'+t('近期活動','Upcoming events')):heading(k))+group(k,db[k].slice(0,3))+'<p style="margin-top:30px;font-size:.9rem">'+t('非官方展示，選題僅供示意。','Unofficial selection for demonstration only.')+'</p></section>';
 const searchable=Object.entries(db).flatMap(([k,arr])=>arr.map(x=>({...x,k})));
 function matches(x,q){return [x.title,x.body,x.time,x.year,x.extra,x.org,meta(x),label(x.k||page)].map(v).join(' ').toLowerCase().includes(q.trim().toLowerCase())}
 function results(){let list=db[page].filter(x=>(!filter||x.tag===filter)&&matches(x,term));$('#results').innerHTML=list.length?group(page,list):empty();$('.tools')?.querySelectorAll('button').forEach(b=>{b.className=b.dataset.filter===filter?'on':'';b.setAttribute('aria-pressed',b.className==='on')})}

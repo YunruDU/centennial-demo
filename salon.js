@@ -279,7 +279,7 @@ function pressRoom(){
  const issues=db.news
  main.innerHTML=`<section class="press"><div class="pressDesk"><div class="pressOver">ACADEMIA SINICA　 /　 ${t('百年特刊','CENTENNIAL')}</div>
  <div class="pressHead"><h1>${label('news')}</h1><input type="search" aria-label="${t('搜尋最新消息','Search news')}" placeholder="${t('搜尋消息','Search news')}"></div>
- <div class="newsChoices"></div><small>${t('示意內容，消息以院方公告為準。','Preview only. Refer to official announcements.')}</small></div>
+ <div class="newsChoices"></div><small>${t('消息僅供設計展示，並非官方公告。','Sample news only. Not an official announcement.')}</small></div>
  <div class="pressPreview"><div class="paperPile"></div><div class="turnPress"><button data-side="-1" aria-label="${t('上一則','Previous')}">←</button><output></output><button data-side="1" aria-label="${t('下一則','Next')}">→</button></div></div></section>`
  const search=$('.press input'),pile=$('.paperPile'),list=$('.newsChoices'),preview=$('.pressPreview'),turn=$('.turnPress')
  let selected=0,items=[],start
@@ -311,7 +311,7 @@ function pressRoom(){
 }
 
 function openIssue(x,back){
- dlg.innerHTML=`<article class="albumBook bulletinSheet"><div class="albumHead"><span>ACADEMIA SINICA　<i>${label(x.k)}</i></span><button data-do="close" aria-label="${t('關閉','Close')}">×</button></div><div class="albumSpread"><div class="negative"><img src="${x.image}" alt="${v(x.alt)}"></div><div class="folioNote"><div>${meta(x)}</div><h2 id="dt">${v(x.title)}</h2><p>${v(x.body)}</p>${v(x.extra)?'<p>'+v(x.extra)+'</p>':''}${extraDetail(x)}<small>${t('規劃示例，以本院正式公告為準。','Preview only. Please refer to official announcements.')}</small>${back?'<p><button data-do="back">'+t('← 回到搜尋','← Back to results')+'</button></p>':''}</div></div></article>`
+ dlg.innerHTML=`<article class="albumBook bulletinSheet"><div class="albumHead"><span>ACADEMIA SINICA　<i>${label(x.k)}</i></span><button data-do="close" aria-label="${t('關閉','Close')}">×</button></div><div class="albumSpread"><div class="negative"><img src="${x.image}" alt="${v(x.alt)}"></div><div class="folioNote"><div>${meta(x)}</div><h2 id="dt">${v(x.title)}</h2><p>${v(x.body)}</p>${v(x.extra)?'<p>'+v(x.extra)+'</p>':''}${extraDetail(x)}<small>${t('非官方展示，內容僅供示意。','Unofficial design example only.')}</small>${back?'<p><button data-do="back">'+t('← 回到搜尋','← Back to results')+'</button></p>':''}</div></div></article>`
  if(!dlg.open)dlg.showModal()
  dlg.scrollTop=0;dlg.querySelector('[data-do=close]').focus()
 }
@@ -383,7 +383,7 @@ function giftSalon(){
  const items=db.gifts,shot=x=>giftRoot+x.id+'.webp'
  main.innerHTML=`<div class="boutique"><section class="shopLead"><div class="shopText"><small class="shopEyebrow">ACADEMIA SINICA　 /　 1928 — 2028</small><h1>${label('gifts')}</h1><p>${t('把中研院的百年，帶進你的日常。','A century of Academia Sinica, made for everyday life.')}</p><div id="pickInfo" aria-live="polite"></div><div class="pickStrip">${items.map((x,i)=>`<button aria-label="${v(x.title)}"><img src="${shot(x)}" alt=""></button>`).join('')}</div><a href="#giftList" class="browseShop">${t('瀏覽全部禮品','All gifts')}　↓</a></div><div class="campaign"><button class="coverGift"></button><button class="insetGift"></button><span class="printCredit"></span></div></section>
  <section id="giftList" tabindex="-1"><div class="shopTools"><h2>${t('百年選物','The collection')}</h2><input type="search" aria-label="${t('搜尋禮品','Search gifts')}" placeholder="${t('搜尋禮品','Search gifts')}"></div>
- <p>${t('AI 情境示意圖。款式、售價及販售地點以院方公告為準。','AI concept photography. Designs, prices and outlets are illustrative.')}</p><div class="giftGrid"></div></section></div>`
+ <p>${t('AI 情境示意圖。款式、售價及販售地點皆為設計示例。','AI concept photography. Designs, prices and outlets are illustrative.')}</p><div class="giftGrid"></div></section></div>`
  const inset=$('.insetGift'),focus=$('.coverGift'),tabs=main.querySelectorAll('.pickStrip button')
  function select(i){
   const x=items[i],copy=giftCopy[x.id]
@@ -416,7 +416,7 @@ function giftSheet(x,back,first=0){
  <div class="folioNote"><div class="series">Nº ${pad(index+1)}　 /　 ${t(copy[0],copy[1])}</div><h2 id="dt">${title}</h2><b>${t('參考價','Sample price')}　${v(x.time)}</b><p>${v(x.body)}${id==='tote'?t(' 袋身約 38 × 42 公分，提把 60 公分。',' Body 38 × 42 cm, handles 60 cm.'):''}</p>
  <div class="picChoices">${pics.map(([i,n])=>`<button>${viewPhoto(id,i)}<span>${n}</span></button>`).join('')}</div>
  <details class="plans"><summary>${t('查看設計圖','Design drawings')}　(${plans.length})</summary><div>${plans.map(([src,n])=>`<button>${n}</button>`).join('')}</div></details>
- <p class="whereShop">${t('預計販售地點（示意）','Illustrative outlets')}<br>${v(x.extra)}</p><small>${t('商品影像為 AI 模擬。款式與印字請以正式打樣為準，販售資訊以院方公告為準。','AI visualizations. Check final production samples for details. Sales information is illustrative.')}</small>${back?'<button data-do="back">← '+t('回到搜尋','Back to results')+'</button>':''}</div></div></article>`
+ <p class="whereShop">${t('預計販售地點（示意）','Illustrative outlets')}<br>${v(x.extra)}</p><small>${t('商品影像由 AI 模擬，款式、印字與販售資訊僅供示意。','AI visualizations. Check final production samples for details. Sales information is illustrative.')}</small>${back?'<button data-do="back">← '+t('回到搜尋','Back to results')+'</button>':''}</div></div></article>`
  const q=s=>dlg.querySelector(s),large=q('.showStill'),viewer=q('.viewer'),choices=[...dlg.querySelectorAll('.picChoices button,.plans button')],all=pics.concat(plans)
  let current=first,point
  function zoom(on){viewer.classList.toggle('enlarge',on);large.setAttribute('aria-pressed',String(on));viewer.scrollTop=(viewer.scrollHeight-viewer.clientHeight)/2;viewer.scrollLeft=(viewer.scrollWidth-viewer.clientWidth)/2}

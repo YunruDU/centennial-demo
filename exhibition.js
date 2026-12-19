@@ -75,7 +75,7 @@ function featurePage(){
  hero.querySelector('.kicker').textContent='1928 — 2028　 /　 '+(en?'ACADEMIA SINICA':names[page][1].toUpperCase())
  hero.querySelector('p').textContent=t(zh,us)
  if(page==='events')hero.querySelector('h1').textContent=t('百年院慶系列活動','Centennial events')
- if(['events','gifts','news'].includes(page))$('.tools').insertAdjacentHTML('afterend','<p class="disclaimer">'+t('規劃示例，請以本院正式公告為準。','Preview only. Refer to official announcements for confirmed details.')+'</p>')
+ if(['events','gifts','news'].includes(page))$('.tools').insertAdjacentHTML('afterend','<p class="disclaimer">'+t('非官方展示，內容僅供示意。','Unofficial design example only.')+'</p>')
  if(page==='links'){
  const captions=[['查閱院史文獻與典藏影像。','Browse archival records and photographs.'],['在老照片裡尋找南港的變化。','Trace seven decades in Nangang.'],['探索開放日的實驗室與導覽活動。','Plan a visit to the labs on Open House day.'],['聽研究者談發現的過程。','Meet our researchers and their discoveries.'],['了解唐獎的提名與評選方式。','Learn how Tang Prize laureates are selected.'],['查詢院務資訊與最新研究。','Explore the Academy and its research.']]
  main.querySelectorAll('.paper .card').forEach((a,j)=>{a.target='_blank';a.rel='noopener';a.insertAdjacentHTML('beforeend','<span class="desc">'+t(...captions[j])+'　→</span>');a.setAttribute('aria-label',a.textContent+t('（另開視窗）',' (new tab)'))})
