@@ -2,7 +2,7 @@ let programmeState={year:'',stopped:false},campusIndex=0
 function centenaryEvents(reset){
  if(reset)programmeState={year:'',stopped:paused}
  const S=programmeState,events=db.events,chosen=['e09','e07','e04'].map(id=>events.find(x=>x.id===id)).filter(Boolean),kinds=['','seminar','exhibition','celebration']
- const pictures={e01:'ink/cover.png',e02:'ring.webp',e08:'assets/img/photos/campus-lawn.jpg',e04:'s7.webp',e05:'assets/img/photos/campus-aerial.jpg'}
+ const pictures={e01:'ink/cover.webp',e02:'ring.webp',e08:'assets/img/photos/campus-lawn.jpg',e04:'s7.webp',e05:'assets/img/photos/campus-aerial.jpg'}
  const namesake=t('百年院慶系列活動','Centennial events')
  const photo=x=>pathOf(pictures[x.id]||x.image)
  const globe=`<svg viewBox="-180 -115 360 230" aria-hidden="true"><g transform="rotate(-23)" stroke="#9adffd" stroke-width=".65" fill="none">
@@ -44,10 +44,10 @@ function campusMap(reset){
  const cv=stage.querySelector('canvas'),auto=$('#walkAuto')
  let current=-1,spacing=1,frame=0,yaw=0,tilt=0,above=false,held=null,timer=0,phase=0,live=true,lastDraw=-1
  let engine,zoom=1
- let loading=requestAnimationFrame(()=>requestAnimationFrame(()=>{
+ let loading=requestAnimationFrame(()=>requestAnimationFrame(async()=>{
   if(!live)return
-  try{engine=valleyEngine(cv,()=>{if(live)draw()});cv.style.background='';pin.style.display='';draw()}
-  catch(err){console.warn(err);$('.siteTools').hidden=true}
+  try{await Promise.all(["scene-bundle.js","ground.js","terrain.js"].map(loadSiteScript));if(!live)return;engine=valleyEngine(cv,()=>{if(live)draw()});cv.style.background='';pin.style.display='';draw()}
+  catch(err){if(live){console.warn(err);$('.siteTools').hidden=true}}
  }))
  function size(){spacing=Math.max(480,Math.round(innerHeight*.95));hall.style.top='calc(var(--bar) - '+Math.max(0,hall.offsetHeight+wrap.getBoundingClientRect().top+scrollY-innerHeight)+'px)';wrap.style.height=hall.offsetHeight+spacing*(last+.45)+'px'}
  function draw(){

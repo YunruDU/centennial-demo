@@ -50,7 +50,7 @@ function exhibitAbout(direct=false){
  const resumeFilm=()=>{if(paused||dlg.open||film.getBoundingClientRect().top>=innerHeight)film.pause();else film.play().catch(()=>{})}
  dlg.addEventListener('close',resumeFilm);window.addEventListener('motionChange',resumeFilm);
  cleanup.push(()=>{dlg.removeEventListener('close',resumeFilm);window.removeEventListener('motionChange',resumeFilm)})
- const watch=new IntersectionObserver(es=>es.forEach(({target:x,isIntersecting:on})=>{if(x===film){if(on&&!paused)film.play().catch(()=>{});else film.pause();return}if(!on)return;watch.unobserve(x);if(x.matches('.model')){try{cleanup.push(sculpture(x,Number(x.className.match(/obj(\d+)/)[1])))}catch{}}
+ const watch=new IntersectionObserver(es=>es.forEach(({target:x,isIntersecting:on})=>{if(x===film){if(on&&!paused)film.play().catch(()=>{});else film.pause();return}if(!on)return;watch.unobserve(x);if(x.matches('.model')){mountSculpture(x,Number(x.className.match(/obj(\d+)/)[1]))}
  else x.classList.add('inView')}))
  main.querySelectorAll('.leaflet,.bookStage,.model,.filmhouse video').forEach(x=>watch.observe(x))
  $('[data-localfilm]').onclick=()=>{film.pause();modal(t('百年短片','Centennial short'),'<video controls playsinline autoplay style="width:100%;max-height:65vh" src="'+pathOf('Sinica100.mp4')+'"></video>')}

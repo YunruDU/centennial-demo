@@ -2,8 +2,8 @@ const institutes=[[["數學研究所", "https://www.math.sinica.edu.tw/", "Insti
 const pathOf=f=>typeof srcFor==='function'?srcFor(f):f;
 const fields=['math','life','humanities'];
 function picks(){
- return `<section class="discover"><div class="row"><div><div class="kicker">RESEARCH HIGHLIGHTS</div><h2>${label('contributions')}</h2></div><a class="outline" href="#contributions">${t('走進展間','Enter the gallery')} →</a></div><div class="pair">${db.contributions.slice(0,2).map((x,n)=>`<a data-pick="${n}" href="#contributions"><img src="${pathOf(n===1?x.image:x.clip+'.webp')}" alt=""><span>00${n+1}　/　${x.time}<strong>${v(x.title)}</strong></span></a>`).join('')}</div></section>
- <section class="feature"><div class="kicker">ACADEMIA SINICA　/　FILM</div><h2>${t('中央研究院形象影片','Academia Sinica on film')}</h2><div class="filmButtons"><button class="outline" data-do="film">▷　${t('形象影片','Institutional film')} · YouTube</button><button class="outline" data-do="replay">▷　${t('百年短片','Centennial short')}</button></div></section>`
+ return `<section class="discover"><div class="row"><div><div class="kicker">RESEARCH HIGHLIGHTS</div><h2>${label('contributions')}</h2></div><a class="outline" href="#contributions">${t('走進展間','Enter the gallery')} →</a></div><div class="pair">${db.contributions.slice(0,2).map((x,n)=>`<a data-pick="${n}" href="#contributions"><img loading="lazy" src="${pathOf(n===1?x.image:x.clip+'.webp')}" alt=""><span>00${n+1}　/　${x.time}<strong>${v(x.title)}</strong></span></a>`).join('')}</div></section>
+ <section class="feature" style="background-image:none"><div class="kicker">ACADEMIA SINICA　/　FILM</div><h2>${t('中央研究院形象影片','Academia Sinica on film')}</h2><div class="filmButtons"><button class="outline" data-do="film">▷　${t('形象影片','Institutional film')} · YouTube</button><button class="outline" data-do="replay">▷　${t('百年短片','Centennial short')}</button></div></section>`
 }
 let featuredEntry=null;
 function extraDetail(x){

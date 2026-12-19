@@ -70,7 +70,7 @@ function sculpture(host,id){
 let cleanup=[],galleryFilter='';
 function unmount(){cleanup.forEach(fn=>fn());cleanup=[]}
 function sculptureBox(i){
- return '<div class="model obj'+i+'" '+(!i?'tabindex="0" role="img" aria-label="'+t('百年雕塑，用左右方向鍵旋轉，Home 鍵重設','Centenary sculpture. Rotate with arrow keys, reset with Home.')+'"':'')+'><img alt="" src="m'+i+'.webp"></div>'
+ return '<div class="model obj'+i+'" '+(!i?'tabindex="0" role="img" aria-label="'+t('百年雕塑，用左右方向鍵旋轉，Home 鍵重設','Centenary sculpture. Rotate with arrow keys, reset with Home.')+'"':'')+'><img loading="lazy" alt="" src="m'+i+'.webp"></div>'
 }
 function home(){
  const research='<section class="research"><div class="kicker">'+t('RESEARCH AT ACADEMIA SINICA','ACADEMIA SINICA')+'</div><h2>'+t('三大學組','Research divisions')+'</h2><div class="museum">'+['math','life','humanities'].map((k,i)=>'<button class="division" data-division="'+k+'">'+sculptureBox(i+1)+'<span>'+t(...tags[k])+'</span><small>'+t(['數理與宇宙','分子與生態','語言與歷史'][i],['Matter and the universe','Molecules and ecosystems','Languages and history'][i])+'</small></button>').join('')+'</div><a href="#contributions" class="outline">'+t('探索百大貢獻','View 100 Contributions')+'</a></section>'
@@ -85,7 +85,7 @@ function home(){
  <button id="goModels">${t("三大學組","Research")} ↓</button><button id="coverPlay"></button><div class="imprint">ACADEMIA SINICA CENTENNIAL</div>
  </div>
  <div class="record" inert>
- <div class="scenes" aria-hidden="true">${years.map((r,i)=>'<div class="scene s'+i+(i>=9?' recent':'')+'"><img src="'+imagePath(r)+'" alt=""></div>').join('')}</div>
+ <div class="scenes" aria-hidden="true">${years.map((r,i)=>'<div class="scene s'+i+(i>=9?' recent':'')+'"><img alt=""></div>').join('')}</div>
  <div class="inkText"><div class="person"></div><div class="dated"></div><article class="event"></article></div>
  <div class="caption"></div>
  <div class="memoryBand" hidden><div class="bandTitle"><span>${t('交接留影','Presidential handovers')}　1994 — 2026</span><small>${t('點照片放大','Select a photograph')}</small></div>
@@ -129,7 +129,34 @@ function home(){
  const coverPlay=$('#coverPlay');
  let manual=false,current=-1,playing=false,request=0,elapsed=0,previous=null,saved=false;
  const openingDelay=5000,fade=3000,period=16000,hold=period-fade,end=openingDelay+fade+last*period;
- const portraitCache=presidents.map((_,n)=>{const pic=new Image();pic.src=portraitSrc(n);return pic});
+
+ // Preserve every original. Keep the current exposure and the next transition ready.
+ const cache=new Map();
+ function warm(url){
+  if(cache.has(url))return;
+  const pic=new Image();pic.fetchPriority='low';pic.src=url;cache.set(url,pic)
+ }
+ function prepare(i){
+  if(i<0||i>last)return;
+  const j=Math.min(i,11), img=frames[j].firstChild
+  if(!img.hasAttribute('src'))img.src=imagePath(years[j])
+  if(i===last)return;
+  warm(portraitSrc(years[i][1]))
+  albums[i].forEach(a=>warm(printSrc(a[0])))
+ }
+ let nextTimer=0;
+ function queue(i){
+  clearTimeout(nextTimer)
+  if(i<last&&!paused)nextTimer=setTimeout(()=>prepare(i+1),3500)
+ }
+ const feature=main.querySelector('.feature')
+ feature.style.backgroundImage='none'
+ const near=new IntersectionObserver(entries=>entries.forEach(e=>{
+  if(e.isIntersecting){near.unobserve(e.target);e.target.style.removeProperty('background-image')}
+ }),{rootMargin:'1400px'})
+ near.observe(feature)
+ cleanup.push(()=>{near.disconnect();clearTimeout(nextTimer);cache.clear()})
+
  function portraitSrc(n){return 'ink/p'+n+(n===9?'.jpg':'.png')}
  function metrics(){return [stage.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(sheet).top)||0),Math.max(1,(stage.offsetHeight-sheet.offsetHeight)/(last+1.65))]}
  function position(){let [o,u]=metrics();return (scrollY-o)/u-1}
@@ -142,6 +169,7 @@ function home(){
  cancelAnimationFrame(request);saved=keep&&(playing||saved);playing=false;previous=null;button()
  }
  function play(immediate=false){
+ if(immediate)prepare(0);
  const v=position();
  if(immediate)elapsed=openingDelay;
  else if(!saved){
@@ -183,7 +211,7 @@ function home(){
  request=requestAnimationFrame(step)
  }
  function travel(target){
- stop();let from=position(),start=performance.now(),duration=Math.min(1600,850+150*Math.abs(target-from));
+ prepare(target);stop();let from=position(),start=performance.now(),duration=Math.min(1600,850+150*Math.abs(target-from));
  if(paused){put(target);return}
  function step(now){
  let f=limit((now-start)/duration);put(from+(target-from)*smooth(f));
@@ -192,7 +220,7 @@ function home(){
  }
  function show(i){
  current=i;let r=years[i],person=presidents[r[1]],n=r[1],who=n===1?t('代理院長','Acting President'):t('院長','President');
- album(i,person);
+ prepare(i);queue(i);album(i,person);
  $('.person').innerHTML=person?`<button class="viewPortrait" aria-label="${t("放大照片","View portrait")} · ${t(person[0],person[1])}"><img src="ink/p${n}.${n===9?'jpg':'png'}" alt="${t(person[0],person[1])}"></button><div><small>${who}</small><b>${t(person[0],person[1])}</b><em>${person[2]}</em></div>`:'<div class="finalMark">1928<br>│<br>2028</div>';
  if(person)$('.viewPortrait').onclick=()=>{stop(true);openAlbum(i,0,person,true);}
  $('.dated').innerHTML='<strong>'+r[0]+'</strong><span>'+t(r[2],r[3])+'</span>';
@@ -205,11 +233,12 @@ function home(){
  let p=position(),enter=paused?Number(p>-.5):smooth((p+1)*1.28),v=Math.max(0,Math.min(last,p)),i=Math.round(v);
  intro.inert=p>-.5;record.inert=!intro.inert;intro.style.opacity=1-enter;record.style.opacity=enter;
  intro.style.visibility=enter===1?'hidden':'visible';record.style.visibility=enter===0?'hidden':'visible';
- if(i!==current)show(i);
+ if(i!==current&&p>-.999)show(i);
  let v2=paused?i:v;rail.value=v;rail.setAttribute('aria-valuetext',years[i][0]);rail.style.setProperty('--percent',100*v/last+'%');
  frames.forEach((f,j)=>{
  let d=v2-j,opacity=1-smooth((Math.abs(d)-.10)/.80);if(j>=11&&v2>=11)opacity=j===11?1:0;
  f.style.visibility=opacity?'visible':'hidden';if(!opacity)return;
+ if(p>-.999&&!f.firstChild.hasAttribute('src'))f.firstChild.src=imagePath(years[j]);
  f.style.opacity=opacity;f.style.transform='translate3d('+(-(j===11&&v2>11?(v2-11)*.2:d)*3)+'%,0,0)';
  });sheet.style.setProperty('--color',smooth((v2-8)/5));sheet.style.setProperty('--drift',(-v2*.61)+'%');
  }
@@ -217,19 +246,52 @@ function home(){
  coverPlay.onclick=auto.onclick=()=>{manual=playing;playing?stop(true):play()};
  $('#prevYear').onclick=()=>travel(current-1);$('#nextYear').onclick=()=>current===last?skip():travel(current+1);
  function skip(){stop();scrollTo({top:stage.offsetTop+stage.offsetHeight-(parseFloat(getComputedStyle(sheet).top)||0),behavior:'instant'})}
- const jumpStop=()=>stop();main.addEventListener('jumpHome',jumpStop);cleanup.push(()=>main.removeEventListener('jumpHome',jumpStop));$('#skipYears').onclick=skip;$('#goModels').onclick=skip;
+ const jumpStop=()=>{manual=true;stop()};main.addEventListener('jumpHome',jumpStop);cleanup.push(()=>main.removeEventListener('jumpHome',jumpStop));$('#skipYears').onclick=skip;$('#goModels').onclick=skip;
 
  stops.forEach((b,i)=>b.onclick=()=>travel(i));rail.oninput=()=>{stop();put(+rail.value)};
  rail.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();travel(Math.min(last,Math.max(0,current+(e.key==='ArrowLeft'?-1:1))))}};
  const cancel=e=>{
+ if(!coverReady)manual=true;
  if(e.type==='keydown'&&e.key===' '&&e.target===document.body){e.preventDefault();if(playing)stop(true);else play();return}
  if((e.target===auto||e.target===coverPlay)&&e.type!=='wheel')return;
  if(e.type==='keydown'&&['Shift','Alt','Control','Meta'].includes(e.key))return;
  stop()};
  for(let k of ['wheel','touchstart','pointerdown','keydown'])addEventListener(k,cancel,{passive:k!=='keydown'});
- addEventListener('scroll',move,{passive:true});addEventListener('resize',move);move();if(!paused&&position()<-.95)play();
+ addEventListener('scroll',move,{passive:true});addEventListener('resize',move);move();
+ const cover=new Image(),wash=intro.querySelector('.wash')
+ wash.style.animationPlayState='paused'
+ let warmTimer,coverReady=false;button()
+ function enterCover(){
+  if(!stage.isConnected||coverReady)return
+  coverReady=true;wash.style.animationPlayState=''
+  if(!paused&&position()<-.95&&!manual&&!playing){
+   warmTimer=setTimeout(()=>{if(current<0&&playing)prepare(0)},650)
+   play()
+  }
+ }
+ cover.onload=enterCover
+ cover.onerror=()=>{cover.onerror=enterCover;sheet.style.setProperty('--cover-file','url("ink/cover.png")');cover.src='ink/cover.png'}
+ cover.fetchPriority='high';cover.src='ink/cover.webp'
+ cleanup.push(()=>{clearTimeout(warmTimer);cover.onload=cover.onerror=null})
+
  cleanup.push(()=>{stop();for(let k of ['wheel','touchstart','pointerdown','keydown'])removeEventListener(k,cancel);removeEventListener('scroll',move);removeEventListener('resize',move)});
  main.querySelectorAll('[data-division]').forEach(el=>el.onclick=()=>{galleryFilter=el.dataset.division;location.hash='contributions'});
- const lazy=new IntersectionObserver(entries=>{for(let e of entries)if(e.isIntersecting){lazy.unobserve(e.target);try{cleanup.push(sculpture(e.target,Number(e.target.dataset.model)))}catch(err){console.warn('Static exhibit')}}},{rootMargin:'300px'});
+ const lazy=new IntersectionObserver(entries=>{for(let e of entries)if(e.isIntersecting){lazy.unobserve(e.target);mountSculpture(e.target,Number(e.target.dataset.model))}},{rootMargin:'1200px'});
  document.querySelectorAll('.model').forEach((el,i)=>{el.dataset.model=i+1;lazy.observe(el)});cleanup.push(()=>lazy.disconnect())
+}
+
+// Classic scripts also work when index.html is opened directly from disk.
+const siteLoads=new Map()
+function loadSiteScript(src){
+ if(!siteLoads.has(src))siteLoads.set(src,new Promise((resolve,reject)=>{
+  const s=document.createElement('script');s.src=src;s.onload=resolve
+  s.onerror=()=>{siteLoads.delete(src);s.remove();reject(new Error(src))}
+  document.head.append(s)
+ }))
+ return siteLoads.get(src)
+}
+async function mountSculpture(host,id){
+ try{await Promise.all(['scene-bundle.js','objects.js'].map(loadSiteScript))}catch{}
+ if(!host.isConnected)return
+ try{cleanup.push(sculpture(host,id))}catch{cleanup.push(reelFallback(host,id))}
 }

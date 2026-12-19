@@ -1,117 +1,66 @@
-.journeyTrack{position:relative;overflow-anchor:none;background:#091823}
-.journey{isolation:isolate;position:sticky;top:var(--bar);min-height:calc(100svh - var(--bar));display:flex;flex-direction:column;justify-content:space-between;gap:3vh;overflow:hidden;padding:4svh 5.3vw 3svh;font-family:var(--serif);color:#fffaee;background:#07151f}
-.landCinema,.landCinema:after,.landFolio,.landCinema video,.landFolio img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.landCinema{z-index:-1}
-.landCinema:after{content:"";background:linear-gradient(90deg,#071520f7 0%,#071520cd 24%,#07152070 44%,transparent 71%),linear-gradient(#08141dbc,transparent 23%,transparent 57%,#08151ae6 87%,#07131d)}
-.landCinema video{width:88%;left:20%;opacity:0;filter:brightness(1.32) saturate(.85);transition:opacity 1.25s}
-.isPlan video{opacity:1}
-.landFolio{background:#11222c;opacity:1;transition:opacity 1.2s}
-.isPlan .landFolio{opacity:0}
-.landFolio img{object-position:55% center;transform:scale(calc(1.015 + var(--pass)*.07));filter:saturate(.78);animation:landReveal 1.3s ease-out}
-@keyframes landReveal{from{opacity:.25;filter:sepia(.6) blur(5px)}}
-.landFolio img.oldRidge{object-position:50% 64%;transform:scale(1.19);filter:sepia(.27);mask-image:linear-gradient(103deg,#000 28%,transparent 61%);mask-size:170% 100%;mask-position:calc(var(--pass)*95%) 0}
-.isArchive .landFolio{background:radial-gradient(ellipse at 70% 50%,#80684d,#241e18 58%,#100f11)}
-.isArchive .landFolio img{width:57%;left:auto;right:4%;height:68%;top:9%;object-fit:contain;filter:sepia(.18) drop-shadow(0 20px 40px #000a);transform:perspective(1400px) rotateY(calc(-9deg + var(--pass)*9deg)) scale(calc(.94 + var(--pass)*.07))}
-.isArchive .landCinema:after{background:linear-gradient(90deg,#0e1519f2,transparent 60%),linear-gradient(transparent 62%,#0c141cf7 95%)}
-.landHead,.landTransport{display:flex;justify-content:space-between;align-items:center;gap:1em}
-.landHead h1{font:normal clamp(17px,1.42vw,28px)/1.5 var(--serif);letter-spacing:.15em}
-.landHead em{font:normal .66em Georgia;letter-spacing:.24em;color:#f9d8a0}
-.journey button,.backStory{color:#fff5dd;min-height:44px;font:inherit}
-.journey .toMap,.backStory{border:1px solid #f5d4978f;background:#0d1c26cf;border-radius:30px;padding:0 20px}
-.backStory{margin-bottom:12px}
-.landText{max-width:38vw;text-shadow:0 2px 9px #0005}
-.landPlace{color:#ffd892;letter-spacing:.22em;font-size:clamp(16px,1.25vw,24px);display:flex;align-items:center;gap:1em}
-.landPlace:before{content:'';width:3em;height:1px;background:currentColor}
-.landYear{font:normal clamp(80px,min(10vw,17svh),200px)/1.05 Georgia;letter-spacing:-.055em;margin:.03em 0 .13em}
-.journey[data-scene="0"] .landYear{font-size:clamp(46px,5.6vw,120px);white-space:nowrap;margin:.3em 0}
-.landText h2{font:500 clamp(28px,3vw,62px)/1.4 var(--serif);letter-spacing:.045em;text-wrap:balance}
-.journey[data-scene="0"] h2{font-size:clamp(26px,2.7vw,56px)}
-.landText p{font:normal clamp(17px,1.3vw,26px)/1.9 var(--serif);max-width:25em;margin:1.1em 0 0;text-wrap:pretty;letter-spacing:.03em}
-.journey .landPrint{position:absolute;right:5.3vw;bottom:calc(6svh + 123px);display:flex;align-items:center;gap:16px;text-align:left;text-shadow:0 1px 6px black;font-size:clamp(15px,1.12vw,22px);background:#061520d9;padding:5px 16px 5px 5px;border:1px solid #d7b47763}
-.landPrint img{height:clamp(58px,9svh,114px);width:auto;max-width:17vw;object-fit:contain}
-.isArchive .landPrint img{display:none}
-.journey.isArchive .landPrint{padding-inline:14px}
-.landTransport{justify-content:flex-start;margin-bottom:10px}
-.landTransport .landCompare{margin-left:auto}
-.landTransport .landPlay{min-width:6em;border-radius:50px;background:#f4d59b;color:#15202a}
-.landCount{font:17px Georgia;letter-spacing:.1em}
-.landDisclaimer{font-size:14px;color:#efe2cd}
-.landChapters{display:flex;justify-content:space-between;position:relative}
-.landChapters:before{content:'';position:absolute;left:0;right:0;top:8px;background:#decaa78f;height:1px}
-.landChapters button{flex:1;position:relative;padding:23px 0 4px;font:clamp(15px,1.28vw,24px) Georgia,var(--serif)}
-.landChapters button:before{content:'';position:absolute;top:5px;left:calc(50% - 3px);width:7px;height:7px;background:#fff3dd;border-radius:50%}
-.landChapters button[aria-current=step]{color:#ffda92;font-weight:bold}
-.landChapters button[aria-current=step]:before{background:#ffd585;box-shadow:0 0 0 5px #ffe08e3d,0 0 16px 4px #ffbd5eaa;transform:scale(1.4)}
-.landChapters button[aria-current=step]:after{content:'';position:absolute;height:2px;top:8px;left:50%;width:calc(100% * var(--pass));background:#ffd78a}
-.landChapters button:last-child:after{display:none}
-.journey button:hover,.backStory:hover{background:#ffe5ac;color:#10222d;text-shadow:none}
-.journey button:focus-visible,.backStory:focus-visible{outline:3px solid white;outline-offset:3px}
-.archiveStill{margin:0}.archiveStill img{max-height:58svh;width:100%;object-fit:contain}
-@media(max-width:880px) and (orientation:portrait){
-.journey{gap:14px;padding:2svh 5vw;justify-content:flex-start}
-.landHead h1{font-size:15px}.landHead em{font-size:10px;letter-spacing:.06em}
-.journey .toMap{font-size:13px;padding:0 10px;min-height:38px}
-.landCinema{bottom:auto;height:49svh;min-height:246px}
-.landCinema video{left:0;width:100%;object-fit:cover}
-.landCinema:after,.isArchive .landCinema:after{background:linear-gradient(#091723a8,transparent 28%,transparent 52%,#07151f 100%)}
-.isArchive .landFolio img{width:90%;height:70%;top:15%;right:5%}
-.landText{max-width:none;margin-top:25svh}
-.landPlace{font-size:14px}.landYear,.journey[data-scene="0"] .landYear{font-size:clamp(40px,12vw,68px);margin:.09em 0}
-.landText h2,.journey[data-scene="0"] h2{font-size:clamp(20px,5.8vw,35px)}
-.landText p{font-size:16px;line-height:1.65;margin-top:8px}
-.journey .landPrint,.journey.isArchive .landPrint{position:static;align-self:start;padding:0;background:none;border:none;font-size:14px;color:#ffe2a6;min-height:34px}
-.landPrint img,.landDisclaimer{display:none}
-.landNav{margin-top:auto}.landTransport{font-size:14px;gap:9px;margin:0 0 5px}
-.landTransport .landPlay{min-height:38px}.landCount{font-size:14px}
-.landChapters{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
-.landChapters:before{display:none}
-.landChapters button{padding:4px 0;min-height:36px;border-top:1px solid #b6c2cb55;font-size:15px}
-.landChapters button:before,.landChapters button:after{display:none}
-.landChapters button[aria-current=step]{background:#ebbf7621;border-color:#f7d99a}
+.folioWalk{font-family:var(--serif);color:#292722;background:radial-gradient(ellipse at 40% 45%,#fffdf6,#efe6d6);--rust:#883821}
+.folioStage{position:relative;display:grid;grid-template-columns:40% 54%;gap:6%;align-items:center;padding:4vh 7vw;min-height:calc(100svh - var(--bar) - 82px)}
+.folioCopy{grid-area:1/1;z-index:1}
+.folioImage{grid-area:1/2;display:grid;gap:18px;justify-items:center;cursor:zoom-in;color:inherit;font:16px var(--serif)}
+.folioImage img{max-width:100%;width:auto;max-height:59svh;border:10px solid #fffbf1;box-shadow:0 16px 35px #361d1026,0 1px 4px #28181136}
+.folioImage span{letter-spacing:.08em}
+.folioKicker{font-size:clamp(15px,1.2vw,23px);letter-spacing:.16em;color:var(--rust)}
+.folioYear{font:normal clamp(82px,9vw,180px)/1.1 Georgia,serif;letter-spacing:-.065em;margin:2vh 0;color:#342c25}
+.folioCopy h2,.blueStudy h2{font:500 clamp(27px,2.6vw,56px)/1.38 var(--serif);letter-spacing:.065em;margin:0;text-wrap:balance}
+.folioCopy p,.blueStudy p{font:400 clamp(17px,1.28vw,25px)/2 var(--serif);letter-spacing:.04em;margin:2vh 0 3vh}
+.folioAuto,.folioBegin,.blueStudy button{font:inherit;color:var(--rust);min-height:44px;border-bottom:1px solid;padding:0 2px;letter-spacing:.12em}
+.folioAuto:before{content:"▷";margin-right:10px}
+.folioStage.cover{display:flex;justify-content:center;align-items:flex-start;text-align:center;padding:0;background:#efe6d6;isolation:isolate;overflow:hidden}
+.cover .folioImage{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;display:block;background:#f2eadb}
+.cover .folioImage img{position:absolute;left:-5%;top:0;width:110%;max-width:none;height:137%;max-height:none;object-fit:cover;object-position:center 54%;border:none;box-shadow:none;filter:sepia(.34) contrast(.95);mask-image:linear-gradient(transparent 1%,#0001 19%,#0005 32%,#000 52%);animation:valleyIn 19s ease-out both}
+.cover .folioImage span{position:absolute;bottom:4vh;right:5vw;color:#fffaea;text-shadow:0 1px 6px black;background:#201b16a8;padding:8px 13px;font-size:14px}
+.cover .folioCopy{padding-top:6svh;pointer-events:none}
+.cover .folioCopy h1{font:500 clamp(60px,6.4vw,144px)/1.25 var(--serif);letter-spacing:.18em;margin:1.5vh 0 1vh .18em}
+.cover .folioCopy p{font-size:clamp(17px,1.45vw,28px);letter-spacing:.26em;margin:0}
+.cover .folioBegin{pointer-events:auto;color:#fffaf0;background:#7b301e;border:0;margin-top:3vh;padding:0 24px;min-height:48px}
+.folioBegin:hover{background:#502317}
+.folioRail,.folioDates{display:flex;align-items:center}
+.folioRail{height:82px;padding:0 4vw;gap:2vw}
+.folioRail button{font:19px Georgia,var(--serif);color:#454138;min-height:48px;min-width:46px}
+.folioRail>button{font-size:26px}
+.folioDates{position:relative;flex:1;overflow:auto;scrollbar-width:none;justify-content:space-between}
+.folioDates button{min-width:65px}
+.folioDates button[aria-current=step],.folioRail button:hover{color:var(--rust);box-shadow:inset 0 -2px var(--rust)}
+.folioRail button:focus-visible{outline-offset:-4px}
+.blueStudy{background:#081723;color:#fff8e7;display:grid;grid-template-columns:32% 63%;gap:5%;padding:8vh 6vw;align-items:center;font-family:var(--serif)}
+.blueStudy figure,.archiveStill{margin:0}
+.blueStudy video{width:100%;display:block}
+.blueStudy small,.blueStudy button{color:#f5d499;font-size:17px}
+.blueStudy h2{margin-top:3vh}
+.blueStudy figcaption{font-size:14px;margin-top:1em;color:#dfdbd2}
+.compareValley{display:flex;flex-direction:column-reverse;gap:32px}
+.archiveStill img{max-height:58svh;width:100%;object-fit:contain}
+.backStory{color:#fff5dd;min-height:44px;font:inherit;border:1px solid #f5d4978f;background:#0d1c26cf;border-radius:30px;padding:0 20px;margin-bottom:12px}
+@keyframes valleyIn{from{transform:scale(1.07)}to{transform:scale(1)}}
+@keyframes revealSheet{from{opacity:0;transform:translateY(9px)}}
+@media(prefers-reduced-motion:no-preference){.folioStage:not(.cover) img,.folioCopy>*{animation:revealSheet .65s both}}
+@media(prefers-reduced-motion:reduce){.cover .folioImage img{animation:none}}
+html[lang^=en] .cover h1{font-size:5vw;letter-spacing:.01em}
+html[lang^=en] .cover p{letter-spacing:.03em}
+@media(max-width:880px){
+.folioStage{grid-template-columns:100%;grid-template-rows:auto auto;gap:14px;padding:20px 6vw;align-content:center;min-height:calc(100svh - var(--bar) - 62px)}
+.folioRail{height:62px;padding:0 1vw;gap:0}
+.folioRail button{font-size:16px}
+.folioImage{grid-area:1/1;gap:9px;font-size:14px}
+.folioImage img{max-height:32svh;border-width:6px}
+.folioCopy{grid-area:2/1}
+.folioCopy p{font-size:16px;line-height:1.65;margin:9px 0}
+.folioYear{font-size:48px;margin:6px 14px 0 0;display:inline-block}
+.folioCopy h2{display:inline;font-size:22px}
+.folioKicker{font-size:14px}
+.cover .folioCopy h1{font-size:15vw;letter-spacing:.1em}
+.cover .folioCopy{padding-top:8svh}
+.cover .folioImage img{height:128%;object-position:49% center}
+.cover .folioCopy p{letter-spacing:.12em}
+.blueStudy{grid-template-columns:100%;gap:30px;padding:44px 6vw}
+html[lang^=en] .cover h1{font-size:8vw}
+html[lang^=en] .cover p{max-width:85vw}
+.siteIntro .backStory{position:absolute;top:7px;right:5vw;font-size:12px;min-height:29px;padding-inline:8px;z-index:3}
 }
-@media(max-height:740px) and (orientation:portrait){
-.journey{gap:6px}.landText{margin-top:20svh}.landCinema{height:40svh;min-height:0}.landText p{font-size:14px;line-height:1.46}
-.landTransport button,.landChapters button{min-height:32px}.landHead em{display:none}}
-@media(max-height:620px) and (orientation:landscape){
-.journey{padding:8px 4vw;gap:4px}.landText{max-width:48vw}.landYear,.journey[data-scene="0"] .landYear{font-size:42px;margin:0}
-.landText h2,.journey[data-scene="0"] h2{font-size:21px}.landText p{font-size:14px;line-height:1.43;margin-top:4px}.landPrint img,.landDisclaimer{display:none}
-.landPlace,.journey button{font-size:14px;min-height:33px}.landTransport{margin:0}.landChapters button{padding-top:13px}.journey .landPrint{bottom:87px;font-size:13px}}
-@media(prefers-reduced-motion:reduce){.journey *{transition:none!important;animation:none!important}}
-.landCinema{overflow:hidden}
-.landFolio{overflow:hidden}
-.landFolio img.oldRidge{transform:scale(1.5);object-position:center 52%;mask-size:210% 100%;mask-position:calc(var(--pass)*100%) 0}
-.journey[data-scene="0"] .landPlace{display:none}
-.isPlan .landFolio{background:none;opacity:var(--dissolve,0);transition:none;mask-image:linear-gradient(90deg,transparent 20%,#000 64%);mix-blend-mode:luminosity}
-.landFolio .memoryPlate{object-fit:cover;object-position:center;inset:0 0 auto auto;width:75%;filter:sepia(.23);mask-image:linear-gradient(90deg,transparent 6%,black 50%)}
-.landCinema video{filter:brightness(1.45) saturate(.89)}
-.landText{position:relative}
-.landText h2{letter-spacing:.035em}
-.landNav{position:relative}
-.landTransport button{position:relative}
-.landChapters button:hover{background:#d7b66e20;color:#fff}
-@media(max-width:880px) and (orientation:portrait){
- .landChapters{grid-template-columns:repeat(6,1fr)}
- .landChapters button:last-child{grid-column:span 2}
- .landFolio .memoryPlate{width:100%;mask-image:none}
- .isPlan .landFolio{mask-image:none}
- .landFolio img.oldRidge{transform:scale(1.45)}
- .isArchive .landCinema:after{background:linear-gradient(#091723a8,transparent 28%,transparent 40%,#07151f 90%)}
- .landText{margin-top:26svh}
- .landText p{font-size:15px}
- .journey .landPrint{z-index:2}
-}
-@media(max-width:880px) and (orientation:portrait) and (max-height:740px){
- .journey{padding:5px 4vw;gap:4px}.landText{margin-top:19svh}
- .landText p{font-size:14px;line-height:1.36;margin:4px 0 0}
- .landText h2,.journey[data-scene="0"] h2{line-height:1.25}
- .landFolio img.oldRidge{transform:scale(1.6)}
- .landCinema{height:36svh}.landTransport{margin-bottom:3px}
- .landPlay,.landCompare,.landPrint,.toMap{min-height:32px!important}
- .landChapters button{min-height:31px;font-size:14px}
- .siteIntro .backStory{position:absolute;top:7px;right:5vw;font-size:12px;min-height:29px;padding-inline:8px;z-index:3}
- .siteIntro h1{margin-bottom:9px;font-size:12px}
-}
-@media (max-width:880px) and (orientation:portrait) and (max-height:610px){
- .landText{margin-top:16svh}.landCinema{height:32svh}.landYear,.journey[data-scene="0"] .landYear{font-size:35px}
- .landPlace{font-size:13px}.landText p{font-size:14px}.journey{gap:4px}
-}
+@media(max-height:600px) and (orientation:landscape){.folioStage.cover{min-height:480px}.cover .folioCopy h1{font-size:60px}}
+main section.folioWalk{padding:0} .folioRail{position:relative;inset:auto;box-shadow:none;background:none}.folioAuto:before{content:none}

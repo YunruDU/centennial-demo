@@ -2990,7 +2990,7 @@ const db={
       },
       "tag": "",
       "time": "2027-02-20",
-      "image": "ink/cover.png",
+      "image": "ink/cover.webp",
       "alt": "",
       "body": {
         "zh": "感謝各界參與，得獎作品將運用於院慶文宣。",

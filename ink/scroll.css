@@ -8,9 +8,9 @@ header button:hover,header a:hover,.folio a:hover,.folio button:hover{color:var(
 .opening,.record,.wash,.vista,.scenes{position:absolute;inset:0}
 .opening{z-index:2}
 .folio [inert]{pointer-events:none}
-.wash{background:url(cover.png) center bottom/100% 111.7% no-repeat;mask-image:linear-gradient(to right,#000 72%,transparent 79%),linear-gradient(to top,#000 23%, transparent 27%);animation:inkIn 2.4s both}
+.wash{background:var(--cover-file,url(cover.webp)) center bottom/100% 111.7% no-repeat;mask-image:linear-gradient(to right,#000 72%,transparent 79%),linear-gradient(to top,#000 23%, transparent 27%);animation:inkIn 2.4s both}
 @keyframes inkIn{from{opacity:0;clip-path:ellipse(0% 70% at 0 70%)}to{opacity:1;clip-path:ellipse(155% 150% at 0 70%)}}
-.vista{inset:auto auto 0 0;width:111%;height:37%;background:url(cover.png) bottom center/100% 331% no-repeat;mask-image:linear-gradient(transparent,#000 30%);transform:translateX(var(--drift))}
+.vista{inset:auto auto 0 0;width:111%;height:37%;background:var(--cover-file,url(cover.webp)) bottom center/100% 331% no-repeat;mask-image:linear-gradient(transparent,#000 30%);transform:translateX(var(--drift))}
 .vista:after,.wash:after{content:"";position:absolute;inset:auto auto 0 0;width:36%;height:12%;background:radial-gradient(ellipse at 10% 70%,var(--paper) 51%,transparent 72%)}
 .vista:after{height:33%}
 .bookTitle{position:absolute;top:5%;right:5%;width:19%;display:flex;align-items:center;flex-direction:column}
